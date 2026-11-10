@@ -1,0 +1,161 @@
+"""Trailing-window clusters and the spike rule.
+
+BERTopic is not used here. A full-sample topic model leaks future documents into past labels.
+The labeled-sample comparison lives in narrative.bertopic_baseline.
+"""
+
+from __future__ import annotations
+
+from datetime import date, datetime, timedelta, timezone
+
+import numpy as np
+import polars as pl
+
+from narrative.link_tickers import link_posts
+
+
+def _as_utc(value: date | datetime) -> datetime:
+    if isinstance(value, datetime):
+        if value.tzinfo is None:
+            return value.replace(tzinfo=timezone.utc)
+        return value.astimezone(timezone.utc)
+    return datetime(value.year, value.month, value.day, tzinfo=timezone.utc)
+
+
+def l2_normalize(vectors: np.ndarray) -> np.ndarray:
+    array = np.asarray(vectors, dtype=np.float64)
+    norms = np.linalg.norm(array, axis=1, keepdims=True)
+    norms = np.maximum(norms, 1e-12)
+    return array / norms
+
+
+def cluster_embeddings(vectors: np.ndarray, threshold: float = 0.75) -> np.ndarray:
+    """Greedy cosine clustering. Assignment uses only rows already placed, in input order."""
+    if len(vectors) == 0:
+        return np.array([], dtype=np.int64)
+    normalized = l2_normalize(vectors)
+    labels = np.full(len(normalized), -1, dtype=np.int64)
+    centroids: list[np.ndarray] = []
+    counts: list[int] = []
+    next_id = 0
+    for index, vector in enumerate(normalized):
+        if not centroids:
+            labels[index] = next_id
+            centroids.append(vector.copy())
+            counts.append(1)
+            next_id += 1
+            continue
+        scores = np.stack(centroids) @ vector
+        best = int(np.argmax(scores))
+        if float(scores[best]) >= threshold:
+            labels[index] = best
+            counts[best] += 1
+            centroids[best] = l2_normalize(
+                (centroids[best] * (counts[best] - 1) + vector).reshape(1, -1)
+            )[0]
+        else:
+            labels[index] = next_id
+            centroids.append(vector.copy())
+            counts.append(1)
+            next_id += 1
+    return labels
+
+
+def spike_mask(daily_counts: np.ndarray, lookback: int, sigma: float) -> np.ndarray:
+    """A day spikes when its count exceeds mean + sigma * std of the prior lookback days."""
+    flags = np.zeros(len(daily_counts), dtype=bool)
+    for index in range(lookback, len(daily_counts)):
+        history = daily_counts[index - lookback : index].astype(np.float64)
+        scale = float(history.std(ddof=0))
+        center = float(history.mean())
+        if scale == 0:
+            flags[index] = daily_counts[index] > center
+            continue
+        flags[index] = daily_counts[index] > center + sigma * scale
+    return flags
+
+
+def _day_index(timestamps: list[datetime], as_of: datetime) -> list[date]:
+    start = min(ts.date() for ts in timestamps)
+    end = as_of.date()
+    days = []
+    cursor = start
+    while cursor <= end:
+        days.append(cursor)
+        cursor += timedelta(days=1)
+    return days
+
+
+def discover_events(
+    posts: pl.DataFrame,
+    embeddings: np.ndarray,
+    aliases: pl.DataFrame,
+    as_of: datetime,
+    ambiguous_symbols: list[str],
+    spike_sigma: float = 3.0,
+    spike_lookback_days: int = 30,
+    min_linked_tokens: int = 4,
+    decision_lag_days: int = 3,
+    cluster_cosine_threshold: float = 0.75,
+) -> pl.DataFrame:
+    """Events visible at as_of. Posts after as_of are dropped before clustering."""
+    as_of = _as_utc(as_of)
+    timestamps = [_as_utc(ts) for ts in posts["timestamp"].to_list()]
+    keep = [ts <= as_of for ts in timestamps]
+    if not any(keep):
+        return _empty_events()
+    visible = posts.filter(pl.Series(keep))
+    visible_vectors = np.asarray(embeddings)[np.array(keep)]
+    labels = cluster_embeddings(visible_vectors, threshold=cluster_cosine_threshold)
+    linked = link_posts(visible, aliases, ambiguous_symbols)
+    linked = linked.with_columns(pl.Series("cluster_id", labels.tolist()))
+    days = _day_index([_as_utc(ts) for ts in linked["timestamp"].to_list()], as_of)
+    rows = []
+    for cluster_id in sorted(set(labels.tolist())):
+        cluster = linked.filter(pl.col("cluster_id") == cluster_id)
+        counts = []
+        coins_by_day: list[set[str]] = []
+        for day in days:
+            day_rows = cluster.filter(pl.col("timestamp").dt.date() == day)
+            counts.append(day_rows.height)
+            coins: set[str] = set()
+            for coin_list in day_rows["coin_ids"].to_list():
+                coins.update(coin_list)
+            coins_by_day.append(coins)
+        flags = spike_mask(np.array(counts), spike_lookback_days, spike_sigma)
+        if not flags.any():
+            continue
+        onset_index = int(np.argmax(flags))
+        onset = days[onset_index]
+        linked_tokens = sorted(coins_by_day[onset_index])
+        if len(linked_tokens) < min_linked_tokens:
+            continue
+        decision = onset + timedelta(days=decision_lag_days)
+        if datetime(decision.year, decision.month, decision.day, tzinfo=timezone.utc) > as_of:
+            continue
+        rows.append(
+            {
+                "cluster_id": int(cluster_id),
+                "t0": onset,
+                "td": decision,
+                "coin_ids": linked_tokens,
+                "spike_count": int(counts[onset_index]),
+                "n_docs": int(cluster.height),
+            }
+        )
+    if not rows:
+        return _empty_events()
+    return pl.DataFrame(rows)
+
+
+def _empty_events() -> pl.DataFrame:
+    return pl.DataFrame(
+        schema={
+            "cluster_id": pl.Int64,
+            "t0": pl.Date,
+            "td": pl.Date,
+            "coin_ids": pl.List(pl.Utf8),
+            "spike_count": pl.Int64,
+            "n_docs": pl.Int64,
+        }
+    )

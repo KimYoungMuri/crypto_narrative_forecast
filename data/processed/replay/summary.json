@@ -1,0 +1,72 @@
+{
+  "source": "synthetic_fixture",
+  "definitions_sha256": "dcad91d0a1cf4d906bcb99c1e97c71effbf6212b65e871d6e1f68a8be8e36aa3",
+  "primary_cell_unchanged": true,
+  "fixture_k": 1,
+  "note": "Fixture exercises the pipeline. It is not the pre-registered Llama 3.1 result.",
+  "leaders": [
+    "AAA",
+    "BBB",
+    "CCC"
+  ],
+  "laggards": [
+    "DDD",
+    "EEE",
+    "FFF"
+  ],
+  "status": "grounded",
+  "horizons": {
+    "1": {
+      "book": 0.02755880224154443,
+      "random_baseline": 0.0068676406724633285,
+      "excess": 0.0206911615690811
+    },
+    "7": {
+      "book": 0.20491161569081118,
+      "random_baseline": 0.05593525239342714,
+      "excess": 0.14897636329738403
+    },
+    "28": {
+      "book": 0.8256464627632443,
+      "random_baseline": 0.24629393882897324,
+      "excess": 0.5793525239342711
+    }
+  },
+  "bootstrap": {
+    "mean": 0.36416444361582756,
+    "low": 0.14897636329738403,
+    "high": 0.5793525239342711,
+    "n_events": 2,
+    "significance_claimed": false,
+    "label": "descriptive_only"
+  },
+  "constraint_pass": {
+    "micro": 1.0,
+    "macro": 1.0,
+    "n": 1
+  },
+  "rq3": {
+    "n": 8,
+    "label": "descriptive_only",
+    "significance_claimed": false,
+    "attention_coef": 0.009111739457111448,
+    "novelty_coef": 0.01117192979745155,
+    "leader_coef": 0.011446621842830226,
+    "names": [
+      "intercept",
+      "attention_z",
+      "novelty",
+      "source_entropy",
+      "leader_return_t0_td",
+      "btc_forward"
+    ],
+    "beta": [
+      0.03420251950580133,
+      0.009111739457111448,
+      0.01117192979745155,
+      0.01710125975290067,
+      0.011446621842830226,
+      0.00034202519505801334
+    ]
+  }
+}

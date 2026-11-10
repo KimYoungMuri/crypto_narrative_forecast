@@ -1,0 +1,146 @@
+"""Leaders, laggards, and the event-study excess return."""
+
+from __future__ import annotations
+
+import math
+from datetime import date
+
+import numpy as np
+import polars as pl
+
+from narrative.prices import holding_return, median_quote_volume, return_between
+
+
+def classify_assets(
+    coin_ids: list[str],
+    bars: pl.DataFrame,
+    t0: date,
+    td: date,
+    leader_count: int = 3,
+    min_median_quote_volume_usd: float = 1_000_000.0,
+    market_caps: dict[str, float] | None = None,
+    use_valuation_screen: bool = True,
+) -> dict[str, list[str]]:
+    """Leaders are the largest t0-to-td returns. Laggards are liquid names below the median.
+
+    market_caps must be the point-in-time value at td. Missing history drops the valuation screen.
+    """
+    realized = []
+    for coin_id in coin_ids:
+        value = return_between(bars, coin_id, t0, td)
+        if value is None:
+            continue
+        realized.append((coin_id, value))
+    realized.sort(key=lambda item: item[1], reverse=True)
+    if not realized:
+        return {"leaders": [], "laggards": [], "valuation_screen": "not_applied"}
+    leaders = [coin_id for coin_id, _value in realized[:leader_count]]
+    median = float(np.median([value for _coin, value in realized]))
+    rich_cutoff = None
+    screen = "not_applied"
+    if use_valuation_screen and market_caps:
+        peer_caps = [market_caps[coin] for coin, _value in realized if coin in market_caps]
+        if peer_caps:
+            rich_cutoff = float(np.median(peer_caps))
+            screen = "point_in_time_market_cap"
+    laggards = []
+    for coin_id, value in realized:
+        if coin_id in leaders or value >= median:
+            continue
+        volume = median_quote_volume(bars, coin_id, td)
+        if volume is None or volume < min_median_quote_volume_usd:
+            continue
+        if rich_cutoff is not None and market_caps and market_caps.get(coin_id, 0.0) > rich_cutoff:
+            continue
+        laggards.append(coin_id)
+    return {"leaders": leaders, "laggards": laggards, "valuation_screen": screen}
+
+
+def _book_return(
+    bars: pl.DataFrame,
+    symbols: list[str],
+    decision: date,
+    horizon_days: int,
+    cost_bps_round_trip: float,
+) -> float | None:
+    parts = []
+    for symbol in symbols:
+        value = holding_return(bars, symbol, decision, horizon_days, cost_bps_round_trip=0.0)
+        if value is None:
+            return None
+        parts.append(value)
+    if not parts:
+        return None
+    gross = float(np.mean(parts))
+    return gross - cost_bps_round_trip / 10_000.0
+
+
+def random_laggard_mean(
+    bars: pl.DataFrame,
+    pool: list[str],
+    decision: date,
+    horizon_days: int,
+    k: int,
+    draws: int,
+    cost_bps_round_trip: float,
+    rng: np.random.Generator,
+) -> float | None:
+    if len(pool) < k:
+        return None
+    samples = []
+    for _ in range(draws):
+        chosen = rng.choice(pool, size=k, replace=False).tolist()
+        value = _book_return(bars, chosen, decision, horizon_days, cost_bps_round_trip)
+        if value is not None:
+            samples.append(value)
+    if not samples:
+        return None
+    return float(np.mean(samples))
+
+
+def excess_vs_random(
+    bars: pl.DataFrame,
+    picks: list[str],
+    laggard_pool: list[str],
+    decision: date,
+    horizon_days: int,
+    k: int,
+    draws: int,
+    cost_bps_round_trip: float,
+    rng: np.random.Generator,
+) -> dict | None:
+    book = _book_return(bars, picks[:k], decision, horizon_days, cost_bps_round_trip)
+    baseline = random_laggard_mean(
+        bars, laggard_pool, decision, horizon_days, k, draws, cost_bps_round_trip, rng
+    )
+    if book is None or baseline is None:
+        return None
+    return {"book": book, "random_baseline": baseline, "excess": book - baseline}
+
+
+def bootstrap_mean(values: list[float], n_boot: int, rng: np.random.Generator, min_events_for_claim: int) -> dict:
+    array = np.asarray(values, dtype=np.float64)
+    if len(array) == 0:
+        return {"mean": None, "low": None, "high": None, "significance_claimed": False, "label": "empty"}
+    means = []
+    for _ in range(n_boot):
+        draw = rng.choice(array, size=len(array), replace=True)
+        means.append(float(draw.mean()))
+    low, high = np.percentile(means, [2.5, 97.5])
+    claimed = len(array) >= min_events_for_claim
+    return {
+        "mean": float(array.mean()),
+        "low": float(low),
+        "high": float(high),
+        "n_events": int(len(array)),
+        "significance_claimed": claimed,
+        "label": "claim" if claimed else "descriptive_only",
+    }
+
+
+def btc_excess(book: float, btc_return: float) -> float:
+    return book - btc_return
+
+
+def log_return(start: float, end: float) -> float:
+    return math.log(end / start)

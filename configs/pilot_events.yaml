@@ -1,0 +1,20 @@
+# Collection windows for the pilot corpus.
+# accepted stays false until two reviewers sign off.
+# This file stores no forward returns.
+status: pending_human_accept
+reviewers: [ab5884, ugn2000, yk3057]
+acceptance_rule: >
+  Run the detector on text dated on or before each decision date.
+  Accept or reject the cluster before anyone computes post-decision returns.
+collection_windows:
+  - id: window-2024-03
+    start: "2024-03-01"
+    end: "2024-03-31"
+    query: restaking
+    accepted: false
+  - id: window-2024-11
+    start: "2024-11-01"
+    end: "2024-11-30"
+    query: "ai agent"
+    accepted: false
+events: []

@@ -1,0 +1,317 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 5 /Kids [3 0 R 5 0 R 7 0 R 9 0 R 11 0 R] >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 13 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 3116 >>
+stream
+BT
+/F1 10 Tf
+50 760 Td
+14 TL
+() Tj
+T* (CRYPTO NARRATIVE FORECASTING - RESEARCH DESIGN) Tj
+T* () Tj
+T* (Course project for COMS E6998-007 \(Fall 2026\). Team: Ariel Ben Avi \(data, demo\), Udai Nagpal) Tj
+T* (\(LLM stages, model comparison\), Young Kim \(priced-in test, backtest, equities and) Tj
+T* (Polymarket\). Live trading, fine-tuning, and price-only foundation models stay out.) Tj
+T* () Tj
+T* (This file is the design the code follows. The checked-in replay under) Tj
+T* (data/processed/replay is a synthetic fixture so the demo runs without a GPU. It is not the) Tj
+T* (pre-registered Llama result.) Tj
+T* () Tj
+T* () Tj
+T* (HOW THE PROJECT IS GRADED) Tj
+T* () Tj
+T* (The Fall 2026 deliverables deck is the rubric. A final project that leaves the proposal) Tj
+T* (topic costs the whole team the proposal points \(10%\). Three people is the recommended team) Tj
+T* (size. TAs are Aman Upganlawar, Mayur Suhas Kulkarni, and Himanshu Jhawar. Suggestions from) Tj
+T* (team meetings count only if the report or demo shows how they were handled. Log them in) Tj
+T* (docs/ta-feedback.md.) Tj
+T* () Tj
+T* (* Proposal, 10%. Already submitted. Stay on the three-stage crypto pipeline, the) Tj
+T* (walk-forward evaluation, and the stated out-of-scope list.) Tj
+T* (* Presentation, 30%. Problem statement 10% \(domain, what one-asset sentiment papers miss,) Tj
+T* (the three research questions, scope\). Contributions 10% \(the second-order ranking task, the) Tj
+T* (point-in-time information set, the serving and retrieval design\). Evaluation 10% \(baselines,) Tj
+T* (ablations, bootstrap intervals, case studies, an error taxonomy, limitations\). Present Dec) Tj
+T* (7. The slide map is docs/presentation.md.) Tj
+T* (* Report, 15%. Due Dec 15. Format 1%, literature 4%, methodology 5%, results 4%, writing 1%.) Tj
+T* (The methodology points ask for data, architecture, and training or optimization. That last) Tj
+T* (phrase is the prompt-iteration loop and the retrieval settings, not a weight update. The) Tj
+T* (section map is docs/report.md.) Tj
+T* (* Demo, 30%. Code quality 15% and functionality 15%. The replay has to run, and bad dates) Tj
+T* (and abstentions have to be handled.) Tj
+T* (* GitHub, 15%. Reproducible experiments 10%. A step-by-step tutorial 5%. Due Dec 15 with the) Tj
+T* (report.) Tj
+T* () Tj
+T* (An older lecture slide \(team of 2, project worth 40% of the course\) is from a previous) Tj
+T* (offering. This deck is the one that applies.) Tj
+T* () Tj
+T* () Tj
+T* (WHAT THE LECTURES CHANGE) Tj
+T* () Tj
+T* (Retrieval follows Lecture 4. Tickers and contract names are exact strings, which is where) Tj
+T* (keyword search wins. Paraphrases of a narrative are where dense search wins. Retrieve with) Tj
+T* (BM25 and with the bi-encoder, fuse the ranks with reciprocal rank fusion, and keep source) Tj
+T* (id, asset, heading, and published_at on every chunk. Search is exact. The candidate set) Tj
+T* (per decision date is small, and approximate nearest-neighbor search can return the wrong) Tj
+T* (neighbor. A cross-encoder rerank is optional and only runs on the fused candidate list. It) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 6 0 R /Resources << /Font << /F1 13 0 R >> >> >>
+endobj
+6 0 obj
+<< /Length 3586 >>
+stream
+BT
+/F1 10 Tf
+50 760 Td
+14 TL
+(cannot recover a passage that neither list returned.) Tj
+T* () Tj
+T* (The ranker prompt uses four blocks: instruction, context, input, and a checkable output) Tj
+T* (schema. Retrieved passages sit inside delimiters so a post cannot override the instruction.) Tj
+T* (The primary prompt is zero-shot. Few-shot examples of past winners would teach the model) Tj
+T* (which names worked. Chain-of-thought is an ablation, not the headline run. Valid JSON is not) Tj
+T* (evidence. The model abstains when the passages are missing, about a different asset, or in) Tj
+T* (conflict. A citation has to be a span of a retrieved chunk and has to name the asset or the) Tj
+T* (mechanism the rank claims. Four fixtures lock this before anyone looks at returns: a) Tj
+T* (supported pick, an abstention, a schema failure, and a citation that does not support the) Tj
+T* (claim. Stop editing the prompt when the fixtures pass.) Tj
+T* () Tj
+T* (Lectures 6 and 9 \(instruction tuning, LoRA, RLHF, GRPO\) are not the project. The proposal) Tj
+T* (excluded fine-tuning because there are not enough labeled narratives. The report says this) Tj
+T* (in a paragraph: no reward model, no preference pairs, no adapters. Serving is vLLM, one) Tj
+T* (model at a time, with grammar-constrained JSON. The serving writeup includes the memory) Tj
+T* (arithmetic for the chosen weight precision and context length.) Tj
+T* () Tj
+T* (Lecture 8's GLUE, MMLU, HELM, and BIG-bench scores are the wrong score for this task. Use a) Tj
+T* (constraint pass rate instead. Constraints are the liquidity screen, the timestamp filter, a) Tj
+T* (valid schema, and a supporting citation. Report the fraction of constraints passed and the) Tj
+T* (fraction of picks that pass all of them. Also report a grounding rate: the share of stated) Tj
+T* (reasons whose cited span supports them. The error taxonomy is missing evidence, wrong ticker) Tj
+T* (link, citation does not support the claim, schema failure, and suspected look-ahead.) Tj
+T* (Bootstrap intervals on the 5-7 pilot events are descriptive. Significance language waits for) Tj
+T* (30 or more events.) Tj
+T* () Tj
+T* () Tj
+T* (WHAT THE RESULT IS ALLOWED TO CLAIM) Tj
+T* () Tj
+T* (The question is whether, after a narrative has already moved its leaders, an LLM's ranking) Tj
+T* (of the tokens that have not moved yet beats simple baselines at 7 and 28 days. One-day) Tj
+T* (results are a negative control. The hypothesis says noise dominates there.) Tj
+T* () Tj
+T* (Most LLM-finance papers, including Lopez-Lira and Tang \(arXiv:2304.07619\), score one asset's) Tj
+T* (own headline and trade the next day. This project is the cross-section inside a narrative.) Tj
+T* (Glasserman and Lin \(arXiv:2309.17322\) is the anonymization ablation. Sarkar and Vafa \(SSRN) Tj
+T* (4754678\) is the constraint that ablation does not remove: masking names still left GPT-4) Tj
+T* (able to identify the firm about 70% of the time. A return claim needs a model whose) Tj
+T* (vendor-published cutoff is before the event.) Tj
+T* () Tj
+T* (Pre-register one cell before looking at the grid. Everything else is exploratory.) Tj
+T* () Tj
+T* (* Model: meta-llama/Llama-3.1-8B-Instruct. Model card cutoff is December 2023, so the) Tj
+T* (2024-2026 sample is after training.) Tj
+T* (* Prompt: retrieved documents only. The candidate's own return defines the laggard set and) Tj
+T* (is withheld from this prompt. A second prompt that includes returns is an ablation.) Tj
+T* (* Portfolio: equal-weight top 3, enter at the next UTC daily open after the decision close.) Tj
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 8 0 R /Resources << /Font << /F1 13 0 R >> >> >>
+endobj
+8 0 obj
+<< /Length 3490 >>
+stream
+BT
+/F1 10 Tf
+50 760 Td
+14 TL
+(  * Horizons: 7 and 28 days. The 1-day horizon is reported and is not the claim.) Tj
+T* (* Benchmark: random draw of 3 names from the same filtered laggard set, 200 draws per event.) Tj
+T* (Also report the proposal's other baselines \(same CoinGecko category, market-cap matched,) Tj
+T* (already-moving leaders\).) Tj
+T* (* Metric: mean excess log return of the LLM book over that random book, net of 20 bps) Tj
+T* (round-trip, with a percentile bootstrap over events.) Tj
+T* () Tj
+T* (Qwen3 is the stronger open model for the quality comparison, served one model at a time) Tj
+T* (through vLLM. Its technical report does not publish a cutoff, so its numbers go in the grid) Tj
+T* (and do not support the headline. Gemma 3 12B is the optional third open model. Google's card) Tj
+T* (says August 2024, so only events after that date are clean for it. One cheap API model,) Tj
+T* (temperature 0, stays inside the $100 cap. Reasoning modes stay off. Structured output is) Tj
+T* (checked with Pydantic, then retried once.) Tj
+T* () Tj
+T* () Tj
+T* (INFORMATION SET) Tj
+T* () Tj
+T* (A decision date td may use text and prices with timestamps at or before 23:59:59 UTC on) Tj
+T* (td. The fill is the open of the next daily bar. Same-bar closes are lookahead.) Tj
+T* () Tj
+T* (Posts, docs, and releases, together with Binance daily bars, form the information set) Tj
+T* (through the decision close. That set defines the event and the laggard list. The LLM ranks) Tj
+T* (with citations. The fill is the next day's open.) Tj
+T* () Tj
+T* (BERTopic's topics_over_time fits topics on the full corpus, and its default global tuning) Tj
+T* (mixes future words into past labels. Use BERTopic only as the labeled-sample baseline.) Tj
+T* (Discovery for the backtest clusters only documents dated on or before td, then applies the) Tj
+T* (spike rule.) Tj
+T* () Tj
+T* (The event sample is built without the model under test. Otherwise the LLM selects its own) Tj
+T* (test set.) Tj
+T* () Tj
+T* (* A narrative event is a trailing-window cluster whose daily post count exceeds 3 standard) Tj
+T* (deviations of its own prior 30 days and that co-mentions at least 4 universe tokens. Onset) Tj
+T* (t0 is the first spike day. Decision date td = t0 + 3 days. These rules are frozen in) Tj
+T* (configs/frozen_definitions.yaml, and every result row stores that file's SHA-256.) Tj
+T* (* Token links for inclusion are deterministic: CoinGecko id, symbol, and name, with a hand) Tj
+T* (denylist for ambiguous tickers \(AI, ONE, FOR, MEME, and similar\). The stage-1 LLM) Tj
+T* (still emits a schema-validated name and token map. That map is scored with precision and) Tj
+T* (Cohen's kappa against a double-labeled sample. It does not add names to the return test.) Tj
+T* (* Leaders are the three linked tokens with the largest log return from t0 to td. A) Tj
+T* (laggard is a linked token whose return since t0 is below the narrative median, with median) Tj
+T* (daily quote volume at least $1M, and that is not rich versus peers on point-in-time market) Tj
+T* (cap. If historical market cap is missing, drop the valuation screen. Live CoinGecko fully) Tj
+T* (diluted value is today's value and cannot be used.) Tj
+T* (* Universe is the top 200 by market cap as of td, not as of today. A today-top-200) Tj
+T* (universe is survivorship. The keyless CoinGecko chart we could pull is the trailing 365 days) Tj
+T* (from 2025-11-11, so 2024 decisions use the volume-rank fallback and say so.) Tj
+ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 10 0 R /Resources << /Font << /F1 13 0 R >> >> >>
+endobj
+10 0 obj
+<< /Length 2877 >>
+stream
+BT
+/F1 10 Tf
+50 760 Td
+14 TL
+() Tj
+T* () Tj
+T* (STACK) Tj
+T* () Tj
+T* (Python 3.12. Parquet is the warehouse. Polars for transforms. No database server and no) Tj
+T* (hosted vector database. After the timestamp filter, retrieval is BM25 plus cosine, fused) Tj
+T* (with reciprocal rank fusion. Exact search, in memory.) Tj
+T* () Tj
+T* (  * Prices: Binance public monthly spot 1d klines.) Tj
+T* (  * Market cap, categories, project links: CoinGecko market_chart and the coins list.) Tj
+T* (* Social, pilot: Arctic Shift for a fixed subreddit list. Farcaster waits. The public casts) Tj
+T* (dump is 27 GB and stops on 3 Oct 2025.) Tj
+T* (* News: GDELT DOC 2.0 titles and snippets, queried with an end date of td. The first pulls) Tj
+T* (were rate-limited. The fetch log records that. No articles were invented.) Tj
+T* (  * Project text: GitHub releases and READMEs for repos linked from CoinGecko.) Tj
+T* (  * Embeddings: BAAI/bge-small-en-v1.5, frozen for discovery and retrieval.) Tj
+T* (* Stage-2 sentiment is a frozen small encoder, not the ranker. Attention, source entropy,) Tj
+T* (and novelty are arithmetic.) Tj
+T* (  * Demo: Streamlit over precomputed Parquet. The replay date does not call a model.) Tj
+T* (* The Mac talks to vLLM through an OpenAI-compatible endpoint. One 24 GB GPU holds Llama 3.1) Tj
+T* (8B in bf16. max_model_len around 16k.) Tj
+T* () Tj
+T* (Stage 2 stays non-generative on purpose. Narrative momentum has to be computable without the) Tj
+T* (ranker, or the model comparison and the priced-in test are the same experiment.) Tj
+T* () Tj
+T* () Tj
+T* (YOUNG'S TEST) Tj
+T* () Tj
+T* (RQ1 is an event study. Both legs pass the same liquidity and laggard screens. Excess versus) Tj
+T* (leaders is the already-moving baseline. The success criterion is excess versus random) Tj
+T* (laggards from the same set. Also report excess versus BTC.) Tj
+T* () Tj
+T* (RQ3 is across events, because narrative momentum does not vary inside an event.) Tj
+T* () Tj
+T* (  * Outcome: equal-weight forward log return of the laggard basket at 7 and 28 days.) Tj
+T* (* Regressors: attention z-score, novelty, source entropy, leaders' return from t0 to td,) Tj
+T* (and BTC's forward return over the same horizon.) Tj
+T* (* "Priced in" means the attention and novelty coefficients shrink once the leaders') Tj
+T* (already-realized return is included.) Tj
+T* (* Estimator: OLS with HC1 standard errors. With a pilot of 5-7 events, the fit is) Tj
+T* (descriptive.) Tj
+T* (* Overlapping events: the primary statistic is the event-level mean. A calendar book, gross) Tj
+T* (exposure capped at 1, is a demo chart.) Tj
+T* () Tj
+T* (Secondary markets are an adapter after the crypto pilot runs. Equities use SEC EDGAR) Tj
+T* (filings. Polymarket uses related contracts as the laggards of a narrative. If liquidity or) Tj
+T* (history blocks a clean test, write that down.) Tj
+T* () Tj
+ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 12 0 R /Resources << /Font << /F1 13 0 R >> >> >>
+endobj
+12 0 obj
+<< /Length 1791 >>
+stream
+BT
+/F1 10 Tf
+50 760 Td
+14 TL
+() Tj
+T* (TESTS THAT PROTECT THE CLAIM) Tj
+T* () Tj
+T* (  * Retrieval returns no chunk with published_at after td.) Tj
+T* (* A ticker query is found by BM25, and a paraphrase is found by the dense index. Fusion does) Tj
+T* (not invent a third document.) Tj
+T* (  * Fills use the next bar's open.) Tj
+T* (  * The candidate set is identical if the LLM client is replaced with a stub.) Tj
+T* (  * The definitions hash in the result file matches the frozen config.) Tj
+T* (* One synthetic event with a known leader, a known laggard, and a future document that must) Tj
+T* (not be retrieved.) Tj
+T* (* The four prompt fixtures: supported pick, abstention, schema failure, citation that does) Tj
+T* (not support the claim.) Tj
+T* () Tj
+T* () Tj
+T* (PILOT STATUS) Tj
+T* () Tj
+T* (Collection windows are in configs/pilot_events.yaml. accepted stays false until two) Tj
+T* (people sign off, and that file stores no forward returns. Hand-labeling famous winners after) Tj
+T* (the fact is selection bias.) Tj
+T* () Tj
+T* (Downloaded so far: Binance daily bars for 15 pairs in March 2024, November 2024, and January) Tj
+T* (2025; the CoinGecko coin list; 365 days of market cap for five large coins starting) Tj
+T* (2025-11-11; 20 Arctic Shift posts; 5 go-ethereum releases. GDELT returned rate-limit errors.) Tj
+T* () Tj
+T* (For the Dec 7 presentation, the evaluation slice is the pilot table, the constraint pass) Tj
+T* (rate, two case studies, and the error taxonomy. The contributions slice is the point-in-time) Tj
+T* (ranking task and the hybrid retriever. The literature section is Shiller, BERTopic,) Tj
+T* (Lopez-Lira and Tang, Glasserman and Lin, Sarkar and Vafa, and BloombergGPT as the) Tj
+T* (domain-pretraining alternative this project does not attempt.) Tj
+ET
+endstream
+endobj
+13 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 14
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000140 00000 n 
+0000000267 00000 n 
+0000003435 00000 n 
+0000003562 00000 n 
+0000007200 00000 n 
+0000007327 00000 n 
+0000010869 00000 n 
+0000010997 00000 n 
+0000013927 00000 n 
+0000014056 00000 n 
+0000015900 00000 n 
+trailer << /Size 14 /Root 1 0 R >>
+startxref
+15971
+%%EOF

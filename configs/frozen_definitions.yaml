@@ -1,0 +1,51 @@
+# Scientific definitions. Hash this file into every result row.
+# Change it only by an explicit decision recorded before any new return is read.
+version: 1
+market: crypto
+universe:
+  rule: point_in_time_top_market_cap
+  size: 200
+  fallback_rule: trailing_30d_median_quote_volume
+  fallback_label: volume_rank_not_market_cap
+event:
+  spike_sigma: 3.0
+  spike_lookback_days: 30
+  min_linked_tokens: 4
+  decision_lag_days: 3
+  leader_count: 3
+  min_median_quote_volume_usd: 1000000
+  cluster_cosine_threshold: 0.75
+  valuation_screen: point_in_time_market_cap_vs_peers
+  drop_valuation_screen_if_history_missing: true
+execution:
+  timezone: UTC
+  information_cutoff: "23:59:59"
+  fill: next_utc_daily_open
+  exit: close_of_bar_horizon_minus_one
+  cost_bps_round_trip: 20
+  reported_horizons_days: [1, 7, 28]
+  primary_horizons_days: [7, 28]
+  top_k: 3
+  random_baseline_draws: 200
+primary_cell:
+  model: meta-llama/Llama-3.1-8B-Instruct
+  knowledge_cutoff: "2023-12"
+  prompt: documents_only
+  temperature: 0
+  reasoning: off
+  context: [docs, forums, news, github]
+  withheld_from_prompt: [candidate_return_since_t0]
+retrieval:
+  methods: [bm25, dense]
+  fusion: reciprocal_rank_fusion
+  rrf_c: 60
+  exact_search: true
+  approximate_nearest_neighbor: false
+  top_k_passages: 8
+embedder:
+  production: BAAI/bge-small-en-v1.5
+  dimension: 384
+significance:
+  min_events_for_claim: 30
+  pilot_intervals: descriptive_only
+ambiguous_symbols: [AI, ONE, FOR, MEME, CREAM, ANY, ALL, DATA, GAME, HIGH, LOW]

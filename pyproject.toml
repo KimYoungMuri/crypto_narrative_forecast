@@ -1,0 +1,32 @@
+[project]
+name = "narrative-forecast"
+version = "0.1.0"
+description = "Point-in-time crypto narrative ranking for COMS E6998-007"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=1.26",
+  "polars>=1.0",
+  "pyarrow>=14",
+  "pydantic>=2",
+  "pyyaml>=6",
+  "scikit-learn>=1.4",
+]
+
+[project.optional-dependencies]
+demo = ["streamlit>=1.32"]
+embed = ["sentence-transformers>=3.0"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+narrative = "narrative.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
