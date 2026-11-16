@@ -1,0 +1,29 @@
+[
+ {
+  "source": "reddit",
+  "docs": 121632,
+  "first": "2024-01-31",
+  "last": "2024-12-03",
+  "days": 128,
+  "restaking": 447,
+  "ai_agents": 148
+ },
+ {
+  "source": "github",
+  "docs": 41751,
+  "first": "2013-12-23",
+  "last": "2026-11-15",
+  "days": 3500,
+  "restaking": 145,
+  "ai_agents": 10
+ },
+ {
+  "source": "gdelt",
+  "docs": 114055,
+  "first": "2024-01-31",
+  "last": "2024-12-03",
+  "days": 128,
+  "restaking": 346,
+  "ai_agents": 48
+ }
+]

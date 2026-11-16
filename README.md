@@ -41,6 +41,25 @@ python -m narrative.cli fetch-pilot
 
 This pulls Binance daily bars, a CoinGecko list and market-cap history, a GDELT sample, one Arctic Shift request, and recent go-ethereum releases. Each source records `ok` or `error` in `data/processed/fetch_log.parquet`. A failed source does not invent rows.
 
+## Text corpus and universe
+
+`docs/data_sources.md` has every source and its limits. `docs/pilot_data_coverage.md` has what was collected for the two pilot windows.
+
+```bash
+python scripts/build_universe.py      # Binance bars, point-in-time top 200 by volume
+python scripts/fetch_github.py --window restaking-2024-03 --window ai-agents-2024-11 --extra-symbol VIRTUALUSDT
+python scripts/fetch_reddit.py --window restaking-2024-03 --window ai-agents-2024-11
+python scripts/fetch_gdelt.py  --window restaking-2024-03 --window ai-agents-2024-11
+python scripts/fetch_farcaster.py --window restaking-2024-03 --window ai-agents-2024-11   # reads about 12.6 GB
+python scripts/fetch_wayback_x.py --window ai-agents-2024-11   # archived tweets of the accounts in configs/sources.yaml
+python scripts/build_corpus.py        # data/processed/corpus/docs.parquet + coverage_by_day.csv
+python scripts/pipeline_check.py      # runs discover_events and retrieve on a slice; needs pip install -e ".[embed]"
+```
+
+Run `fetch_github.py` before the news and Farcaster fetches: it writes the ticker list their crypto filter reads.
+
+Each script skips what it already has, so rerunning fills only the gaps. `narrative.sources.adapter` turns `docs.parquet` into the frames `discover.py` and `retrieve.py` read.
+
 ## Layout
 
 - `src/narrative/discover.py` clusters a trailing window and applies the spike rule.

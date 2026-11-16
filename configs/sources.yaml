@@ -1,0 +1,66 @@
+# Collection settings for the text corpus. Fixed before any return is read.
+# Changing the subreddit list changes the sample; record why in docs/LOG or the report.
+reddit:
+  subreddits:
+    # The pilot's original list
+    - ethfinance
+    - ethstaker
+    - ethtrader
+    - defi
+    - solana
+    - CryptoTechnology
+    # Added 2026-11-14: general crypto venues, so a narrative is not seen only where it was expected
+    - CryptoCurrency
+    - CryptoMarkets
+    - ethereum
+    - altcoin
+    - CryptoMoonShots
+    - SatoshiStreetBets
+windows:
+  # Pilot windows with their 30-day baselines and the 3-day decision lag.
+  - id: restaking-2024-03
+    start: "2024-01-31"
+    end: "2024-04-03"
+  - id: ai-agents-2024-11
+    start: "2024-10-01"
+    end: "2024-12-03"
+  # Full study period (run after the pilots): December 2023 for baselines through September 2026.
+  - id: full
+    start: "2023-12-01"
+    end: "2026-09-30"
+github:
+  # CoinGecko has no repo link for these; filled by hand from the projects' own sites.
+  overrides:
+    eigenlayer: ["https://github.com/Layr-Labs/eigenlayer-contracts", "https://github.com/Layr-Labs/eigenda"]
+  # Binance symbol -> CoinGecko id, for pairs Binance has delisted (CoinGecko's Binance table no longer has them)
+  # and whose ticker another coin now uses. Checked by hand 2026-11-15.
+  coin_ids:
+    ALPHA: alpha-finance
+    BURGER: burger-swap
+    CHESS: null   # Tranchess is no longer on CoinGecko
+    DATA: streamr
+    EOS: eos
+    HIGH: highstreet
+    KEY: null     # SelfKey is no longer on CoinGecko
+    LIT: litentry
+    LOOM: loom-network-new
+    MOB: mobilecoin
+    OM: mantra
+    OMNI: null    # Omni Network is no longer on CoinGecko
+    PROS: prosper
+    REI: rei-network
+    TON: the-open-network
+wayback_x:
+  # Accounts whose archived tweets are read from the Wayback Machine (scripts/fetch_wayback_x.py).
+  # Chosen 2026-11-15 knowing which narratives ran, so these tweets are evidence for retrieval only,
+  # never an input to discovery. A list fixed without hindsight would be the official account of every universe token.
+  accounts:
+    - eigenlayer
+    - ether_fi
+    - RenzoProtocol
+    - pendle_fi
+    - ai16zdao
+    - virtuals_io
+    - truth_terminal
+    - shawmakesmagic
+    - aixbt_agent

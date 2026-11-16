@@ -1,0 +1,38 @@
+# Token terms for the GDELT crypto filter, beyond the general words in narrative.sources.gdelt.CORE.
+# Built 2026-11-15 from the names of every token in the volume top 200 on any day of the pilot windows,
+# then split by hand. This list decides which news rows are collected. It decides nothing about events:
+# clustering, the spike rule and ticker linking never read it.
+# A check on 2024-03-11 found the general words alone missed about one crypto article in five,
+# nearly all of them stories that name one token ("Chainlink Price Forecast", "Arbitrum Community Reverses...").
+
+# A title or URL containing one of these is kept. Each is a name with no everyday meaning.
+plain:
+  [Cardano, SingularityNET, Fetch.ai, Algorand, AltLayer, Ankr, ApeCoin, Arweave, Arbitrum, Audius, Axelar,
+   Axie Infinity, BakerySwap, BounceBit, Bitcoin Cash, Biconomy, Bluzelle, BinaryX, BarnBridge, Biswap, Coin98,
+   PancakeSwap, Catizen, Chromia, Chiliz, Nervos, Cartesi, Streamr, Dogecoin, Polkadot, Dymension, MultiversX,
+   Elrond, Ethena, Enjin, Ethereum Name Service, Ethereum Classic, Ether.fi, Etherfi, Bonfida, Filecoin,
+   Aavegotchi, Gitcoin, Hashflow, Hamster Kombat, Illuvium, io.net, JasmyCoin, Klaytn, Chainlink, Lista DAO,
+   Litentry, Livepeer, Liquity, Loopring, Litecoin, Terra Luna, Decentraland, MobileCoin, Moonriver, Moonbeam,
+   Numeraire, Notcoin, PlayDapp, ConstitutionDAO, Polymesh, Powerledger, Pyth Network, Quickswap, SuperRare,
+   Raydium, iExec, THORChain, Ravencoin, Siacoin, Synthetix, SSV Network, Stargate Finance, Stratis, Starknet,
+   Syscoin, Bittensor, Celestia, Tokocrypto, Tellor, TrueFi, Uniswap, VeChain, Virtuals Protocol, dogwifhat,
+   WINkLink, Worldcoin, Monero, yearn.finance, Yield Guild Games, Horizen, Zilliqa, ZKsync, LayerZero,
+   0x Protocol, Aave, Acala, Alchemy Pay, Aevo, Aptos, dYdX, FLOKI, Hedera, IoTeX, Lido DAO, Lido Finance,
+   Curve Finance, Pendle, Tezos, Zcash, Qtum, Renzo Protocol, Osmosis DEX, Radiant Capital, Trust Wallet,
+   Baby Doge, Smooth Love Potion, Manta Network, Mask Network, Ocean Protocol, Theta Network, Mina Protocol,
+   NEAR Protocol, Injective Protocol, Internet Computer Protocol, Shiba Inu coin, Polygon MATIC, Kelp DAO,
+   Puffer Finance, AI16Z, aixbt, Truth Terminal, Stellar Lumens, Optimism Foundation, OP Mainnet]
+
+# Kept only when the title also has a market word (see MARKET in gdelt.py). Each has another common meaning.
+with_market_word:
+  [Avalanche, Polygon, Cosmos, Kusama, Kadena, Arkham, Shiba Inu, Injective, Fantom, Celo,
+   IOTA, Jito, Kava, Pepe, TRON, Wormhole, Bonk, Astar, Api3, Storj, SKALE, Ronin, Metis, Render, Renzo, Kaia,
+   Sushi, Compound, Maker, Synapse, Stacks, Scroll, Harmony, Terra, Flow, Dash, Waves, Secret Network, Oasis Network,
+   The Graph, The Sandbox, Immutable, Gala, Golem, Lisk, Ontology, Conflux, Blur, Banana Gun, Peanut the Squirrel,
+   Virtuals, EigenDA]
+
+# Tickers too short or too ordinary to trust even in "(XYZ)" form.
+skip_symbols: [AI, ONE, FOR, MEME, CREAM, ANY, ALL, DATA, GAME, HIGH, LOW, T, W, G, ID, IO, IQ, SC, OG, OP, OM, AR, QI,
+               SUN, WIN, HOT, KEY, BAR, GAS, PSG, ACT, ACE, ALT, ARK, BB, DIA, EDU, HOOK, MASK, SUPER, RARE, MAGIC,
+               PORTAL, FLOW, NEAR, DASH, BAND, SAND, RAY, JOE, COMP, UNI, SAGA, PROS, PROM, GMT, BOND, RAD, MOB, NOT,
+               DOGS, TURBO, FRONT, ALPHA, CYBER, PIXEL, SPELL, FLUX, BLUR, BONK, GLM, ONG, ONT, POND, AMP, TRU, TON]
