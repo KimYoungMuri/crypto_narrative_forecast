@@ -9,3 +9,4 @@ data/raw/
 *.egg-info/
 .DS_Store
 .ipynb_checkpoints/
+data/processed/corpus/docs.parquet

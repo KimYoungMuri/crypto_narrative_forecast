@@ -1,0 +1,71 @@
+# Probe vocabulary for the X data feasibility study. Not a frozen definition.
+# Validation themes only. Discovery must not depend on this list.
+# Patterns are case-insensitive and matched on word boundaries. A leading $ means a cashtag.
+narratives:
+  restaking:
+    - restaking
+    - restake
+    - restaked
+    - liquid restaking
+    - eigenlayer
+    - eigen layer
+    - eigenda
+    - $eigen
+    - ether.fi
+    - etherfi
+    - $ethfi
+    - weeth
+    - renzo
+    - $rez
+    - ezeth
+    - puffer finance
+    - pufeth
+    - kelp dao
+    - kelpdao
+    - rseth
+    - symbiotic
+    - karak
+    - actively validated services
+    - LRTs
+  ai_agents:
+    - ai agent
+    - ai agents
+    - autonomous agent
+    - autonomous agents
+    - agentic
+    - virtuals protocol
+    - $virtual
+    - ai16z
+    - $ai16z
+    - elizaos
+    - eliza framework
+    - truth terminal
+    - goatseus
+    - $goat
+    - aixbt
+    - $aixbt
+    - zerebro
+    - $zerebro
+    - griffain
+    - $griffain
+    - agent token
+    - agent tokens
+generic_crypto:
+  - crypto
+  - cryptocurrency
+  - bitcoin
+  - ethereum
+  - blockchain
+  - defi
+  - web3
+  - airdrop
+  - altcoin
+  - altcoins
+  - memecoin
+  - onchain
+  - on-chain
+  - token
+  - tokens
+  - stablecoin
+  - solana
+  - tvl

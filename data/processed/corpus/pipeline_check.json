@@ -1,0 +1,178 @@
+{
+ "slice": [
+  {
+   "source": "gdelt",
+   "len": 7110
+  },
+  {
+   "source": "github",
+   "len": 1516
+  },
+  {
+   "source": "reddit",
+   "len": 8051
+  }
+ ],
+ "aliases": 193,
+ "events": 11,
+ "as_of": "2024-04-03",
+ "events_table": [
+  {
+   "cluster_id": 13,
+   "t0": "2024-03-11",
+   "td": "2024-03-14",
+   "coin_ids": [
+    "celestia",
+    "ethereum",
+    "ethereum-classic",
+    "gas"
+   ],
+   "spike_count": 8,
+   "n_docs": 124
+  },
+  {
+   "cluster_id": 41,
+   "t0": "2024-03-04",
+   "td": "2024-03-07",
+   "coin_ids": [
+    "dogecoin",
+    "dogwifcoin",
+    "ethereum",
+    "pepe",
+    "shiba-inu",
+    "the-graph"
+   ],
+   "spike_count": 6,
+   "n_docs": 92
+  },
+  {
+   "cluster_id": 58,
+   "t0": "2024-03-10",
+   "td": "2024-03-13",
+   "coin_ids": [
+    "aave",
+    "compound-governance-token",
+    "ethereum",
+    "ethereum-classic"
+   ],
+   "spike_count": 5,
+   "n_docs": 101
+  },
+  {
+   "cluster_id": 79,
+   "t0": "2024-03-11",
+   "td": "2024-03-14",
+   "coin_ids": [
+    "avalanche-2",
+    "bitcoin",
+    "cardano",
+    "litecoin",
+    "polkadot",
+    "ripple"
+   ],
+   "spike_count": 6,
+   "n_docs": 143
+  },
+  {
+   "cluster_id": 87,
+   "t0": "2024-03-18",
+   "td": "2024-03-21",
+   "coin_ids": [
+    "apecoin",
+    "bitcoin",
+    "constitutiondao",
+    "dogwifcoin",
+    "magic",
+    "optimism",
+    "solana"
+   ],
+   "spike_count": 29,
+   "n_docs": 724
+  },
+  {
+   "cluster_id": 104,
+   "t0": "2024-03-17",
+   "td": "2024-03-20",
+   "coin_ids": [
+    "apecoin",
+    "bitcoin",
+    "ethereum",
+    "ethereum-classic",
+    "maverick-protocol",
+    "stratis",
+    "woo-network"
+   ],
+   "spike_count": 9,
+   "n_docs": 160
+  },
+  {
+   "cluster_id": 146,
+   "t0": "2024-03-13",
+   "td": "2024-03-16",
+   "coin_ids": [
+    "arbitrum",
+    "ethereum",
+    "gas",
+    "optimism"
+   ],
+   "spike_count": 3,
+   "n_docs": 14
+  },
+  {
+   "cluster_id": 431,
+   "t0": "2024-03-01",
+   "td": "2024-03-04",
+   "coin_ids": [
+    "cardano",
+    "dogwifcoin",
+    "holotoken",
+    "pepe",
+    "shiba-inu",
+    "solana"
+   ],
+   "spike_count": 5,
+   "n_docs": 281
+  },
+  {
+   "cluster_id": 1046,
+   "t0": "2024-03-05",
+   "td": "2024-03-08",
+   "coin_ids": [
+    "bonk",
+    "floki",
+    "pepe",
+    "shiba-inu"
+   ],
+   "spike_count": 1,
+   "n_docs": 1
+  },
+  {
+   "cluster_id": 1324,
+   "t0": "2024-03-17",
+   "td": "2024-03-20",
+   "coin_ids": [
+    "bitcoin",
+    "ethereum",
+    "joe",
+    "ripple",
+    "solana"
+   ],
+   "spike_count": 1,
+   "n_docs": 1
+  },
+  {
+   "cluster_id": 1423,
+   "t0": "2024-03-21",
+   "td": "2024-03-24",
+   "coin_ids": [
+    "bonk",
+    "dogwifcoin",
+    "floki",
+    "pepe",
+    "solana"
+   ],
+   "spike_count": 1,
+   "n_docs": 1
+  }
+ ]
+}
