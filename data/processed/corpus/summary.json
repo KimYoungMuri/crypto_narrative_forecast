@@ -1,12 +1,30 @@
 [
  {
-  "source": "reddit",
-  "docs": 121632,
+  "source": "gdelt",
+  "docs": 83319,
   "first": "2024-01-31",
   "last": "2024-12-03",
   "days": 128,
-  "restaking": 447,
-  "ai_agents": 148
+  "restaking": 247,
+  "ai_agents": 47
+ },
+ {
+  "source": "x",
+  "docs": 576,
+  "first": "2024-10-01",
+  "last": "2024-12-03",
+  "days": 58,
+  "restaking": 221,
+  "ai_agents": 1
+ },
+ {
+  "source": "reddit",
+  "docs": 89734,
+  "first": "2024-01-31",
+  "last": "2024-12-03",
+  "days": 128,
+  "restaking": 415,
+  "ai_agents": 137
  },
  {
   "source": "github",
@@ -16,14 +34,5 @@
   "days": 3500,
   "restaking": 145,
   "ai_agents": 10
- },
- {
-  "source": "gdelt",
-  "docs": 114055,
-  "first": "2024-01-31",
-  "last": "2024-12-03",
-  "days": 128,
-  "restaking": 346,
-  "ai_agents": 48
  }
 ]

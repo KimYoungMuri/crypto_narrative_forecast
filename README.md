@@ -52,7 +52,7 @@ python scripts/fetch_reddit.py --window restaking-2024-03 --window ai-agents-202
 python scripts/fetch_gdelt.py  --window restaking-2024-03 --window ai-agents-2024-11
 python scripts/fetch_farcaster.py --window restaking-2024-03 --window ai-agents-2024-11   # reads about 12.6 GB
 python scripts/fetch_wayback_x.py --window ai-agents-2024-11   # archived tweets of the accounts in configs/sources.yaml
-python scripts/build_corpus.py        # data/processed/corpus/docs.parquet + coverage_by_day.csv
+python scripts/build_corpus.py        # cleans and merges: docs.parquet, cleaning_report.csv, coverage_by_day.csv
 python scripts/pipeline_check.py      # runs discover_events and retrieve on a slice; needs pip install -e ".[embed]"
 ```
 

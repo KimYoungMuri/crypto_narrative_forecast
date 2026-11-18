@@ -1,4 +1,6 @@
-"""Merge every text source into data/processed/corpus/docs.parquet and write a per-day coverage table.
+"""Merge every text source into data/processed/corpus/docs.parquet, cleaned, and write a per-day coverage table.
+
+Cleaning rules are in narrative.sources.clean; cleaning_report.csv counts what each rule dropped.
 
 Coverage counts all documents per source per day, and the subset that mentions each pilot theme
 (text match from configs/x_probe_terms.yaml with a crypto-context check). This is a data check,
@@ -11,24 +13,33 @@ from pathlib import Path
 import polars as pl
 
 from narrative.config import PACKAGE_ROOT
+from narrative.sources.clean import clean
 from narrative.sources.common import docs_frame
 from narrative.xdata.match import TermMatcher
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--without", action="append", default=[], help="leave a source out, for example one still downloading")
+ap.add_argument("--with", dest="extra", action="append", default=[], choices=["farcaster"],
+                help="merge an optional source into docs.parquet (Farcaster is written to its own file by default)")
 args = ap.parse_args()
 raw = PACKAGE_ROOT / "data" / "raw"
 out = PACKAGE_ROOT / "data" / "processed" / "corpus"
 out.mkdir(parents=True, exist_ok=True)
 parts = []
-for pattern in ["reddit/*/*.parquet", "gdelt/*.parquet", "github/releases/*.parquet", "farcaster/parts/*.parquet", "wayback_x/*.parquet"]:
+for pattern in ["reddit/*/*.parquet", "gdelt/*.parquet", "github/releases/*.parquet", "wayback_x/*.parquet", "farcaster/parts/*.parquet"]:
     files = sorted(raw.glob(pattern))
-    if files and pattern.split("/")[0] not in args.without:
+    if files:
         parts.append(pl.concat([pl.read_parquet(f) for f in files]))
 docs = pl.concat(parts) if parts else docs_frame([])
-# Farcaster replies stay in data/raw only: Reddit is collected as posts without comments, and the same rule applies here.
-docs = docs.filter(~((pl.col("source") == "farcaster") & (pl.col("subsource") == "reply")))
-docs = docs.unique("doc_id", keep="first").sort("published_at")
+docs, report = clean(docs.unique("doc_id", keep="first"))
+print(report)
+report.write_csv(out / "cleaning_report.csv")
+# Farcaster is several times larger than everything else together, so it gets its own file unless asked for.
+farcaster = docs.filter(pl.col("source") == "farcaster").sort("published_at")
+if farcaster.height:
+    farcaster.write_parquet(out / "farcaster.parquet")
+if "farcaster" not in args.extra:
+    docs = docs.filter(pl.col("source") != "farcaster")
+docs = docs.sort("published_at")
 docs.write_parquet(out / "docs.parquet")
 
 matcher = TermMatcher()
