@@ -10,3 +10,4 @@ data/raw/
 .DS_Store
 .ipynb_checkpoints/
 data/processed/corpus/docs.parquet
+data/processed/corpus/farcaster.parquet

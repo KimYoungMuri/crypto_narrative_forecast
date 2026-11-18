@@ -46,15 +46,19 @@ A Binance ticker is not unique on CoinGecko (LIT, ONE and TON each name several 
 
 ## The crypto filter for news and Farcaster
 
-`narrative.sources.gdelt.build_matcher` keeps a title or URL when it has a general crypto word (`CORE`), or a token name with no everyday meaning (`plain` in `configs/gdelt_terms.yaml`), or a market word such as "price" or "mainnet" together with an ambiguous name (`with_market_word`) or a ticker written as `(ZIL)` or `$LINK`. The word list was built from the tokens in the volume top 200 during the pilot windows. It decides which rows are collected and nothing else: clustering, the spike rule and ticker linking never read it. The Farcaster filter is the same rule plus the theme terms in `configs/x_probe_terms.yaml`.
+`narrative.sources.gdelt.build_matcher` keeps a title or URL when it has a general crypto word (`CORE`), or a word that is crypto only as written or beside a market word (`CASED` and `WEAK`: "Ripple" but not "ripples", "token" only next to "price" or "airdrop"), or a token name with no everyday meaning (`plain` in `configs/gdelt_terms.yaml`), or a market word such as "price" or "mainnet" together with an ambiguous name (`with_market_word`) or a ticker written as `(ZIL)` or `$LINK`. The word list was built from the tokens in the volume top 200 during the pilot windows. It decides which rows are collected and nothing else: clustering, the spike rule and ticker linking never read it. The Farcaster filter is the same rule plus the theme terms in `configs/x_probe_terms.yaml`.
 
 ## Farcaster
 
-The dump is one Parquet file ordered by author id, so a window cannot be cut out by time: every row group is read once, for the six columns needed. `data/raw/farcaster/parts/` holds the crypto casts inside the windows, replies included, and `data/raw/farcaster/counts/` holds all casts per day, the denominator for a volume share. `build_corpus.py` leaves replies out, as Reddit is collected without comments. Reaction counts are a separate dataset and are not read.
+The dump is one Parquet file ordered by author id, so a window cannot be cut out by time: every row group is read once, for the six columns needed. `data/raw/farcaster/parts/` holds the crypto casts inside the windows, replies included, and `data/raw/farcaster/counts/` holds all casts per day, the denominator for a volume share. Reaction counts are a separate dataset and are not read. After cleaning, Farcaster goes to `data/processed/corpus/farcaster.parquet`; `build_corpus.py --with farcaster` merges it into `docs.parquet`. `docs/pilot_data_coverage.md` says why it is separate.
 
 ## Archived tweets
 
 The Wayback Machine stores some tweets as X API v2 JSON under the tweet's URL, stamped with the second the tweet was posted. `fetch_wayback_x.py` lists those copies for each account in `wayback_x.accounts`, keeps the ones posted inside the window (the tweet id encodes its time), and reads the text. It needs no X login, key or payment, and it makes about one request per tweet to web.archive.org. Plain retweets are skipped. Like and view counts in the JSON are not stored. The account list is a choice made today, so these tweets are evidence text for retrieval, not a volume signal.
+
+## Cleaning
+
+`narrative.sources.clean` runs inside `build_corpus.py`. Raw files are never changed. The rules drop Farcaster replies, texts under 20 letters, generated price lines in the news, Farcaster tip and giveaway posts, non-English text, and repeated copies of the same text (the earliest stays). Each reads only the document's own text. `data/processed/corpus/cleaning_report.csv` counts what each rule dropped per source.
 
 ## Feeding the pipeline
 

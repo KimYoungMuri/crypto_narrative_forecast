@@ -20,7 +20,7 @@ import polars as pl
 import pyarrow.parquet as pq
 
 from narrative.sources.common import DOC_SCHEMA, utc
-from narrative.sources.gdelt import CORE, MARKET, _alternation, build_matcher
+from narrative.sources.gdelt import CORE, MARKET, WEAK, _alternation, build_matcher
 
 REPO = "jc4p/farcaster-casts"
 EPOCH = 1609459200  # Farcaster time counts seconds from 2021-01-01 UTC
@@ -47,9 +47,9 @@ def build_keep(terms_path: Path | None = None, symbol_map: Path | None = None):
     news = build_matcher(terms_path, symbol_map)
     themes = TermMatcher()
     plain = load_yaml(terms_path).get("plain", []) if terms_path.exists() else []
-    # Every text the exact rule accepts has a CORE word, a MARKET word, a plain name or a theme term.
+    # Every text the exact rule accepts has a CORE or WEAK word (CASED words are WEAK words), a MARKET word, a plain name or a theme term.
     superset = "(?i)" + "|".join(
-        p for p in (CORE.pattern, MARKET.pattern, _alternation(plain), themes.prefilter()[0].removeprefix("(?i)")) if p
+        p for p in (CORE.pattern, WEAK.pattern, MARKET.pattern, _alternation(plain), themes.prefilter()[0].removeprefix("(?i)")) if p
     )
 
     def keep(text: str) -> bool:

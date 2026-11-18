@@ -129,6 +129,11 @@ def test_gdelt_filter_keeps_token_stories_and_drops_lookalikes(tmp_path):
     assert not keep(u, "US, Jordanian militaries airdrop another 11,500 meals into northern Gaza")
     assert not keep(u, "Buy ONE get one free: trading tips (ONE)")  # skipped ticker
     assert keep(u, "Bitcoin zooms to record beyond $72,000")
+    assert not keep(u, "Sleep Token add extra dates to 2024 UK arena tour")  # a band
+    assert not keep(u, "Red Sea blockade ripples reach Israel's container ports")
+    assert not keep("https://example.com/sport/player-2-of-the-week", "Forum thread")  # "layer 2" inside "player 2"
+    assert keep(u, "Ripple to acquire Standard Custody")
+    assert keep(u, "CoinEx Token (CET) One Day Volume Reaches $66,589.19")
 
 
 def test_adapter_shapes_posts_and_limits_aliases_to_the_day(tmp_path):
@@ -199,3 +204,35 @@ def test_wayback_tweet_docs_use_the_archived_text_and_skip_retweets_and_counts()
     assert "like_count" not in str(doc)
     retweet = {"data": {"id": "6", "created_at": "2024-11-01T10:00:00.000Z", "text": "RT @a: cut…", "referenced_tweets": [{"type": "retweeted", "id": "1"}]}}
     assert to_doc(retweet, "virtuals_io", now) is None
+
+
+def test_cleaning_drops_noise_once_per_rule_and_keeps_the_earliest_copy():
+    from narrative.sources.clean import clean
+    from narrative.sources.common import docs_frame
+
+    now = datetime.now(timezone.utc)
+
+    def doc(i, source, sub, title, text, day=1):
+        return {"doc_id": f"{source}:{i}", "source": source, "subsource": sub, "published_at": datetime(2024, 3, day, tzinfo=timezone.utc),
+                "title": title, "text": text, "url": "u", "author": None, "retrieved_at": now}
+
+    docs = docs_frame([
+        doc(1, "gdelt", "a.com", "Zilliqa Price Tops $0.02 on Exchanges (ZIL)", ""),
+        doc(2, "gdelt", "a.com", "EigenLayer opens restaking deposits again", "", day=2),
+        doc(3, "gdelt", "a.com", "EigenLayer opens restaking deposits again", "", day=3),   # same site, later copy
+        doc(4, "gdelt", "b.com", "EigenLayer opens restaking deposits again", "", day=4),   # another site: kept
+        doc(5, "reddit", "defi", "Hbar", "[removed]"),
+        doc(6, "reddit", "defi", "Is liquid restaking worth the risk right now?", "[removed]"),
+        doc(7, "farcaster", "reply", "", "I agree, restaking yields look stretched to me"),
+        doc(8, "farcaster", "feed", "", "like and recast to win 500 $DEGEN from the restaking pool"),
+        doc(9, "farcaster", "feed", "", "ระบบนี้ดีมากเลย bitcoin ขึ้นแรงมากวันนี้ ทุกคนคิดว่ายังไง"),
+        doc(10, "x", "ether_fi", "", "@a @b 👏 https://t.co/x"),
+        doc(11, "github", "org/repo", "org/repo v1", ""),
+    ])
+    kept, report = clean(docs)
+    assert sorted(kept["doc_id"].to_list()) == ["gdelt:2", "gdelt:4", "github:11", "reddit:6"]
+    rows = {r["source"]: r for r in report.to_dicts()}
+    assert rows["gdelt"]["price_bot"] == 1 and rows["gdelt"]["duplicate"] == 1
+    assert rows["farcaster"]["farcaster_reply"] == 1 and rows["farcaster"]["promo"] == 1 and rows["farcaster"]["not_english"] == 1
+    assert rows["reddit"]["too_short"] == 1 and rows["x"]["too_short"] == 1
+    assert all(r["raw"] == r["kept"] + sum(r[k] for k in ("farcaster_reply", "too_short", "price_bot", "promo", "not_english", "duplicate")) for r in rows.values())

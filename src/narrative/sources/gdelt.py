@@ -2,7 +2,7 @@
 
 The DOC API only searches recent months and rate-limits per IP, so it cannot serve 2024 decisions.
 Each GKG file is streamed, filtered to crypto by URL and page title, and discarded.
-The filter is general crypto words (CORE) plus token names and tickers from configs/gdelt_terms.yaml.
+The filter is general crypto words (CORE, CASED, WEAK) plus token names and tickers from configs/gdelt_terms.yaml.
 published_at is GDELT's crawl batch time, which is at or after the real publication, so it never leaks forward.
 """
 
@@ -26,15 +26,26 @@ import polars as pl
 from narrative.sources.common import USER_AGENT, docs_frame, utc
 
 BASE = "https://data.gdeltproject.org/gdeltv2/{stamp}.gkg.csv.zip"
+# General crypto words. CORE is enough on its own. CASED words are enough only as written, in the title
+# ("Ripple", not "ripples of war"; "Tether", not "untethered"). WEAK words have everyday meanings (the band
+# Sleep Token, Samsung DeX, people named Satoshi), so they count only beside a market word.
 CORE = re.compile(
-    r"crypto|bitcoin|\bbtc\b|ethereum|\beth\b|blockchain|\bdefi\b|stablecoin|altcoin|memecoin|meme coin|web3|"
-    r"solana|binance|coinbase|restak|eigenlayer|\btoken|onchain|on-chain|\bnft|tether|\bxrp\b|ripple|"
-    r"dogecoin|layer[- ]?2|\bdao\b|\bdex\b|satoshi|halving|spot etf",
+    r"crypto|bitcoin|\bbtc\b|ethereum|blockchain|\bdefi\b|stablecoin|altcoin|memecoin|meme coin|web3|"
+    r"solana|binance|coinbase|restak|eigenlayer|onchain|on-chain|\bnfts?\b|\bxrp\b|"
+    r"dogecoin|\blayer[- ]?2s?\b|spot etf|tokeni[sz]",
     re.I,
 )
+CASED = re.compile(r"\b(Ripple(?! Effects?)|Tether|DAOs?|ETH(?! Zurich))\b")
+WEAK = re.compile(r"\b(tokens?|dex|dao|satoshi|halving|ripple|tether|eth)\b", re.I)
 MARKET = re.compile(
     r"\b(price|prices|token|tokens|coin|coins|trading|traders|rally|rallies|surge|surges|soars?|plunges?|mainnet|testnet|"
     r"staking|protocol|tvl|market cap|bullish|bearish|whales?|airdrop|listing|exchange|altcoins?|wallet)\b",
+    re.I,
+)
+# A wider list, used only beside a WEAK word.
+CONTEXT = re.compile(
+    MARKET.pattern[:-3] + r"|market cap(?:italization)?|market|volume|unlocks?|mining|miners?|swaps?|liquidity|holders|"
+    r"investors?|presale|burn|scams?|custody|sale|airdrop(?:s|ped)?|buy)\b",
     re.I,
 )
 
@@ -63,7 +74,9 @@ def build_matcher(terms_path: Path | None = None, symbol_map: Path | None = None
     ticker = re.compile(rf"(\(\$?({_alternation(sorted(symbols))})\)|\$({_alternation(sorted(symbols))})\b)") if symbols else None
 
     def is_crypto(url: str, title: str) -> bool:
-        if CORE.search(url) or CORE.search(title):
+        if CORE.search(url.replace("-", " ")) or CORE.search(title) or CASED.search(title):
+            return True
+        if WEAK.search(title) and CONTEXT.search(WEAK.sub(" ", title)):
             return True
         if plain is not None and (plain.search(title) or plain.search(url.replace("-", " "))):
             return True
