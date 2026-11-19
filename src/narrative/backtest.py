@@ -21,7 +21,7 @@ def classify_assets(
     market_caps: dict[str, float] | None = None,
     use_valuation_screen: bool = True,
 ) -> dict[str, list[str]]:
-    """Leaders are the largest t0-to-td returns. Laggards are liquid names below the median.
+    """Rank leaders by absolute t0-to-td return and screen laggards below the absolute-return median.
 
     market_caps must be the point-in-time value at td. Missing history drops the valuation screen.
     """
@@ -31,11 +31,11 @@ def classify_assets(
         if value is None:
             continue
         realized.append((coin_id, value))
-    realized.sort(key=lambda item: item[1], reverse=True)
     if not realized:
         return {"leaders": [], "laggards": [], "valuation_screen": "not_applied"}
-    leaders = [coin_id for coin_id, _value in realized[:leader_count]]
-    median = float(np.median([value for _coin, value in realized]))
+    by_magnitude = sorted(realized, key=lambda item: abs(item[1]), reverse=True)
+    leaders = [coin_id for coin_id, _value in by_magnitude[:leader_count]]
+    median_magnitude = float(np.median([abs(value) for _coin, value in realized]))
     rich_cutoff = None
     screen = "not_applied"
     if use_valuation_screen and market_caps:
@@ -44,8 +44,8 @@ def classify_assets(
             rich_cutoff = float(np.median(peer_caps))
             screen = "point_in_time_market_cap"
     laggards = []
-    for coin_id, value in realized:
-        if coin_id in leaders or value >= median:
+    for coin_id, value in sorted(realized, key=lambda item: item[1], reverse=True):
+        if coin_id in leaders or abs(value) >= median_magnitude:
             continue
         volume = median_quote_volume(bars, coin_id, td)
         if volume is None or volume < min_median_quote_volume_usd:

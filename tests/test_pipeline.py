@@ -228,8 +228,8 @@ def test_excess_bootstrap_and_priced_in_are_descriptive_on_a_pilot():
                 }
             )
             level = close_px
-    # Leaders need higher t0-td returns than the laggards.
-    for symbol, drift in {"AAA": 1.05, "BBB": 1.04, "CCC": 1.03}.items():
+    # A large drop qualifies as a leader by return magnitude.
+    for symbol, drift in {"AAA": 0.95, "BBB": 1.04, "CCC": 1.03}.items():
         level = 10.0
         for offset in range(40):
             session = start + timedelta(days=offset)
@@ -253,7 +253,7 @@ def test_excess_bootstrap_and_priced_in_are_descriptive_on_a_pilot():
         market_caps={name: 1e8 for name in ["AAA", "BBB", "CCC", "DDD", "EEE", "FFF"]},
     )
     assert grouped["leaders"] == ["AAA", "BBB", "CCC"]
-    assert "DDD" in grouped["laggards"]
+    assert grouped["laggards"] == ["DDD", "EEE", "FFF"]
     result = excess_vs_random(
         bars,
         ["DDD"],

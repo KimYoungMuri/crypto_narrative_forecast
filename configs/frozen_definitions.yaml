@@ -13,6 +13,8 @@ event:
   min_linked_tokens: 4
   decision_lag_days: 3
   leader_count: 3
+  leader_rank: absolute_log_return
+  laggard_return_screen: below_median_absolute_log_return
   min_median_quote_volume_usd: 1000000
   cluster_cosine_threshold: 0.75
   valuation_screen: point_in_time_market_cap_vs_peers
