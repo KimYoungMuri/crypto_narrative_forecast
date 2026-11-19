@@ -13,7 +13,7 @@ from narrative.prices import entry_bar, holding_return, normalize_bars
 from narrative.rank import StubRanker, build_rank_prompt, rank_candidates
 from narrative.retrieve import BM25Index, filter_chunks, reciprocal_rank_fusion, retrieve
 from narrative.rq3 import fit_priced_in
-from narrative.schemas import RankResponse, citation_supports
+from narrative.schemas import RankResponse, citation_supports, grounding_ok
 
 
 def test_definitions_hash_is_stable():
@@ -207,6 +207,31 @@ def test_prompt_fixtures():
     )
     assert not citation_supports("EEE is unrelated to restaking.", "EEE is unrelated to restaking.", ["DDD"])
     RankResponse.model_validate({"abstain": True, "abstain_reason": "missing", "picks": []})
+
+
+@pytest.mark.parametrize(
+    ("second_quote", "expected"),
+    [("The protocol uses middleware.", True), ("DDD launched yesterday.", False)],
+)
+def test_grounding_checks_every_quote(second_quote, expected):
+    response = RankResponse.model_validate({
+        "abstain": False,
+        "picks": [{
+            "asset_alias": "DDD",
+            "rank": 1,
+            "score": 0.8,
+            "reason": "DDD is building restaking infrastructure.",
+            "citations": [
+                {"chunk_id": "asset", "quote": "DDD is building restaking infrastructure."},
+                {"chunk_id": "context", "quote": second_quote},
+            ],
+        }],
+    })
+    chunks = {
+        "asset": "DDD is building restaking infrastructure.",
+        "context": "The protocol uses middleware.",
+    }
+    assert grounding_ok(response, chunks, {"DDD": ["DDD"]}) is expected
 
 
 def test_excess_bootstrap_and_priced_in_are_descriptive_on_a_pilot():

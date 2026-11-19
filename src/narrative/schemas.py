@@ -57,7 +57,7 @@ def grounding_ok(response: RankResponse, chunks_by_id: dict[str, str], aliases_f
         supported = False
         for citation in pick.citations:
             text = chunks_by_id.get(citation.chunk_id)
-            if text is None:
+            if text is None or citation.quote not in text:
                 return False
             if citation_supports(citation.quote, text, aliases):
                 supported = True
