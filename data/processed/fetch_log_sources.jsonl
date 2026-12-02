@@ -3882,3 +3882,4 @@
 {"at": "2026-11-16T04:09:19.496097+00:00", "source": "farcaster", "item": "rg_00918", "status": "ok", "rows": 297, "casts_in_windows": 12890, "revision": "0ed4862c33190e0ed3b2e8571b38a0b58f0fdfc5", "gb_used": 0.02}
 {"at": "2026-11-16T04:09:21.127182+00:00", "source": "farcaster", "item": "rg_00975", "status": "ok", "rows": 252, "casts_in_windows": 12594, "revision": "0ed4862c33190e0ed3b2e8571b38a0b58f0fdfc5", "gb_used": 0.02}
 {"at": "2026-11-16T04:23:53.802448+00:00", "source": "wayback_x", "item": "pendle_fi", "status": "partial", "rows": 286, "archived_in_windows": 571, "retweets_or_empty": 278, "failed": 7}
+{"at": "2026-11-18T04:26:26.501290+00:00", "source": "wayback_x", "item": "ai16zdao", "status": "partial", "rows": 177, "archived_in_windows": 406, "retweets_or_empty": 219, "failed": 10}
