@@ -151,6 +151,8 @@ class OpenAICompatibleClient:
         )
         with request.urlopen(req, timeout=self.timeout) as response:
             parsed = json.loads(response.read().decode("utf-8"))
+        # How much of the prompt the server really read. Ollama cuts a long prompt without an error.
+        self.prompt_tokens = (parsed.get("usage") or {}).get("prompt_tokens")
         return parsed["choices"][0]["message"]["content"]
 
 

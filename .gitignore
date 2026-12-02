@@ -11,3 +11,5 @@ data/raw/
 .ipynb_checkpoints/
 data/processed/corpus/docs.parquet
 data/processed/corpus/farcaster.parquet
+data/processed/corpus/emb_*.npy
+data/processed/corpus/posts_*.parquet

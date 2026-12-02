@@ -35,29 +35,24 @@ def cluster_embeddings(vectors: np.ndarray, threshold: float = 0.75) -> np.ndarr
         return np.array([], dtype=np.int64)
     normalized = l2_normalize(vectors)
     labels = np.full(len(normalized), -1, dtype=np.int64)
-    centroids: list[np.ndarray] = []
+    # Centroids live in one growing array, so a step costs one matrix product and no copy.
+    centroids = np.empty((1024, normalized.shape[1]), dtype=np.float64)
     counts: list[int] = []
-    next_id = 0
     for index, vector in enumerate(normalized):
-        if not centroids:
-            labels[index] = next_id
-            centroids.append(vector.copy())
-            counts.append(1)
-            next_id += 1
-            continue
-        scores = np.stack(centroids) @ vector
-        best = int(np.argmax(scores))
-        if float(scores[best]) >= threshold:
-            labels[index] = best
-            counts[best] += 1
-            centroids[best] = l2_normalize(
-                (centroids[best] * (counts[best] - 1) + vector).reshape(1, -1)
-            )[0]
-        else:
-            labels[index] = next_id
-            centroids.append(vector.copy())
-            counts.append(1)
-            next_id += 1
+        used = len(counts)
+        if used:
+            scores = centroids[:used] @ vector
+            best = int(np.argmax(scores))
+            if float(scores[best]) >= threshold:
+                labels[index] = best
+                counts[best] += 1
+                centroids[best] = l2_normalize((centroids[best] * (counts[best] - 1) + vector).reshape(1, -1))[0]
+                continue
+        if used == len(centroids):
+            centroids = np.concatenate([centroids, np.empty_like(centroids)])
+        centroids[used] = vector
+        counts.append(1)
+        labels[index] = used
     return labels
 
 
@@ -110,24 +105,21 @@ def discover_events(
     linked = link_posts(visible, aliases, ambiguous_symbols)
     linked = linked.with_columns(pl.Series("cluster_id", labels.tolist()))
     days = _day_index([_as_utc(ts) for ts in linked["timestamp"].to_list()], as_of)
+    day_position = {day: position for position, day in enumerate(days)}
+    doc_days = np.array([day_position[_as_utc(ts).date()] for ts in linked["timestamp"].to_list()])
+    coin_lists = linked["coin_ids"].to_list()
+    order = np.argsort(labels, kind="stable")
+    cluster_ids, starts = np.unique(labels[order], return_index=True)
     rows = []
-    for cluster_id in sorted(set(labels.tolist())):
-        cluster = linked.filter(pl.col("cluster_id") == cluster_id)
-        counts = []
-        coins_by_day: list[set[str]] = []
-        for day in days:
-            day_rows = cluster.filter(pl.col("timestamp").dt.date() == day)
-            counts.append(day_rows.height)
-            coins: set[str] = set()
-            for coin_list in day_rows["coin_ids"].to_list():
-                coins.update(coin_list)
-            coins_by_day.append(coins)
-        flags = spike_mask(np.array(counts), spike_lookback_days, spike_sigma)
+    for cluster_id, members in zip(cluster_ids.tolist(), np.split(order, starts[1:])):
+        member_days = doc_days[members]
+        counts = np.bincount(member_days, minlength=len(days))
+        flags = spike_mask(counts, spike_lookback_days, spike_sigma)
         if not flags.any():
             continue
         onset_index = int(np.argmax(flags))
         onset = days[onset_index]
-        linked_tokens = sorted(coins_by_day[onset_index])
+        linked_tokens = sorted({coin for m in members[member_days == onset_index] for coin in coin_lists[m]})
         if len(linked_tokens) < min_linked_tokens:
             continue
         decision = onset + timedelta(days=decision_lag_days)
@@ -140,7 +132,7 @@ def discover_events(
                 "td": decision,
                 "coin_ids": linked_tokens,
                 "spike_count": int(counts[onset_index]),
-                "n_docs": int(cluster.height),
+                "n_docs": int(len(members)),
             }
         )
     if not rows:
