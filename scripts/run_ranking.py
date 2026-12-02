@@ -81,7 +81,7 @@ for window in events["window"].unique(maintain_order=True).to_list():
             out = {"status": "error", "response": None, "error": f"{type(exc).__name__}: {exc}"[:200]}
         sent_chars = sum(len(m["content"]) for m in messages)
         read = getattr(client, "prompt_tokens", None)
-        if read is not None and read < sent_chars / 6:  # English runs about 4 characters a token
+        if read is not None and read < sent_chars / 5:  # English runs about 4 characters a token
             raise SystemExit(f"{event['event_id']}: server read {read} tokens of a {sent_chars}-character prompt. Raise its context length "
                              "(Ollama: OLLAMA_CONTEXT_LENGTH=16384).")
         by_symbol = {v[0]: k for k, v in names.items()}
