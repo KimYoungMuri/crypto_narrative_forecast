@@ -26,6 +26,16 @@ Signup is on the course spreadsheet. Present on Dec 7. Stay on the proposal: thr
 - Two case studies from the replay, plus the error taxonomy: missing evidence, wrong ticker, citation does not support the claim, schema failure, suspected look-ahead.
 - The synthetic fixture in `data/processed/replay` is a code path. Say that on the slide. It is not the Llama result.
 
+## What the pilot found (slides for Dec 7)
+
+1. **Data.** 215,380 cleaned documents over 128 days: Reddit 89,734, GDELT news titles 83,319, GitHub releases. Farcaster (534k casts) kept apart: half is machine-written filler. X: archived tweets only, no scraping. Polymarket: every on-chain fill since 2022. Sources: `docs/pilot_data_coverage.md`, `docs/polymarket_data.md`.
+2. **Stage 1 on real text.** Frozen rule: 70 events, mostly general market talk (BTC record, election, meme coins, wallet help). Ticker links ignored case, so "people" and "not" became tokens (PEOPLE in 18 events, NOT in 19).
+3. **One rule fix, decided before returns.** Tickers in capitals or after `$`, and the onset on the first spike day that names 4 tokens: PEOPLE 18 → 0, NOT 19 → 1, single-post events 9 → 4. Recorded in `docs/pilot_run.md`.
+4. **The finding.** Neither target narrative is a rankable event. Restaking talk spreads over many clusters and never spikes. The AI-agent cluster spikes on 2024-11-07, but its tokens (VIRTUAL, AI16Z, GOAT) were not on Binance, so it has 1 laggard. Of 11 candidates with 4 or more laggards, the first read finds no single-narrative event except perhaps the 2024-03-04 meme-coin rally. We report that, and we do not tune the rule until it finds what we expected.
+5. **Polymarket.** Two thin contracts in the restaking window (EigenLayer and ether.fi airdrops), none for AI agents. Too thin for the transfer test, so it is a case study and a limitation.
+6. **Demo.** `streamlit run demo/app.py`, page "Pilot events": the event, its posts, leaders and laggards, and the airdrop contracts up to the decision date. Nothing after the decision date is shown.
+7. **Next.** Two reviewers mark `configs/pilot_events.yaml`. Then Llama 3.1 8B ranks the accepted events, and `run_evaluation.py` reads the returns.
+
 ## What we will not claim
 
 - No LoRA, RLHF, or GRPO. The proposal excluded fine-tuning.
