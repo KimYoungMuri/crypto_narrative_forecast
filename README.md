@@ -19,6 +19,7 @@ Optional, only for the labeled-sample topic baseline: `pip install bertopic`. Th
 ```bash
 python -m narrative.cli build-fixture
 streamlit run demo/app.py
+# The "Pilot events" page shows the real 2024 events, the review state, and Polymarket prices up to each decision date.
 ```
 
 Open the local URL Streamlit prints. Choose `2024-03-20` for a grounded pick with its citation. Choose `2024-04-02` for an abstention. Choose `1999-01-01` for a missing date.
