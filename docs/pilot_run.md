@@ -51,6 +51,26 @@ Recommendation: adopt both switches as one recorded change to the frozen file, b
 
 Changing 1 to 3 changes the frozen file and its hash. Decide once, record it, then run.
 
+## Ranking, pre-registered model: Llama 3.1 8B Instruct (2026-12-04)
+
+`scripts/run_pilot_ranking.sh` runs Llama 3.1 8B Instruct (fp16, Ollama, 16k context, temperature 0, strict JSON schema) with the frozen prompt and retrieval settings. The size guard confirmed the server read every prompt in full. The prompt was not edited after seeing outputs. No return was read.
+
+| Run | Events ranked | Grounded | Abstained | Failed | Picks |
+|---|---|---|---|---|---|
+| Llama 3.1 8B, variant rule (the primary cell) | 11 | 0 | 7 | 4 | 0 |
+| Llama 3.1 8B, frozen rule | 17 | 1 | 9 | 7 | 5 |
+| Llama 3.1 8B, variant, evidence from 7 days before the onset (ablation) | 11 | 0 | 9 | 2 | 0 |
+| Mistral Small 3.1 24B, variant (exploratory) | 11 | 9 | 0 | 2 | 23 |
+
+- **Abstentions.** Llama abstains with "Missing evidence for ranking" although every laggard had its 8 passages (32 to 69 per prompt). On these events, mostly general market talk, abstaining is defensible. The stated reason is not accurate.
+- **Failures.** All Llama failures are one kind: the answer sets `abstain: true` and also lists picks, which the schema validator rejects. The JSON schema sent to the server cannot express "picks only when not abstaining", so constrained decoding does not prevent it.
+- **The one grounded answer** (frozen rule, `ai-agents-2024-11:36`, general Reddit talk) gives five picks with one copied reason ("mentioned in several posts as a potential investment opportunity") and cites month-old headlines and, for COTI, GitHub release version numbers. On a reading, none supports the pick.
+- **The recency ablation** removes stale evidence (0 citations dated more than 14 days before the onset, against 27 of 64 for Mistral) but yields no picks.
+
+**Consequence for the return test.** The primary cell has no picks to evaluate. Even if reviewers accept events, `run_evaluation.py` can report only abstentions for the pre-registered model. This is the pilot's Stage 3 result, and the report should say it plainly: on 2024 events found by the frozen rule, the pre-registered 8B model ranks nothing, and the larger exploratory model ranks everything with mostly unsupported citations. Neither is evidence about returns.
+
+Grounding sheets for hand labels: `data/processed/pilot/grounding_<run>.csv`.
+
 ## Ranking, exploratory run (2026-12-04)
 
 `run_ranking.py --model mistral-small3.1-16k --events-tag _variant` ranked the 11 variant events with at least 4 laggards, with the local Mistral Small 3.1 24B (Q4, 16k context through an Ollama alias, temperature 0). This is not the pre-registered Llama 3.1 8B, so it is exploratory and supports no return claim. No return was read. Output: `data/processed/pilot/ranking_mistral24b_variant.json`, also on the demo's Pilot events page.

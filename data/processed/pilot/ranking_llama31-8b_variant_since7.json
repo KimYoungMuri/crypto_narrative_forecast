@@ -1,0 +1,524 @@
+{
+ "model": "llama31-8b-16k",
+ "events_file": "events_variant.parquet",
+ "definitions_sha256": "310a450f72ad795e61635c036c9905b3571b6d0498788d38333a51297e93e8a5+cased+first_qualifying",
+ "settings": {
+  "per_asset_top_k": 8,
+  "passage_chars": 400,
+  "budget_chars": 24000,
+  "max_laggards": 40,
+  "since_days": 7
+ },
+ "events": [
+  {
+   "event_id": "restaking-2024-03:204",
+   "status": "too_few_laggards",
+   "n_laggards": 1,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:1650",
+   "status": "too_few_laggards",
+   "n_laggards": 3,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:79",
+   "td": "2024-03-06",
+   "status": "abstain",
+   "error": null,
+   "n_laggards": 4,
+   "n_evidence": 32,
+   "n_with_evidence": 4,
+   "abstain_reason": "Missing evidence for BTC, ADA, SOL, and LINK",
+   "picks": [],
+   "seconds": 18.7
+  },
+  {
+   "event_id": "restaking-2024-03:161",
+   "status": "too_few_laggards",
+   "n_laggards": 0,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:88",
+   "status": "too_few_laggards",
+   "n_laggards": 3,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:104",
+   "td": "2024-03-07",
+   "status": "abstain",
+   "error": null,
+   "n_laggards": 5,
+   "n_evidence": 38,
+   "n_with_evidence": 5,
+   "abstain_reason": "Missing evidence for ranking",
+   "picks": [],
+   "seconds": 50.3
+  },
+  {
+   "event_id": "restaking-2024-03:108",
+   "td": "2024-03-07",
+   "status": "abstain",
+   "error": null,
+   "n_laggards": 5,
+   "n_evidence": 40,
+   "n_with_evidence": 5,
+   "abstain_reason": "Insufficient evidence to rank assets",
+   "picks": [],
+   "seconds": 310.5
+  },
+  {
+   "event_id": "restaking-2024-03:228",
+   "status": "too_few_laggards",
+   "n_laggards": 3,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:99",
+   "td": "2024-03-09",
+   "status": "failed",
+   "error": "1 validation error for RankResponse\n  Value error, an abstention cannot include picks [type=value_error, input_value={'abstain': True, 'abstai...ce to $0.005 Next?'}]}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error",
+   "n_laggards": 4,
+   "n_evidence": 32,
+   "n_with_evidence": 4,
+   "abstain_reason": null,
+   "picks": [],
+   "seconds": 44.6
+  },
+  {
+   "event_id": "restaking-2024-03:585",
+   "td": "2024-03-10",
+   "status": "abstain",
+   "error": null,
+   "n_laggards": 4,
+   "n_evidence": 30,
+   "n_with_evidence": 4,
+   "abstain_reason": "Missing evidence for all candidates",
+   "picks": [],
+   "seconds": 29.9
+  },
+  {
+   "event_id": "restaking-2024-03:1574",
+   "status": "too_few_laggards",
+   "n_laggards": 1,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:75",
+   "status": "too_few_laggards",
+   "n_laggards": 2,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:224",
+   "status": "too_few_laggards",
+   "n_laggards": 1,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:652",
+   "status": "too_few_laggards",
+   "n_laggards": 1,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:17",
+   "status": "too_few_laggards",
+   "n_laggards": 2,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:48",
+   "status": "too_few_laggards",
+   "n_laggards": 1,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:2527",
+   "status": "too_few_laggards",
+   "n_laggards": 3,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:398",
+   "status": "too_few_laggards",
+   "n_laggards": 3,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:126",
+   "status": "too_few_laggards",
+   "n_laggards": 2,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:541",
+   "status": "too_few_laggards",
+   "n_laggards": 2,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:1206",
+   "status": "too_few_laggards",
+   "n_laggards": 2,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:29",
+   "status": "too_few_laggards",
+   "n_laggards": 3,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:1274",
+   "status": "too_few_laggards",
+   "n_laggards": 2,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:3338",
+   "status": "too_few_laggards",
+   "n_laggards": 3,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:662",
+   "status": "too_few_laggards",
+   "n_laggards": 3,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:2370",
+   "status": "too_few_laggards",
+   "n_laggards": 1,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:3712",
+   "status": "too_few_laggards",
+   "n_laggards": 2,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:1015",
+   "status": "too_few_laggards",
+   "n_laggards": 1,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:1261",
+   "status": "too_few_laggards",
+   "n_laggards": 2,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:1979",
+   "status": "too_few_laggards",
+   "n_laggards": 1,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:2730",
+   "status": "too_few_laggards",
+   "n_laggards": 1,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:2191",
+   "status": "too_few_laggards",
+   "n_laggards": 2,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:292",
+   "status": "too_few_laggards",
+   "n_laggards": 1,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:574",
+   "status": "too_few_laggards",
+   "n_laggards": 2,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:1127",
+   "td": "2024-03-29",
+   "status": "abstain",
+   "error": null,
+   "n_laggards": 4,
+   "n_evidence": 32,
+   "n_with_evidence": 4,
+   "abstain_reason": "Missing evidence for ranking",
+   "picks": [],
+   "seconds": 137.0
+  },
+  {
+   "event_id": "restaking-2024-03:92",
+   "status": "too_few_laggards",
+   "n_laggards": 3,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:2371",
+   "status": "too_few_laggards",
+   "n_laggards": 1,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:32",
+   "status": "too_few_laggards",
+   "n_laggards": 1,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:18",
+   "status": "too_few_laggards",
+   "n_laggards": 1,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:1099",
+   "status": "too_few_laggards",
+   "n_laggards": 1,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:134",
+   "status": "too_few_laggards",
+   "n_laggards": 3,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:0",
+   "status": "too_few_laggards",
+   "n_laggards": 2,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:17",
+   "status": "too_few_laggards",
+   "n_laggards": 1,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:142",
+   "td": "2024-11-09",
+   "status": "abstain",
+   "error": null,
+   "n_laggards": 4,
+   "n_evidence": 32,
+   "n_with_evidence": 4,
+   "abstain_reason": "Missing evidence for ranking",
+   "picks": [],
+   "seconds": 29.2
+  },
+  {
+   "event_id": "ai-agents-2024-11:150",
+   "status": "too_few_laggards",
+   "n_laggards": 2,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:1163",
+   "status": "too_few_laggards",
+   "n_laggards": 1,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:1360",
+   "status": "too_few_laggards",
+   "n_laggards": 1,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:9",
+   "status": "too_few_laggards",
+   "n_laggards": 3,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:43",
+   "td": "2024-11-14",
+   "status": "abstain",
+   "error": null,
+   "n_laggards": 4,
+   "n_evidence": 32,
+   "n_with_evidence": 4,
+   "abstain_reason": "Missing evidence for ranking",
+   "picks": [],
+   "seconds": 47.6
+  },
+  {
+   "event_id": "ai-agents-2024-11:48",
+   "status": "too_few_laggards",
+   "n_laggards": 3,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:148",
+   "td": "2024-11-14",
+   "status": "abstain",
+   "error": null,
+   "n_laggards": 7,
+   "n_evidence": 51,
+   "n_with_evidence": 7,
+   "abstain_reason": "Missing evidence for ranking",
+   "picks": [],
+   "seconds": 148.8
+  },
+  {
+   "event_id": "ai-agents-2024-11:25",
+   "status": "too_few_laggards",
+   "n_laggards": 2,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:54",
+   "status": "too_few_laggards",
+   "n_laggards": 2,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:116",
+   "status": "too_few_laggards",
+   "n_laggards": 2,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:93",
+   "status": "too_few_laggards",
+   "n_laggards": 2,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:110",
+   "status": "too_few_laggards",
+   "n_laggards": 1,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:537",
+   "status": "too_few_laggards",
+   "n_laggards": 2,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:650",
+   "status": "too_few_laggards",
+   "n_laggards": 1,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:2895",
+   "status": "too_few_laggards",
+   "n_laggards": 1,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:6",
+   "status": "too_few_laggards",
+   "n_laggards": 2,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:274",
+   "status": "too_few_laggards",
+   "n_laggards": 3,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:29",
+   "status": "too_few_laggards",
+   "n_laggards": 1,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:45",
+   "status": "too_few_laggards",
+   "n_laggards": 2,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:3253",
+   "status": "too_few_laggards",
+   "n_laggards": 2,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:1580",
+   "status": "too_few_laggards",
+   "n_laggards": 1,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:12",
+   "status": "too_few_laggards",
+   "n_laggards": 2,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:10",
+   "status": "too_few_laggards",
+   "n_laggards": 1,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:36",
+   "td": "2024-11-25",
+   "status": "failed",
+   "error": "1 validation error for RankResponse\n  Value error, an abstention cannot include picks [type=value_error, input_value={'abstain': True, 'abstai...d Soar Even Higher'}]}]}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error",
+   "n_laggards": 9,
+   "n_evidence": 65,
+   "n_with_evidence": 9,
+   "abstain_reason": null,
+   "picks": [],
+   "seconds": 164.7
+  },
+  {
+   "event_id": "ai-agents-2024-11:3424",
+   "status": "too_few_laggards",
+   "n_laggards": 1,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:264",
+   "status": "too_few_laggards",
+   "n_laggards": 1,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:23",
+   "status": "too_few_laggards",
+   "n_laggards": 3,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:515",
+   "status": "too_few_laggards",
+   "n_laggards": 1,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:177",
+   "td": "2024-12-02",
+   "status": "abstain",
+   "error": null,
+   "n_laggards": 6,
+   "n_evidence": 48,
+   "n_with_evidence": 6,
+   "abstain_reason": "No evidence found for ranking lagging candidates",
+   "picks": [],
+   "seconds": 89.5
+  },
+  {
+   "event_id": "ai-agents-2024-11:1494",
+   "status": "too_few_laggards",
+   "n_laggards": 2,
+   "picks": []
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+event_id,status,t0,decision,terms,asset,rank,reason,chunk_id,source,quote_date,days_before_onset,quote,first_read,second_read
+restaking-2024-03:79,failed,2024-03-03,2024-03-06,"jup, right, going, buy, sell, don","",,"1 validation error for RankResponse
+  Value error, an abstention cannot include picks [type=value_error, input_value={'abstain': True, 'abstai...Crypto To Buy Now?'}]}]}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/value_error",,,,,,"",""
+restaking-2024-03:88,failed,2024-03-04,2024-03-07,"meme, smog, memecoin, pepe, memes, solana","",,"1 validation error for RankResponse
+  Value error, an abstention cannot include picks [type=value_error, input_value={'abstain': True, 'abstai... Crypto To Buy Now'}]}]}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/value_error",,,,,,"",""
+restaking-2024-03:104,abstain,2024-03-04,2024-03-07,"shiba, inu, shib, dogecoin, burn, whale","",,Missing evidence for all assets,,,,,,"",""
+restaking-2024-03:108,failed,2024-03-04,2024-03-07,"dogecoin, doge, meme, pepe, prediction, memecoin","",,"1 validation error for RankResponse
+  Value error, an abstention cannot include picks [type=value_error, input_value={'abstain': True, 'abstai...in meme coin rally'}]}]}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/value_error",,,,,,"",""
+restaking-2024-03:228,abstain,2024-03-05,2024-03-08,"bitcoin, high, time, record, hits, rally","",,Missing evidence for ranking,,,,,,"",""
+restaking-2024-03:99,failed,2024-03-06,2024-03-09,"wallet, phantom, help, address, sol, sent","",,"3 validation errors for RankResponse
+picks.0.score
+  Input should be less than or equal to 1 [type=less_than_equal, input_value=3, input_type=int]
+    For further information visit https://errors.pydantic.dev/2.14/v/less_than_equal
+picks.1.score
+  Input should be less than or equal to 1 [type=less_than_equal, input_value=2, input_type=int]
+    For further information visit https://errors.pydantic.dev/2.14/v/less_than_equal
+picks.2.score
+  Input should be less than or equal to 1 [type=less_than_equal, input_value=2, input_type=int]
+    For further information visit https://errors.pydantic.dev/2.14/v/less_than_equal",,,,,,"",""
+ai-agents-2024-11:1099,abstain,2024-11-03,2024-11-06,"chain, blockchain, other, projects, ethereum, layer","",,Missing evidence for ranking,,,,,,"",""
+ai-agents-2024-11:134,failed,2024-11-04,2024-11-07,"breakout, last, tomorrow, bull, think, next","",,"1 validation error for RankResponse
+  Value error, an abstention cannot include picks [type=value_error, input_value={'abstain': True, 'abstai...ng fantastic News!'}]}]}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/value_error",,,,,,"",""
+ai-agents-2024-11:142,abstain,2024-11-06,2024-11-09,"trump, bitcoin, stocks, victory, record, win","",,Missing evidence for ranking,,,,,,"",""
+ai-agents-2024-11:43,abstain,2024-11-11,2024-11-14,"bitcoin, record, election, high, btc, above","",,No evidence found for ranking lagging candidates,,,,,,"",""
+ai-agents-2024-11:48,failed,2024-11-11,2024-11-14,"removed, wallet, binance, help, eth, bitcoin","",,"2 validation errors for RankResponse
+picks.0.score
+  Input should be less than or equal to 1 [type=less_than_equal, input_value=3, input_type=int]
+    For further information visit https://errors.pydantic.dev/2.14/v/less_than_equal
+picks.1.score
+  Input should be less than or equal to 1 [type=less_than_equal, input_value=2, input_type=int]
+    For further information visit https://errors.pydantic.dev/2.14/v/less_than_equal",,,,,,"",""
+ai-agents-2024-11:148,abstain,2024-11-11,2024-11-14,"top, best, cryptos, cryptocurrencies, altcoins, buy","",,Insufficient evidence to rank assets,,,,,,"",""
+ai-agents-2024-11:537,failed,2024-11-13,2024-11-16,"sol, wallet, solana, phantom, send, need","",,citation did not support the claim,,,,,,"",""
+ai-agents-2024-11:12,abstain,2024-11-21,2024-11-24,"removed, meme, memecoin, join, solana, community","",,Missing evidence for ranking,,,,,,"",""
+ai-agents-2024-11:36,grounded,2024-11-22,2024-11-25,"know, don, people, want, money, other",ETC,1,"Ethereum Classic is mentioned in several posts as a potential investment opportunity, but its price is not discussed in detail.",gdelt:20241001220000-369,gdelt,2024-10-01,52,Why Ethereum Classic Is Falling,"",""
+ai-agents-2024-11:36,grounded,2024-11-22,2024-11-25,"know, don, people, want, money, other",ETC,1,"Ethereum Classic is mentioned in several posts as a potential investment opportunity, but its price is not discussed in detail.",gdelt:20241016204500-1234,gdelt,2024-10-16,37,What's Going On With Ethereum Classic (ETC)?,"",""
+ai-agents-2024-11:36,grounded,2024-11-22,2024-11-25,"know, don, people, want, money, other",ETC,1,"Ethereum Classic is mentioned in several posts as a potential investment opportunity, but its price is not discussed in detail.",gdelt:20241121170000-684,gdelt,2024-11-21,1,Why Ethereum Classic Is Exploding Higher This Week,"",""
+ai-agents-2024-11:36,grounded,2024-11-22,2024-11-25,"know, don, people, want, money, other",LTC,2,"Litecoin is mentioned in several posts as a potential investment opportunity, but its price is not discussed in detail.",gdelt:20241016070000-1141,gdelt,2024-10-16,37,Litecoin (LTC) Jumps 10%: Can the Bulls Fuel a Bigger Rally?,"",""
+ai-agents-2024-11:36,grounded,2024-11-22,2024-11-25,"know, don, people, want, money, other",LTC,2,"Litecoin is mentioned in several posts as a potential investment opportunity, but its price is not discussed in detail.",gdelt:20241121091500-722,gdelt,2024-11-21,1,Litecoin (LTC) at a Crossroads: Can It Rebound and Rally?,"",""
+ai-agents-2024-11:36,grounded,2024-11-22,2024-11-25,"know, don, people, want, money, other",XRP,3,"XRP is mentioned in several posts as a potential investment opportunity, but its price is not discussed in detail.",reddit:1guyrp0,reddit,2024-11-19,3,Anyone else getting fake XRP ads on every youtube video?,"",""
+ai-agents-2024-11:36,grounded,2024-11-22,2024-11-25,"know, don, people, want, money, other",XRP,3,"XRP is mentioned in several posts as a potential investment opportunity, but its price is not discussed in detail.",gdelt:20241109181500-325,gdelt,2024-11-09,13,"6 Best Altcoins To Watch Today November 9 – BNB, ORDI, Polygon, NEAR Protocol","",""
+ai-agents-2024-11:36,grounded,2024-11-22,2024-11-25,"know, don, people, want, money, other",DOGE,4,"Dogecoin is mentioned in several posts as a potential investment opportunity, but its price is not discussed in detail.",gdelt:20241004210000-693,gdelt,2024-10-04,49,"Dogecoin Whales Accumulating Large Positions, But Charts Bearish: Do They Know Something We Don't?","",""
+ai-agents-2024-11:36,grounded,2024-11-22,2024-11-25,"know, don, people, want, money, other",DOGE,4,"Dogecoin is mentioned in several posts as a potential investment opportunity, but its price is not discussed in detail.",gdelt:20241125131500-288,gdelt,2024-11-25,-3,"Dogecoin Is 'Harder Money' Than Bitcoin, Says Raoul Pal: Here's What The Numbers Say","",""
+ai-agents-2024-11:36,grounded,2024-11-22,2024-11-25,"know, don, people, want, money, other",COTI,5,"COTI is mentioned in several posts as a potential investment opportunity, but its price is not discussed in detail.",github:coti-io/confidentiality-contracts#179332394,github,2024-10-10,43,coti-io/confidentiality-contracts 0.7.8 0.7.8,"",""
+ai-agents-2024-11:36,grounded,2024-11-22,2024-11-25,"know, don, people, want, money, other",COTI,5,"COTI is mentioned in several posts as a potential investment opportunity, but its price is not discussed in detail.",github:coti-io/confidentiality-contracts#179332587,github,2024-10-10,43,coti-io/confidentiality-contracts 1.0.3 1.0.3,"",""
+ai-agents-2024-11:206,abstain,2024-11-27,2024-11-30,"github.com, https, pull, changelog, release, changes","",,"missing evidence for NOT, ZK, TIA, OM",,,,,,"",""
+ai-agents-2024-11:177,abstain,2024-11-29,2024-12-02,"october, november, wrap, prediction, legends, ethtrader","",,Missing evidence for ranking,,,,,,"",""
