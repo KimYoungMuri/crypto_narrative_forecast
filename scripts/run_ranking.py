@@ -11,6 +11,7 @@ Choices made here that the frozen config leaves open (recorded in the output):
 import argparse
 import json
 import time
+from datetime import timedelta
 
 import numpy as np
 import polars as pl
@@ -29,6 +30,8 @@ ap.add_argument("--base-url", default="http://127.0.0.1:11434/v1")
 ap.add_argument("--budget-chars", type=int, default=24000)
 ap.add_argument("--max-laggards", type=int, default=40)
 ap.add_argument("--events-tag", default="", help="read events<tag>.parquet, e.g. _variant")
+ap.add_argument("--since-days", type=int, default=None,
+                help="ablation: evidence only from onset minus this many days up to the decision date (default: the whole window)")
 args = ap.parse_args()
 frozen = load_definitions()
 events = pl.read_parquet(OUT / f"events{args.events_tag}.parquet")
@@ -50,6 +53,8 @@ for window in events["window"].unique(maintain_order=True).to_list():
         table = aliases_as_of(event["td"]).filter(pl.col("coin_id").is_in(laggards))
         names = {r["coin_id"]: (r["symbol"], r["name"]) for r in table.iter_rows(named=True)}
         seen = (posts["published_at"].dt.date() <= event["td"]).to_numpy()
+        if args.since_days is not None:
+            seen &= (posts["published_at"].dt.date() >= event["t0"] - timedelta(days=args.since_days)).to_numpy()
         visible = posts.filter(pl.Series(seen))
         linked = link_posts(visible, table, frozen["ambiguous_symbols"], cased)
         seen_vectors = vectors[seen]
@@ -95,5 +100,5 @@ for window in events["window"].unique(maintain_order=True).to_list():
         print(event["event_id"], out["status"], [p["asset_alias"] for p in picks], results[-1]["seconds"], "s", flush=True)
 (OUT / f"ranking_{args.tag}.json").write_text(json.dumps({"model": args.model, "events_file": f"events{args.events_tag}.parquet",
     "definitions_sha256": events["definitions_sha256"][0],
-    "settings": {"per_asset_top_k": top_k, "passage_chars": 400, "budget_chars": args.budget_chars, "max_laggards": args.max_laggards},
+    "settings": {"per_asset_top_k": top_k, "passage_chars": 400, "budget_chars": args.budget_chars, "max_laggards": args.max_laggards, "since_days": args.since_days},
     "events": results}, default=str, indent=1))
