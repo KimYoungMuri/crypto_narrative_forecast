@@ -1,0 +1,20 @@
+event_id,status,t0,decision,terms,asset,rank,reason,chunk_id,source,quote_date,days_before_onset,quote,first_read,second_read
+restaking-2024-03:79,abstain,2024-03-03,2024-03-06,"jup, right, going, buy, sell, don","",,Missing evidence for ranking,,,,,,"",""
+restaking-2024-03:104,abstain,2024-03-04,2024-03-07,"shiba, inu, shib, dogecoin, burn, whale","",,Missing evidence for ranking,,,,,,"",""
+restaking-2024-03:108,failed,2024-03-04,2024-03-07,"dogecoin, doge, meme, pepe, prediction, memecoin","",,"1 validation error for RankResponse
+  Value error, an abstention cannot include picks [type=value_error, input_value={'abstain': True, 'abstai...Explode This Week?'}]}]}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/value_error",,,,,,"",""
+restaking-2024-03:99,failed,2024-03-06,2024-03-09,"wallet, phantom, help, address, sol, sent","",,"1 validation error for RankResponse
+  Value error, an abstention cannot include picks [type=value_error, input_value={'abstain': True, 'abstai...ce to $0.005 Next?'}]}]}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/value_error",,,,,,"",""
+restaking-2024-03:585,abstain,2024-03-07,2024-03-10,"artificial, intelligence, repurchases, harambetoken.cc, slickest, primate","",,Missing evidence for ranking,,,,,,"",""
+restaking-2024-03:1127,abstain,2024-03-26,2024-03-29,"casino, scorpion, audited, presale, innovative, offers","",,Insufficient evidence to rank assets,,,,,,"",""
+ai-agents-2024-11:142,abstain,2024-11-06,2024-11-09,"trump, bitcoin, stocks, victory, record, win","",,Missing evidence for ranking,,,,,,"",""
+ai-agents-2024-11:43,abstain,2024-11-11,2024-11-14,"bitcoin, record, election, high, btc, above","",,Missing evidence for ranking,,,,,,"",""
+ai-agents-2024-11:148,failed,2024-11-11,2024-11-14,"top, best, cryptos, cryptocurrencies, altcoins, buy","",,"1 validation error for RankResponse
+  Value error, an abstention cannot include picks [type=value_error, input_value={'abstain': True, 'abstai...SV, THORChain, Sui'}]}]}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/value_error",,,,,,"",""
+ai-agents-2024-11:36,failed,2024-11-22,2024-11-25,"know, don, people, want, money, other","",,"1 validation error for RankResponse
+  Value error, an abstention cannot include picks [type=value_error, input_value={'abstain': True, 'abstai... I do not want it.'}]}]}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/value_error",,,,,,"",""
+ai-agents-2024-11:177,abstain,2024-11-29,2024-12-02,"october, november, wrap, prediction, legends, ethtrader","",,Missing evidence for ranking,,,,,,"",""

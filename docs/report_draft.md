@@ -38,9 +38,13 @@ Eleven events have at least 4 laggards, the minimum for a top 3 to differ from a
 
 The restaking window has two related contracts, "EigenLayer airdrop by June 30?" and "Etherfi airdrop by June 30?", trading mostly under $2,000 a day. The AI-agents window has none with real volume. That is too thin for the planned transfer test, in which related contracts serve as a narrative's laggards. We report it as a case study and a limitation.
 
-## Results, Stage 3 (exploratory)
+## Results, Stage 3
 
-A local Mistral Small 3.1 24B ranked the 11 candidate events as a dry run; the pre-registered Llama 3.1 8B has not run yet. Nine events came back with grounded picks and two failed the citation check. Every one of the 23 picks passed the automatic check that the quote is a real span naming the asset, yet on a reading about 5 are supported by their quote. The rest cite paid presale copy or complaint posts, cite lists from a month before the onset, contradict the laggard role, or rest on a wrong name match (Kusama the token, from Shytoshi Kusama the developer). The automatic grounding check is therefore a floor, and the reported grounding rate comes from hand labels. Details: `docs/pilot_run.md`.
+The pre-registered model, Llama 3.1 8B Instruct, ranked the 11 candidate events with the frozen prompt, retrieval settings and a strict JSON schema. It returned no picks: 7 abstentions and 4 schema failures. Each failure set the abstention flag and listed picks at once, which the validator rejects and the JSON schema cannot rule out. The abstentions give "missing evidence" as the reason, although every candidate had its 8 retrieved passages. On events that are mostly general market talk, declining to rank is reasonable; the stated reason is not. On the 17 events of the frozen rule it ranked one event, and its five picks cite headlines and release notes that do not support them. Limiting evidence to 7 days before the onset removed stale citations and changed nothing else.
+
+An exploratory Mistral Small 3.1 24B did the opposite: 9 of 11 events grounded, 23 picks. Every pick passed the automatic check that the quote is a real span naming the asset. On a reading, about 5 are supported. The rest cite paid presale copy or complaint posts, cite lists from a month before the onset, contradict the laggard role, or rest on a wrong name match (Kusama the token, from Shytoshi Kusama the developer).
+
+Taken together: the primary cell has nothing to evaluate, and the automatic grounding check is a floor that a larger model passes with unsupported citations. The reported grounding rate therefore comes from hand labels. Details: `docs/pilot_run.md`.
 
 ## Limitations
 

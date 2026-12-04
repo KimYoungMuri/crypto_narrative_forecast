@@ -20,7 +20,12 @@ RULES = {
     "Proposed: capitals or $, first qualifying spike": "_variant",
     "Frozen rule": "",
 }
-RANKINGS = {"_variant": ("ranking_mistral24b_variant.json", "Mistral Small 3.1 24B, exploratory: not the pre-registered Llama 3.1 8B")}
+RANKINGS = {  # per discovery rule: (file, label), the pre-registered model first
+    "_variant": [("ranking_llama31-8b_variant.json", "Llama 3.1 8B Instruct, the pre-registered model"),
+                 ("ranking_llama31-8b_variant_since7.json", "Llama 3.1 8B, ablation: evidence from 7 days before the onset"),
+                 ("ranking_mistral24b_variant.json", "Mistral Small 3.1 24B, exploratory")],
+    "": [("ranking_llama31-8b_frozen.json", "Llama 3.1 8B Instruct, the pre-registered model")],
+}
 CONTRACTS = ["EigenLayer airdrop by June 30?", "Etherfi airdrop by June 30?"]
 
 
@@ -71,18 +76,21 @@ def main() -> None:
         st.write(", ".join(event["leaders"]) or "none")
         st.markdown(f"**Laggards** ({len(event['laggards'])}), the set a model would rank")
         st.write(", ".join(event["laggards"]) or "none")
-        ranking_file, model_note = RANKINGS.get(RULES[rule], (None, ""))
-        if ranking_file and (PILOT / ranking_file).exists():
+        for ranking_file, model_note in RANKINGS.get(RULES[rule], []):
+            if not (PILOT / ranking_file).exists():
+                continue
             ranked = {e["event_id"]: e for e in json.loads((PILOT / ranking_file).read_text())["events"]}.get(event["event_id"])
-            if ranked:
-                st.markdown(f"**Model ranking**: {ranked['status']}")
-                st.caption(model_note)
-                if ranked.get("error"):
-                    st.warning(ranked["error"])
-                for p in ranked["picks"]:
-                    st.markdown(f"{p['rank']}. **{p['asset_alias']}**: {p['reason']}")
-                    for c in p["citations"][:2]:
-                        st.caption(f"{c['chunk_id']}: \"{c['quote']}\"")
+            if not ranked:
+                continue
+            st.markdown(f"**{model_note}**: {ranked['status'].replace('_', ' ')}")
+            if ranked.get("error"):
+                st.caption(ranked["error"].splitlines()[0][:160])
+            if ranked.get("abstain_reason"):
+                st.caption(f"Abstained: {ranked['abstain_reason']}")
+            for p in ranked["picks"]:
+                st.markdown(f"{p['rank']}. **{p['asset_alias']}**: {p['reason']}")
+                for c in p["citations"][:2]:
+                    st.caption(f"{c['chunk_id']}: \"{c['quote']}\"")
         if POLY.exists() and window.startswith("restaking"):
             st.markdown("**Polymarket, Yes price up to the decision date**")
             prices = (
