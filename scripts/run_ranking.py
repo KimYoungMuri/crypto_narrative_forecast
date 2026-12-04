@@ -28,9 +28,11 @@ ap.add_argument("--tag", required=True)
 ap.add_argument("--base-url", default="http://127.0.0.1:11434/v1")
 ap.add_argument("--budget-chars", type=int, default=24000)
 ap.add_argument("--max-laggards", type=int, default=40)
+ap.add_argument("--events-tag", default="", help="read events<tag>.parquet, e.g. _variant")
 args = ap.parse_args()
 frozen = load_definitions()
-events = pl.read_parquet(OUT / "events.parquet")
+events = pl.read_parquet(OUT / f"events{args.events_tag}.parquet")
+cased = "+cased" in events["definitions_sha256"][0]  # link evidence with the rule that found the events
 client = OpenAICompatibleClient(args.model, base_url=args.base_url, api_key="none", timeout=900)
 from sentence_transformers import SentenceTransformer
 
@@ -49,7 +51,7 @@ for window in events["window"].unique(maintain_order=True).to_list():
         names = {r["coin_id"]: (r["symbol"], r["name"]) for r in table.iter_rows(named=True)}
         seen = (posts["published_at"].dt.date() <= event["td"]).to_numpy()
         visible = posts.filter(pl.Series(seen))
-        linked = link_posts(visible, table, frozen["ambiguous_symbols"])
+        linked = link_posts(visible, table, frozen["ambiguous_symbols"], cased)
         seen_vectors = vectors[seen]
         ranked, theme = {}, " ".join(event["terms"])
         for coin in laggards:
@@ -91,6 +93,7 @@ for window in events["window"].unique(maintain_order=True).to_list():
                         "picks": picks, "seconds": round(time.time() - t, 1)})
         (OUT / f"ranking_{args.tag}.partial.json").write_text(json.dumps(results, default=str, indent=1))
         print(event["event_id"], out["status"], [p["asset_alias"] for p in picks], results[-1]["seconds"], "s", flush=True)
-(OUT / f"ranking_{args.tag}.json").write_text(json.dumps({"model": args.model, "definitions_sha256": events["definitions_sha256"][0],
+(OUT / f"ranking_{args.tag}.json").write_text(json.dumps({"model": args.model, "events_file": f"events{args.events_tag}.parquet",
+    "definitions_sha256": events["definitions_sha256"][0],
     "settings": {"per_asset_top_k": top_k, "passage_chars": 400, "budget_chars": args.budget_chars, "max_laggards": args.max_laggards},
     "events": results}, default=str, indent=1))
