@@ -17,4 +17,95 @@ collection_windows:
     end: "2024-11-30"
     query: "ai agent"
     accepted: false
-events: []
+events:
+  # Candidates from data/processed/pilot/events_variant.parquet (the proposed --cased --first-qualifying rule)
+  # with at least 4 laggards. Read each in review_sheet_variant.md. Set accepted: true only if it is one narrative,
+  # not general market talk, and add your id to accepted_by. Two ids are needed. `first_read` is one reader's note, not a vote.
+  - id: "restaking-2024-03:79"
+    t0: "2024-03-03"
+    decision: "2024-03-06"
+    terms: "jup, right, going, buy, sell, don"
+    laggards: 4
+    first_read: "general buy/sell questions on Reddit"
+    accepted: false
+    accepted_by: []
+  - id: "restaking-2024-03:104"
+    t0: "2024-03-04"
+    decision: "2024-03-07"
+    terms: "shiba, inu, shib, dogecoin, burn, whale"
+    laggards: 5
+    first_read: "Shiba Inu news and price talk; overlaps 108"
+    accepted: false
+    accepted_by: []
+  - id: "restaking-2024-03:108"
+    t0: "2024-03-04"
+    decision: "2024-03-07"
+    terms: "dogecoin, doge, meme, pepe, prediction, memecoin"
+    laggards: 5
+    first_read: "meme-coin rally (SHIB, WIF, DOGE up; shorts liquidated)"
+    accepted: false
+    accepted_by: []
+  - id: "restaking-2024-03:99"
+    t0: "2024-03-06"
+    decision: "2024-03-09"
+    terms: "wallet, phantom, help, address, sol, sent"
+    laggards: 4
+    first_read: "wallet and transfer help requests"
+    accepted: false
+    accepted_by: []
+  - id: "restaking-2024-03:585"
+    t0: "2024-03-07"
+    decision: "2024-03-10"
+    terms: "artificial, intelligence, repurchases, harambetoken.cc, slickest, primate"
+    laggards: 4
+    first_read: "paid presale and token PR copy (AGII, Haven1)"
+    accepted: false
+    accepted_by: []
+  - id: "restaking-2024-03:1127"
+    t0: "2024-03-26"
+    decision: "2024-03-29"
+    terms: "casino, scorpion, audited, presale, innovative, offers"
+    laggards: 4
+    first_read: "paid presale copy (Scorpion Casino, N-PIK)"
+    accepted: false
+    accepted_by: []
+  - id: "ai-agents-2024-11:142"
+    t0: "2024-11-06"
+    decision: "2024-11-09"
+    terms: "trump, bitcoin, stocks, victory, record, win"
+    laggards: 4
+    first_read: "US election night, Trump win, BTC up"
+    accepted: false
+    accepted_by: []
+  - id: "ai-agents-2024-11:43"
+    t0: "2024-11-11"
+    decision: "2024-11-14"
+    terms: "bitcoin, record, election, high, btc, above"
+    laggards: 4
+    first_read: "BTC passes $80k after the election"
+    accepted: false
+    accepted_by: []
+  - id: "ai-agents-2024-11:148"
+    t0: "2024-11-11"
+    decision: "2024-11-14"
+    terms: "top, best, cryptos, cryptocurrencies, altcoins, buy"
+    laggards: 7
+    first_read: "'top coins to buy' lists"
+    accepted: false
+    accepted_by: []
+  - id: "ai-agents-2024-11:36"
+    t0: "2024-11-22"
+    decision: "2024-11-25"
+    terms: "know, don, people, want, money, other"
+    laggards: 9
+    first_read: "general Reddit talk (sold, whales, scams)"
+    accepted: false
+    accepted_by: []
+  - id: "ai-agents-2024-11:177"
+    t0: "2024-11-29"
+    decision: "2024-12-02"
+    terms: "october, november, wrap, prediction, legends, ethtrader"
+    laggards: 6
+    first_read: "Thanksgiving market wrap"
+    accepted: false
+    accepted_by: []
