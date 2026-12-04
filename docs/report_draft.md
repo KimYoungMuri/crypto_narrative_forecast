@@ -38,6 +38,10 @@ Eleven events have at least 4 laggards, the minimum for a top 3 to differ from a
 
 The restaking window has two related contracts, "EigenLayer airdrop by June 30?" and "Etherfi airdrop by June 30?", trading mostly under $2,000 a day. The AI-agents window has none with real volume. That is too thin for the planned transfer test, in which related contracts serve as a narrative's laggards. We report it as a case study and a limitation.
 
+## Results, Stage 3 (exploratory)
+
+A local Mistral Small 3.1 24B ranked the 11 candidate events as a dry run; the pre-registered Llama 3.1 8B has not run yet. Nine events came back with grounded picks and two failed the citation check. Every one of the 23 picks passed the automatic check that the quote is a real span naming the asset, yet on a reading about 5 are supported by their quote. The rest cite paid presale copy or complaint posts, cite lists from a month before the onset, contradict the laggard role, or rest on a wrong name match (Kusama the token, from Shytoshi Kusama the developer). The automatic grounding check is therefore a floor, and the reported grounding rate comes from hand labels. Details: `docs/pilot_run.md`.
+
 ## Limitations
 
 - Small N. At most 11 events can enter the return test, and likely fewer. Every interval is descriptive; the frozen config allows significance language only at 30 events.
