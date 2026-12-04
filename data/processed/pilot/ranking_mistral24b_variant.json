@@ -1,0 +1,987 @@
+{
+ "model": "mistral-small3.1-16k",
+ "events_file": "events_variant.parquet",
+ "definitions_sha256": "310a450f72ad795e61635c036c9905b3571b6d0498788d38333a51297e93e8a5+cased+first_qualifying",
+ "settings": {
+  "per_asset_top_k": 8,
+  "passage_chars": 400,
+  "budget_chars": 24000,
+  "max_laggards": 40
+ },
+ "events": [
+  {
+   "event_id": "restaking-2024-03:204",
+   "status": "too_few_laggards",
+   "n_laggards": 1,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:1650",
+   "status": "too_few_laggards",
+   "n_laggards": 3,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:79",
+   "td": "2024-03-06",
+   "status": "failed",
+   "error": "citation did not support the claim",
+   "n_laggards": 4,
+   "n_evidence": 32,
+   "n_with_evidence": 4,
+   "abstain_reason": null,
+   "picks": [],
+   "seconds": 63.0
+  },
+  {
+   "event_id": "restaking-2024-03:161",
+   "status": "too_few_laggards",
+   "n_laggards": 0,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:88",
+   "status": "too_few_laggards",
+   "n_laggards": 3,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:104",
+   "td": "2024-03-07",
+   "status": "grounded",
+   "error": null,
+   "n_laggards": 5,
+   "n_evidence": 40,
+   "n_with_evidence": 5,
+   "abstain_reason": "",
+   "picks": [
+    {
+     "coin_id": "kusama",
+     "asset_alias": "KSM",
+     "rank": 1,
+     "score": 1.0,
+     "reason": "KSM is linked to the narrative by its own documents and has not been the narrative's leader.",
+     "citations": [
+      {
+       "chunk_id": "gdelt:20240213091500-961",
+       "quote": "Shiba Inu Coin: Shytoshi Kusama Unveils Shiboshi Debut, What's Next?"
+      },
+      {
+       "chunk_id": "gdelt:20240305021500-1330",
+       "quote": "Shiba Inu Lead Developer Kusama Echoes Dot Com Era Ahead Of Key Launch As SHIB Tops Charts: 'Can Get There, But Only With Your Help'"
+      }
+     ]
+    },
+    {
+     "coin_id": "cardano",
+     "asset_alias": "ADA",
+     "rank": 2,
+     "score": 1.0,
+     "reason": "ADA is linked to the narrative by its own documents and has not been the narrative's leader.",
+     "citations": [
+      {
+       "chunk_id": "gdelt:20240304181500-50",
+       "quote": "Crypto Trends: Shiba Inu (SHIB) Soars by 180%, Cardano (ADA) Rises 35%, Furrever Token (FURR) Set for Explosive Growth"
+      },
+      {
+       "chunk_id": "gdelt:20240304183000-2143",
+       "quote": "Large cryptocurrencies climb on Dogecoin, Cardano increases"
+      }
+     ]
+    }
+   ],
+   "seconds": 71.2
+  },
+  {
+   "event_id": "restaking-2024-03:108",
+   "td": "2024-03-07",
+   "status": "grounded",
+   "error": null,
+   "n_laggards": 5,
+   "n_evidence": 40,
+   "n_with_evidence": 5,
+   "abstain_reason": "",
+   "picks": [
+    {
+     "coin_id": "pepe",
+     "asset_alias": "PEPE",
+     "rank": 1,
+     "score": 1.0,
+     "reason": "PEPE is linked to the narrative's theme in its own documents and has not been the narrative's leader.",
+     "citations": [
+      {
+       "chunk_id": "gdelt:20240302153000-911",
+       "quote": "Meme Coins Boom: SHIB, PEPE, DOGE, & WIF Steal Show Amid Bitcoin's Struggle"
+      },
+      {
+       "chunk_id": "gdelt:20240302143000-486",
+       "quote": "DOGE, PEPE, FLOKI Price Prediction as Crypto Market Sees Memecoin Euphoria"
+      }
+     ]
+    },
+    {
+     "coin_id": "floki",
+     "asset_alias": "FLOKI",
+     "rank": 2,
+     "score": 1.0,
+     "reason": "FLOKI is linked to the narrative's theme in its own documents and has not been the narrative's leader.",
+     "citations": [
+      {
+       "chunk_id": "gdelt:20240302143000-486",
+       "quote": "DOGE, PEPE, FLOKI Price Prediction as Crypto Market Sees Memecoin Euphoria"
+      },
+      {
+       "chunk_id": "gdelt:20240305104500-536",
+       "quote": "Meme Coins Price Analysis: WILL SHIB, PEPE, FLOKI, DOGE Explode This Week?"
+      }
+     ]
+    }
+   ],
+   "seconds": 44.1
+  },
+  {
+   "event_id": "restaking-2024-03:228",
+   "status": "too_few_laggards",
+   "n_laggards": 3,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:99",
+   "td": "2024-03-09",
+   "status": "failed",
+   "error": "citation did not support the claim",
+   "n_laggards": 4,
+   "n_evidence": 32,
+   "n_with_evidence": 4,
+   "abstain_reason": null,
+   "picks": [],
+   "seconds": 131.3
+  },
+  {
+   "event_id": "restaking-2024-03:585",
+   "td": "2024-03-10",
+   "status": "grounded",
+   "error": null,
+   "n_laggards": 4,
+   "n_evidence": 32,
+   "n_with_evidence": 4,
+   "abstain_reason": "",
+   "picks": [
+    {
+     "coin_id": "cartesi",
+     "asset_alias": "CTSI",
+     "rank": 1,
+     "score": 1.0,
+     "reason": "Cartesi (CTSI) is linked to the narrative's theme of artificial intelligence and has not been the narrative's leader.",
+     "citations": [
+      {
+       "chunk_id": "reddit:1b8x53x",
+       "quote": "AI x Cartesi? Discover the Trendsetters!"
+      }
+     ]
+    },
+    {
+     "coin_id": "solana",
+     "asset_alias": "SOL",
+     "rank": 2,
+     "score": 0.5,
+     "reason": "Solana (SOL) is linked to the narrative's theme of artificial intelligence and has not been the narrative's leader.",
+     "citations": [
+      {
+       "chunk_id": "gdelt:20240304121500-844",
+       "quote": "Solana Price Prediction as SOL Meme Coins Go Viral"
+      }
+     ]
+    }
+   ],
+   "seconds": 46.9
+  },
+  {
+   "event_id": "restaking-2024-03:1574",
+   "status": "too_few_laggards",
+   "n_laggards": 1,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:75",
+   "status": "too_few_laggards",
+   "n_laggards": 2,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:224",
+   "status": "too_few_laggards",
+   "n_laggards": 1,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:652",
+   "status": "too_few_laggards",
+   "n_laggards": 1,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:17",
+   "status": "too_few_laggards",
+   "n_laggards": 2,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:48",
+   "status": "too_few_laggards",
+   "n_laggards": 1,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:2527",
+   "status": "too_few_laggards",
+   "n_laggards": 3,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:398",
+   "status": "too_few_laggards",
+   "n_laggards": 3,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:126",
+   "status": "too_few_laggards",
+   "n_laggards": 2,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:541",
+   "status": "too_few_laggards",
+   "n_laggards": 2,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:1206",
+   "status": "too_few_laggards",
+   "n_laggards": 2,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:29",
+   "status": "too_few_laggards",
+   "n_laggards": 3,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:1274",
+   "status": "too_few_laggards",
+   "n_laggards": 2,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:3338",
+   "status": "too_few_laggards",
+   "n_laggards": 3,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:662",
+   "status": "too_few_laggards",
+   "n_laggards": 3,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:2370",
+   "status": "too_few_laggards",
+   "n_laggards": 1,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:3712",
+   "status": "too_few_laggards",
+   "n_laggards": 2,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:1015",
+   "status": "too_few_laggards",
+   "n_laggards": 1,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:1261",
+   "status": "too_few_laggards",
+   "n_laggards": 2,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:1979",
+   "status": "too_few_laggards",
+   "n_laggards": 1,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:2730",
+   "status": "too_few_laggards",
+   "n_laggards": 1,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:2191",
+   "status": "too_few_laggards",
+   "n_laggards": 2,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:292",
+   "status": "too_few_laggards",
+   "n_laggards": 1,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:574",
+   "status": "too_few_laggards",
+   "n_laggards": 2,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:1127",
+   "td": "2024-03-29",
+   "status": "grounded",
+   "error": null,
+   "n_laggards": 4,
+   "n_evidence": 32,
+   "n_with_evidence": 4,
+   "abstain_reason": "",
+   "picks": [
+    {
+     "coin_id": "polkadot",
+     "asset_alias": "DOT",
+     "rank": 1,
+     "score": 1.0,
+     "reason": "Polkadot is mentioned as a lagging asset in the narrative, with multiple references to Scorpion Casino being a better investment. There is no evidence that Polkadot is the narrative's leader.",
+     "citations": [
+      {
+       "chunk_id": "gdelt:20240323084500-193",
+       "quote": "Scorpion Casino Is Pioneering The Crypto Presale Industry: Here's Why It Will Surpass Avalanche (AVAX) And Polkadot (DOT)?"
+      },
+      {
+       "chunk_id": "gdelt:20240324130000-23",
+       "quote": "Here's Why Scorpion Casino (SCORP) Stands Out as the Best Crypto Investment, Even as Polkadot (DOT) and Stellar (XLM) Unveil Updates"
+      }
+     ]
+    },
+    {
+     "coin_id": "uniswap",
+     "asset_alias": "UNI",
+     "rank": 2,
+     "score": 1.0,
+     "reason": "Uniswap is mentioned as a lagging asset in the narrative, with multiple references to Scorpion Casino being a better investment. There is no evidence that Uniswap is the narrative's leader.",
+     "citations": [
+      {
+       "chunk_id": "gdelt:20240228110000-141",
+       "quote": "Crypto Whales Pick Scorpion Casino (SCORP) Over Resurgent Duo Uniswap (UNI) and Kaspa (KAS)"
+      },
+      {
+       "chunk_id": "gdelt:20240309091500-126",
+       "quote": "Best Cryptos for High ROIs: Scorpion Casino Enters Spotlight with Uniswap and Near Protocol"
+      }
+     ]
+    }
+   ],
+   "seconds": 44.7
+  },
+  {
+   "event_id": "restaking-2024-03:92",
+   "status": "too_few_laggards",
+   "n_laggards": 3,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:2371",
+   "status": "too_few_laggards",
+   "n_laggards": 1,
+   "picks": []
+  },
+  {
+   "event_id": "restaking-2024-03:32",
+   "status": "too_few_laggards",
+   "n_laggards": 1,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:18",
+   "status": "too_few_laggards",
+   "n_laggards": 1,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:1099",
+   "status": "too_few_laggards",
+   "n_laggards": 1,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:134",
+   "status": "too_few_laggards",
+   "n_laggards": 3,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:0",
+   "status": "too_few_laggards",
+   "n_laggards": 2,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:17",
+   "status": "too_few_laggards",
+   "n_laggards": 1,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:142",
+   "td": "2024-11-09",
+   "status": "grounded",
+   "error": null,
+   "n_laggards": 4,
+   "n_evidence": 32,
+   "n_with_evidence": 4,
+   "abstain_reason": "",
+   "picks": [
+    {
+     "coin_id": "uniswap",
+     "asset_alias": "UNI",
+     "rank": 1,
+     "score": 1.0,
+     "reason": "UNI is linked to the narrative and has not been the narrative's leader.",
+     "citations": [
+      {
+       "chunk_id": "gdelt:20241106190000-66",
+       "quote": "Bitcoin Price (BTC) Rises, but Altcoins and UNI Outperform Following Trump Victory"
+      },
+      {
+       "chunk_id": "gdelt:20241106134500-1613",
+       "quote": "Aave, Uniswap and other DeFi tokens surge amid Trump victory in US presidential election"
+      },
+      {
+       "chunk_id": "gdelt:20241106190000-1037",
+       "quote": "Uniswap's UNI Token Soars 28% as Altcoins Outperform Following U.S. Presidential Election"
+      },
+      {
+       "chunk_id": "gdelt:20241106160000-1330",
+       "quote": "CoinDesk 20 Performance Update: Uniswap Surges 28% as All Index Constituents Trade Higher After Election"
+      }
+     ]
+    },
+    {
+     "coin_id": "solana",
+     "asset_alias": "SOL",
+     "rank": 2,
+     "score": 1.0,
+     "reason": "SOL is linked to the narrative and has not been the narrative's leader.",
+     "citations": [
+      {
+       "chunk_id": "gdelt:20241107191500-383",
+       "quote": "Post-Election D\u00e9j\u00e0 Vu: Bitcoin Spikes to a New Record High, While Ether and Solana Rally Ahead of FOMC"
+      },
+      {
+       "chunk_id": "gdelt:20241107131500-169",
+       "quote": "Donald Trump's victory boosts Solana ETF prospects, driving SOL price surge"
+      },
+      {
+       "chunk_id": "gdelt:20241108033000-435",
+       "quote": "Solana climbs above $200, bitcoin hits new high amid extended post-election rally"
+      }
+     ]
+    },
+    {
+     "coin_id": "optimism",
+     "asset_alias": "OP",
+     "rank": 3,
+     "score": 0.0,
+     "reason": "OP is linked to the narrative but has been the narrative's leader.",
+     "citations": [
+      {
+       "chunk_id": "gdelt:20241106161500-1317",
+       "quote": "Bitcoin Soars Past $75K as Trump Win Fuels Crypto Optimism"
+      },
+      {
+       "chunk_id": "gdelt:20241106164500-1021",
+       "quote": "Bitcoin Soars Past $75K as Trump Win Fuels Crypto Optimism"
+      }
+     ]
+    }
+   ],
+   "seconds": 58.9
+  },
+  {
+   "event_id": "ai-agents-2024-11:150",
+   "status": "too_few_laggards",
+   "n_laggards": 2,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:1163",
+   "status": "too_few_laggards",
+   "n_laggards": 1,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:1360",
+   "status": "too_few_laggards",
+   "n_laggards": 1,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:9",
+   "status": "too_few_laggards",
+   "n_laggards": 3,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:43",
+   "td": "2024-11-14",
+   "status": "grounded",
+   "error": null,
+   "n_laggards": 4,
+   "n_evidence": 32,
+   "n_with_evidence": 4,
+   "abstain_reason": "",
+   "picks": [
+    {
+     "coin_id": "the-open-network",
+     "asset_alias": "TON",
+     "rank": 1,
+     "score": 1.0,
+     "reason": "TON is mentioned as stagnating and not performing well in the narrative.",
+     "citations": [
+      {
+       "chunk_id": "gdelt:20241111140000-114",
+       "quote": "Solana (SOL) on the Edge of an Altcoin Rally, While Toncoin (TON) Stagnates\u2014Should TON Holders Be Concerned?"
+      }
+     ]
+    },
+    {
+     "coin_id": "dogecoin",
+     "asset_alias": "DOGE",
+     "rank": 2,
+     "score": 0.5,
+     "reason": "DOGE is mentioned as surging but not as the leader of the narrative.",
+     "citations": [
+      {
+       "chunk_id": "gdelt:20241105093000-480",
+       "quote": "Dogecoin Surges 10% Ahead of U.S. Election Day While Bitcoin ETFs Record Highest Outflows in Six Months"
+      }
+     ]
+    }
+   ],
+   "seconds": 33.7
+  },
+  {
+   "event_id": "ai-agents-2024-11:48",
+   "status": "too_few_laggards",
+   "n_laggards": 3,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:148",
+   "td": "2024-11-14",
+   "status": "grounded",
+   "error": null,
+   "n_laggards": 7,
+   "n_evidence": 56,
+   "n_with_evidence": 7,
+   "abstain_reason": "",
+   "picks": [
+    {
+     "coin_id": "eos",
+     "asset_alias": "EOS",
+     "rank": 1,
+     "score": 1.0,
+     "reason": "EOS is mentioned in the narrative but is not a leader.",
+     "citations": [
+      {
+       "chunk_id": "gdelt:20241011103000-103",
+       "quote": "5 Best Altcoins to Invest in Now, October 10 - Sui, Wormhole, EOS, Toncoin"
+      },
+      {
+       "chunk_id": "gdelt:20241019220000-292",
+       "quote": "5 Best Altcoins To Watch Today October 19 \u2013 EOS, Solana, Helium, Polkadot"
+      },
+      {
+       "chunk_id": "gdelt:20241025214500-905",
+       "quote": "5 Best Cheap Cryptocurrencies to Buy Under 1 Dollar October 25 \u2013 VeChain, Gala, EOS, Stellar"
+      },
+      {
+       "chunk_id": "gdelt:20241108180000-2113",
+       "quote": "5 Best Cheap Cryptocurrencies to Buy Under 1 Dollar November 8 \u2013 Tezos, EOS, 0x Protocol, Wormhole"
+      },
+      {
+       "chunk_id": "gdelt:20241111080000-992",
+       "quote": "Next Cryptocurrency to Explode, November 10 \u2014 Cardano, Floki, EOS, Sui"
+      }
+     ]
+    },
+    {
+     "coin_id": "the-open-network",
+     "asset_alias": "TON",
+     "rank": 2,
+     "score": 1.0,
+     "reason": "TON is mentioned in the narrative but is not a leader.",
+     "citations": [
+      {
+       "chunk_id": "gdelt:20241011103000-103",
+       "quote": "5 Best Altcoins to Invest in Now, October 10 - Sui, Wormhole, EOS, Toncoin"
+      },
+      {
+       "chunk_id": "gdelt:20241103174500-177",
+       "quote": "Best Crypto To Buy Right Now: Three Altcoins That Could Explode In 2025, $CUTO, $ADA And $TON"
+      },
+      {
+       "chunk_id": "gdelt:20241111140000-114",
+       "quote": "Solana (SOL) on the Edge of an Altcoin Rally, While Toncoin (TON) Stagnates\u2014Should TON Holders Be Concerned?"
+      }
+     ]
+    },
+    {
+     "coin_id": "solana",
+     "asset_alias": "SOL",
+     "rank": 3,
+     "score": 1.0,
+     "reason": "SOL is mentioned in the narrative but is not a leader.",
+     "citations": [
+      {
+       "chunk_id": "gdelt:20241015140000-1751",
+       "quote": "Top Cryptocurrencies to Buy Now October 15 - Solana, Pendle, Ondo"
+      },
+      {
+       "chunk_id": "gdelt:20241019220000-292",
+       "quote": "5 Best Altcoins To Watch Today October 19 \u2013 EOS, Solana, Helium, Polkadot"
+      },
+      {
+       "chunk_id": "gdelt:20241026210000-750",
+       "quote": "Best Cryptocurrencies to Invest in Right Now October 26 - Aave, Solana, Injective"
+      },
+      {
+       "chunk_id": "gdelt:20241111164500-508",
+       "quote": "Top Cryptos to Buy in November 2024: BDAG, Solana, TON, & More"
+      }
+     ]
+    }
+   ],
+   "seconds": 92.9
+  },
+  {
+   "event_id": "ai-agents-2024-11:25",
+   "status": "too_few_laggards",
+   "n_laggards": 2,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:54",
+   "status": "too_few_laggards",
+   "n_laggards": 2,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:116",
+   "status": "too_few_laggards",
+   "n_laggards": 2,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:93",
+   "status": "too_few_laggards",
+   "n_laggards": 2,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:110",
+   "status": "too_few_laggards",
+   "n_laggards": 1,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:537",
+   "status": "too_few_laggards",
+   "n_laggards": 2,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:650",
+   "status": "too_few_laggards",
+   "n_laggards": 1,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:2895",
+   "status": "too_few_laggards",
+   "n_laggards": 1,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:6",
+   "status": "too_few_laggards",
+   "n_laggards": 2,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:274",
+   "status": "too_few_laggards",
+   "n_laggards": 3,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:29",
+   "status": "too_few_laggards",
+   "n_laggards": 1,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:45",
+   "status": "too_few_laggards",
+   "n_laggards": 2,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:3253",
+   "status": "too_few_laggards",
+   "n_laggards": 2,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:1580",
+   "status": "too_few_laggards",
+   "n_laggards": 1,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:12",
+   "status": "too_few_laggards",
+   "n_laggards": 2,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:10",
+   "status": "too_few_laggards",
+   "n_laggards": 1,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:36",
+   "td": "2024-11-25",
+   "status": "grounded",
+   "error": null,
+   "n_laggards": 9,
+   "n_evidence": 69,
+   "n_with_evidence": 9,
+   "abstain_reason": "",
+   "picks": [
+    {
+     "coin_id": "shiba-inu",
+     "asset_alias": "SHIB",
+     "rank": 1,
+     "score": 1.0,
+     "reason": "The narrative is about people wanting money even if they don't see it. SHIB is mentioned as a memecoin with no purpose and delusional hype. It is also mentioned as a coin that people are surprised has so much hype and delusion. This suggests that SHIB is a lagging asset in the narrative.",
+     "citations": [
+      {
+       "chunk_id": "reddit:1gxjzp5",
+       "quote": "I\u2019m honestly just surprised on why the subreddits involved with Shiba Inu Coin have so much delusion and hype? So many get suckered into this coin that has no purpose and try to manipulate others thinking this is going to moon to $1 or even 0.01, but doesn\u2019t make any sense at all (i.e. market cap)."
+      },
+      {
+       "chunk_id": "reddit:1g9nz82",
+       "quote": "Shiba Inu (SHIB) keeps making headlines in the crypto scene"
+      }
+     ]
+    },
+    {
+     "coin_id": "ethereum",
+     "asset_alias": "ETH",
+     "rank": 2,
+     "score": 1.0,
+     "reason": "ETH is mentioned as a disappointment and a total disappointment. It is also mentioned as a coin that people are choosing not to put their money into. This suggests that ETH is a lagging asset in the narrative.",
+     "citations": [
+      {
+       "chunk_id": "reddit:1gsb8px",
+       "quote": "ETH is a total disappointment"
+      },
+      {
+       "chunk_id": "reddit:1gayq0l",
+       "quote": "How oh how is ETH's price not going anywhere. I need some serious hopium because everyday I see SOL just mooning and BTC but ETH is just doing nothing."
+      }
+     ]
+    },
+    {
+     "coin_id": "binancecoin",
+     "asset_alias": "BNB",
+     "rank": 3,
+     "score": 1.0,
+     "reason": "BNB is mentioned as a coin that people want to get rid of. It is also mentioned as a coin with lackluster performance. This suggests that BNB is a lagging asset in the narrative.",
+     "citations": [
+      {
+       "chunk_id": "reddit:1gvnz1t",
+       "quote": "Why is there Lackluster in BNB?"
+      },
+      {
+       "chunk_id": "reddit:1gxqare",
+       "quote": "I want to get rid of my BNB."
+      }
+     ]
+    }
+   ],
+   "seconds": 138.3
+  },
+  {
+   "event_id": "ai-agents-2024-11:3424",
+   "status": "too_few_laggards",
+   "n_laggards": 1,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:264",
+   "status": "too_few_laggards",
+   "n_laggards": 1,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:23",
+   "status": "too_few_laggards",
+   "n_laggards": 3,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:515",
+   "status": "too_few_laggards",
+   "n_laggards": 1,
+   "picks": []
+  },
+  {
+   "event_id": "ai-agents-2024-11:177",
+   "td": "2024-12-02",
+   "status": "grounded",
+   "error": null,
+   "n_laggards": 6,
+   "n_evidence": 48,
+   "n_with_evidence": 6,
+   "abstain_reason": "",
+   "picks": [
+    {
+     "coin_id": "the-open-network",
+     "asset_alias": "TON",
+     "rank": 1,
+     "score": 1.0,
+     "reason": "TON is linked by its own documents and has not been the narrative's leader.",
+     "citations": [
+      {
+       "chunk_id": "gdelt:20241002170000-2294",
+       "quote": "Toncoin price prediction: Will TON eventually hit $10? Why these 3 rival tokens are considered smarter bets"
+      },
+      {
+       "chunk_id": "gdelt:20241031113000-168",
+       "quote": "Price Alert: Toncoin (TON) and Tron (TRX) Face Potential Top 10 Displacement by Emerging Altcoin Lunex Network (LNEX)"
+      },
+      {
+       "chunk_id": "gdelt:20241111164500-508",
+       "quote": "Top Cryptos to Buy in November 2024: BDAG, Solana, TON, & More"
+      },
+      {
+       "chunk_id": "gdelt:20241111054500-657",
+       "quote": "to Perform Biggest Price Pump? Bitcoin (BTC) Eyeing $80,000, Don't Miss Toncoin (TON) Bullish Reversal Rally"
+      },
+      {
+       "chunk_id": "gdelt:20241114101500-6",
+       "quote": "Toncoin (TON) and Notcoin (NOT) on Verge of Major Bullish Breakout"
+      }
+     ]
+    },
+    {
+     "coin_id": "stellar",
+     "asset_alias": "XLM",
+     "rank": 2,
+     "score": 1.0,
+     "reason": "XLM is linked by its own documents and has not been the narrative's leader.",
+     "citations": [
+      {
+       "chunk_id": "gdelt:20241113063000-77",
+       "quote": "Stellar Crypto Price Prediction: XLM Forms a Rare Bullish Pattern"
+      },
+      {
+       "chunk_id": "gdelt:20241117130000-304",
+       "quote": "Stellar Price Prediction: XLM Follows XRP Skyward With 48% Pump, While Traders Flock To Best Crypto Wallet ICO"
+      },
+      {
+       "chunk_id": "gdelt:20241121074500-1284",
+       "quote": "Stellar Price Prediction for Today, November 21 \u2013 XLM Technical Analysis"
+      },
+      {
+       "chunk_id": "gdelt:20241128030000-1012",
+       "quote": "Stellar Price Prediction for Today, November 27 \u2013 InsideBitcoins"
+      }
+     ]
+    },
+    {
+     "coin_id": "dogecoin",
+     "asset_alias": "DOGE",
+     "rank": 3,
+     "score": 1.0,
+     "reason": "DOGE is linked by its own documents and has not been the narrative's leader.",
+     "citations": [
+      {
+       "chunk_id": "gdelt:20241015144500-828",
+       "quote": "Cryptocurrencies Price Prediction: Bitcoin, Ethereum & Dogecoin \u2013 European Wrap 15 October"
+      },
+      {
+       "chunk_id": "gdelt:20241021174500-1267",
+       "quote": "Dogecoin Price Prediction for Today, October 21 \u2013 DOGE Technical Analysis"
+      },
+      {
+       "chunk_id": "gdelt:20241028171500-1842",
+       "quote": "Cryptocurrencies Price Prediction: Bitcoin, Dogecoin & Solana \u2013 European Wrap 28 October"
+      },
+      {
+       "chunk_id": "gdelt:20241114221500-1352",
+       "quote": "Cryptocurrencies Price Prediction: Dogecoin, Ripple & Cryptos \u2013 American Wrap 14 November"
+      },
+      {
+       "chunk_id": "gdelt:20241123220000-186",
+       "quote": "Dogecoin Price Prediction for Today, November 23 \u2013 InsideBitcoins"
+      }
+     ]
+    },
+    {
+     "coin_id": "binancecoin",
+     "asset_alias": "BNB",
+     "rank": 4,
+     "score": 1.0,
+     "reason": "BNB is linked by its own documents and has not been the narrative's leader.",
+     "citations": [
+      {
+       "chunk_id": "gdelt:20241003134500-1290",
+       "quote": "Cryptocurrencies Price Prediction: Shiba Inu, BNB & Crypto \u2013 European Wrap 3 October"
+      },
+      {
+       "chunk_id": "gdelt:20241009090000-239",
+       "quote": "Cryptocurrency prices on October 9: Bitcoin holds above $62,000; BNB, Shiba Inu rise up to 4%"
+      },
+      {
+       "chunk_id": "gdelt:20241022010000-431",
+       "quote": "Binance Coin Price Prediction: BNB Falls Below The Rising Wedge \u2013 Time for Selling?"
+      },
+      {
+       "chunk_id": "gdelt:20241024023000-1078",
+       "quote": "Binance Coin Price Prediction for Today, October 23 \u2013 BNB Technical Analysis"
+      },
+      {
+       "chunk_id": "gdelt:20241109181500-325",
+       "quote": "6 Best Altcoins To Watch Today November 9 \u2013 BNB, ORDI, Polygon, NEAR Protocol"
+      }
+     ]
+    }
+   ],
+   "seconds": 112.9
+  },
+  {
+   "event_id": "ai-agents-2024-11:1494",
+   "status": "too_few_laggards",
+   "n_laggards": 2,
+   "picks": []
+  }
+ ]
+}
