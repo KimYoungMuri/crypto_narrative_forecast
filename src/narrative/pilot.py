@@ -112,3 +112,30 @@ def candidate_sets(event: dict, frozen: dict) -> dict:
         event["coin_ids"], bars_by_coin(event["td"]), event["t0"], event["td"], leader_count=ev["leader_count"],
         min_median_quote_volume_usd=ev["min_median_quote_volume_usd"], use_valuation_screen=False,
     )
+
+
+def evaluate(events: dict, ranking: dict, accepted: set[str], bars: pl.DataFrame, frozen: dict, seed: int = 0) -> pl.DataFrame:
+    """One row per accepted event and horizon. Reads returns after td, so call it only for accepted events.
+
+    book: the model's top k laggards, equal weight, net of cost. random_baseline: k laggards drawn from the same pool.
+    leaders_book: the event's leaders (the momentum baseline). btc: bitcoin over the same days. All are log returns."""
+    from narrative.backtest import _book_return, excess_vs_random
+    from narrative.prices import holding_return
+
+    ex, rows = frozen["execution"], []
+    for item in ranking["events"]:
+        if item["event_id"] not in accepted:
+            continue
+        event = events[item["event_id"]]
+        picks = [p["coin_id"] for p in sorted(item["picks"], key=lambda p: p["rank"]) if p["coin_id"] in event["laggards"]]
+        k = min(ex["top_k"], len(picks))  # a short list is compared with a random list of the same length
+        for h in ex["reported_horizons_days"]:
+            res = excess_vs_random(bars, picks, event["laggards"], event["td"], h, k, ex["random_baseline_draws"],
+                                   ex["cost_bps_round_trip"], np.random.default_rng(seed)) if k else None
+            rows.append({"event_id": item["event_id"], "horizon": h, "status": item["status"], "n_picks": k,
+                         **(res or {"book": None, "random_baseline": None, "excess": None}),
+                         "leaders_book": _book_return(bars, event["leaders"], event["td"], h, ex["cost_bps_round_trip"]) if event["leaders"] else None,
+                         "btc": holding_return(bars, "bitcoin", event["td"], h)})
+    schema = {"event_id": pl.Utf8, "horizon": pl.Int64, "status": pl.Utf8, "n_picks": pl.Int64, "book": pl.Float64,
+              "random_baseline": pl.Float64, "excess": pl.Float64, "leaders_book": pl.Float64, "btc": pl.Float64}
+    return pl.DataFrame(rows, schema=schema)

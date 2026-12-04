@@ -91,3 +91,34 @@ def test_first_qualifying_onset_skips_a_thin_first_spike():
     assert discover_events(posts, vectors, aliases, as_of, []).height == 0
     found = discover_events(posts, vectors, aliases, as_of, [], onset="first_qualifying")
     assert found["t0"].to_list() == [(start + timedelta(days=35)).date()]
+
+
+def test_evaluate_on_known_prices():
+    import math
+    from datetime import date, timedelta
+
+    from narrative.config import load_definitions
+    from narrative.pilot import evaluate
+
+    td = date(2024, 3, 10)
+    growth = {"bitcoin": 0.0, "lead": 0.01, "up1": 0.02, "up2": 0.02, "up3": 0.02, "flat1": 0.0, "flat2": 0.0, "flat3": 0.0}
+    bars = pl.DataFrame([
+        {"symbol": s, "session_date": td + timedelta(days=d), "open": math.exp(g * (d - 1)), "close": math.exp(g * d)}
+        for s, g in growth.items() for d in range(-5, 40)
+    ])
+    laggards = ["up1", "up2", "up3", "flat1", "flat2", "flat3"]
+    events = {e: {"td": td, "leaders": ["lead"], "laggards": laggards} for e in ("a", "b", "c")}
+    ranking = {"events": [
+        {"event_id": "a", "status": "ok", "picks": [{"coin_id": c, "rank": i + 1} for i, c in enumerate(["up1", "up2", "up3"])]},
+        {"event_id": "b", "status": "abstain", "picks": []},
+        {"event_id": "c", "status": "ok", "picks": [{"coin_id": "up1", "rank": 1}]},  # not accepted
+    ]}
+    frozen = load_definitions()
+    table = evaluate(events, ranking, {"a", "b"}, bars, frozen)
+    assert set(table["event_id"]) == {"a", "b"}
+    week = table.filter((pl.col("event_id") == "a") & (pl.col("horizon") == 7)).row(0, named=True)
+    cost = frozen["execution"]["cost_bps_round_trip"] / 10_000
+    assert week["book"] == pytest.approx(0.02 * 7 - cost)  # entry at the next open, exit at the 7th close
+    assert 0 < week["random_baseline"] < week["book"] and week["excess"] > 0
+    assert week["leaders_book"] == pytest.approx(0.01 * 7 - cost) and week["btc"] == pytest.approx(0.0)
+    assert table.filter(pl.col("event_id") == "b")["excess"].null_count() == table.filter(pl.col("event_id") == "b").height
