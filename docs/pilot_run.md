@@ -51,6 +51,26 @@ Recommendation: adopt both switches as one recorded change to the frozen file, b
 
 Changing 1 to 3 changes the frozen file and its hash. Decide once, record it, then run.
 
-## Ranking
+## Ranking, exploratory run (2026-12-04)
+
+`run_ranking.py --model mistral-small3.1-16k --events-tag _variant` ranked the 11 variant events with at least 4 laggards, with the local Mistral Small 3.1 24B (Q4, 16k context through an Ollama alias, temperature 0). This is not the pre-registered Llama 3.1 8B, so it is exploratory and supports no return claim. No return was read. Output: `data/processed/pilot/ranking_mistral24b_variant.json`, also on the demo's Pilot events page.
+
+9 of 11 events came back grounded with 23 picks. 2 failed the citation check, and one event returned 4 picks where the prompt asks for 3 (the evaluation keeps the top 3). One reader's labels of the 23 picks, to be checked by a second reader:
+
+| Label (from the error taxonomy) | Picks | Examples |
+|---|---|---|
+| Supported: the quote ties the asset to this narrative | 5 | PEPE and FLOKI in the 2024-03-04 meme-coin rally |
+| Citation does not support the claim | 8 | DOT and UNI cited from paid presale copy; SHIB, ETH and BNB from complaint posts ("ETH is a total disappointment") |
+| Stale evidence: the quote is from about a month before the onset | 7 | EOS, TON and SOL cited from October "best altcoins" lists for a November event |
+| Contradicts the laggard role | 2 | OP, whose own reason says it "has been the narrative's leader" |
+| Wrong ticker link | 1 | KSM, from news naming Shytoshi Kusama, the Shiba Inu developer |
+
+What this shows about the guards:
+- The automatic grounding check passes a pick when the quote is a real span that names the asset. All 23 pass it, while about 5 are supported on a reading. The grounding rate in the report should come from a hand-labeled sample, not from the automatic check alone.
+- Most reasons restate the prompt ("linked to the narrative by its own documents and has not been the narrative's leader"). They explain nothing that the event rule did not already decide.
+- The capitals rule cannot stop a name that is also a person's surname (Kusama).
+- Retrieval takes the 8 best passages from the whole window up to the decision date, so evidence can predate the narrative by weeks. A recency limit (for example, from the onset minus the 30-day baseline) is a change to consider before the Llama run, and it would be recorded.
+
+## Ranking (first attempt)
 
 `run_ranking.py` is written and reached a grounded answer on one event with a local model. The first run is discarded: Ollama used a 4,096-token context and cut the prompts silently. The runner now checks how many tokens the server read, and stops if they are too few. The pre-registered Llama 3.1 8B has not been run.
