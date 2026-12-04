@@ -60,3 +60,34 @@ def test_top_terms_prefers_words_the_window_rarely_uses():
 def test_evaluation_refuses_without_accepted_events():
     run = subprocess.run([sys.executable, str(PACKAGE_ROOT / "scripts" / "run_evaluation.py"), "--tag", "none"], capture_output=True, text=True)
     assert run.returncode != 0 and "No accepted events" in run.stderr
+
+
+def test_cased_symbols_skip_ordinary_words():
+    from narrative.link_tickers import compile_aliases, link_text
+
+    aliases = pl.DataFrame({"coin_id": ["near", "render-token"], "symbol": ["NEAR", "RNDR"], "name": ["Near", "Render"]})
+    frozen, cased = compile_aliases(aliases, []), compile_aliases(aliases, [], cased=True)
+    text = "the near term looks fine, we render it later"
+    assert link_text(text, frozen) == ["near", "render-token"]
+    assert link_text(text, cased) == []
+    assert link_text("bought $near and NEAR, Render is up", cased) == ["near", "render-token"]
+
+
+def test_first_qualifying_onset_skips_a_thin_first_spike():
+    from datetime import datetime, timedelta, timezone
+
+    from narrative.discover import discover_events
+
+    start = datetime(2024, 1, 1, 12, tzinfo=timezone.utc)
+    stamps, texts = [], []
+    for day in range(40):
+        stamps.append(start + timedelta(days=day)); texts.append("quiet")
+    stamps += [start + timedelta(days=31)] * 6; texts += ["AAA"] * 6  # spike, one token
+    stamps += [start + timedelta(days=35)] * 12; texts += ["AAA BBB CCC DDD"] * 12  # bigger spike, four tokens
+    posts = pl.DataFrame({"timestamp": stamps, "text": texts})
+    vectors = np.tile(np.array([[1.0, 0.0]]), (len(texts), 1))
+    aliases = pl.DataFrame({"coin_id": list("abcd"), "symbol": ["AAA", "BBB", "CCC", "DDD"], "name": ["", "", "", ""]})
+    as_of = start + timedelta(days=45)
+    assert discover_events(posts, vectors, aliases, as_of, []).height == 0
+    found = discover_events(posts, vectors, aliases, as_of, [], onset="first_qualifying")
+    assert found["t0"].to_list() == [(start + timedelta(days=35)).date()]

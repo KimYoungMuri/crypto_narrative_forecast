@@ -23,6 +23,25 @@ Of the 70 events, 9 are a single post, 17 have at least 4 laggards (a top 3 agai
 
 **Ticker links are noisy.** The linker ignores case, so "people" links ConstitutionDAO (PEOPLE), "not" links Notcoin (NOT), "super" links SuperFarm (SUPER). ConstitutionDAO is in 18 of the 70 events and Notcoin in 19. With a wider denylist the count falls to 40 events, 8 with at least 4 laggards. That list was written after seeing the events, so it is a sketch and not a proposal to adopt as it is. A cleaner rule: a bare ticker counts only in capitals or with `$`.
 
+## Proposed variant: capitals or `$`, and the first qualifying spike (2026-12-04)
+
+Two switches, off by default so the frozen run is unchanged: `run_discovery.py --cased --first-qualifying --out-tag _variant`. With `--cased`, a ticker counts only in capitals or after a `$` (any case), and a name only with its first letter capitalized. With `--first-qualifying`, the onset is the first spike day whose posts link at least 4 tokens, not the first spike day only. Tests cover both. The output is `events_variant.parquet` and `review_sheet_variant.md`. No return was read.
+
+| | Frozen | Variant |
+|---|---|---|
+| Events | 70 | 74 |
+| With at least 4 laggards | 17, on 13 days | 11, on 9 days |
+| Single-post events | 9 | 4 |
+| Events linking ConstitutionDAO (PEOPLE) | 18 | 0 |
+| Events linking Notcoin (NOT) | 19 | 1 |
+
+- The case rule removes the word collisions without a hand-written list.
+- The AI-agents cluster (1360) is now an event, onset 2024-11-07. Its linked tokens are bitcoin, chainlink, solana and zksync, with 1 laggard. The AI-agent tokens of that month (VIRTUAL, AI16Z, GOAT) are outside the Binance universe or not named by ticker, so the event has nothing to rank.
+- A cluster of AI tokens appears on 2024-11-19 (bittensor, fetch-ai, io, near; terms NMR, PAAL, ORAI), with 2 laggards.
+- Restaking is still not an event. The documents spread over many clusters at cosine 0.75, and none of them spikes.
+
+Recommendation: adopt both switches as one recorded change to the frozen file, before any return is read, because each fixes a mechanical fault seen in the output. Do not tune the cluster threshold or the windows until the target narratives appear: that would choose the rule by its result. Report the two missing narratives as a finding about the rule.
+
 ## Decisions to make before any forward return is read
 
 1. Ticker case rule, or a longer denylist.

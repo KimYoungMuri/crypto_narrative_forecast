@@ -92,8 +92,13 @@ def discover_events(
     min_linked_tokens: int = 4,
     decision_lag_days: int = 3,
     cluster_cosine_threshold: float = 0.75,
+    cased_symbols: bool = False,
+    onset: str = "first_spike",
 ) -> pl.DataFrame:
-    """Events visible at as_of. Posts after as_of are dropped before clustering."""
+    """Events visible at as_of. Posts after as_of are dropped before clustering.
+
+    The defaults are the frozen rule. onset="first_qualifying" is a proposed variant: the onset is the first spike day
+    whose posts link at least min_linked_tokens tokens, rather than the first spike day only."""
     as_of = _as_utc(as_of)
     timestamps = [_as_utc(ts) for ts in posts["timestamp"].to_list()]
     keep = [ts <= as_of for ts in timestamps]
@@ -102,7 +107,7 @@ def discover_events(
     visible = posts.filter(pl.Series(keep))
     visible_vectors = np.asarray(embeddings)[np.array(keep)]
     labels = cluster_embeddings(visible_vectors, threshold=cluster_cosine_threshold)
-    linked = link_posts(visible, aliases, ambiguous_symbols)
+    linked = link_posts(visible, aliases, ambiguous_symbols, cased_symbols)
     linked = linked.with_columns(pl.Series("cluster_id", labels.tolist()))
     days = _day_index([_as_utc(ts) for ts in linked["timestamp"].to_list()], as_of)
     day_position = {day: position for position, day in enumerate(days)}
@@ -117,18 +122,22 @@ def discover_events(
         flags = spike_mask(counts, spike_lookback_days, spike_sigma)
         if not flags.any():
             continue
-        onset_index = int(np.argmax(flags))
-        onset = days[onset_index]
-        linked_tokens = sorted({coin for m in members[member_days == onset_index] for coin in coin_lists[m]})
-        if len(linked_tokens) < min_linked_tokens:
+        candidates = np.flatnonzero(flags) if onset == "first_qualifying" else [int(np.argmax(flags))]
+        for onset_index in candidates:
+            linked_tokens = sorted({coin for m in members[member_days == onset_index] for coin in coin_lists[m]})
+            if len(linked_tokens) >= min_linked_tokens:
+                break
+        else:
             continue
-        decision = onset + timedelta(days=decision_lag_days)
+        onset_index = int(onset_index)
+        onset_day = days[onset_index]
+        decision = onset_day + timedelta(days=decision_lag_days)
         if datetime(decision.year, decision.month, decision.day, tzinfo=timezone.utc) > as_of:
             continue
         rows.append(
             {
                 "cluster_id": int(cluster_id),
-                "t0": onset,
+                "t0": onset_day,
                 "td": decision,
                 "coin_ids": linked_tokens,
                 "spike_count": int(counts[onset_index]),
