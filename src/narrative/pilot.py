@@ -85,6 +85,7 @@ def discover_window(window: str, frozen: dict) -> tuple[pl.DataFrame, pl.DataFra
         posts, vectors, window_aliases(start, end), as_of, frozen["ambiguous_symbols"],
         spike_sigma=ev["spike_sigma"], spike_lookback_days=ev["spike_lookback_days"], min_linked_tokens=ev["min_linked_tokens"],
         decision_lag_days=ev["decision_lag_days"], cluster_cosine_threshold=ev["cluster_cosine_threshold"],
+        **frozen.get("variant", {}),
     )
     labels = cluster_embeddings(vectors, threshold=ev["cluster_cosine_threshold"])
     posts = posts.with_columns(pl.Series("cluster_id", labels))

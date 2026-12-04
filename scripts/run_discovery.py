@@ -15,14 +15,18 @@ from narrative.pilot import OUT, STOP, WORD, candidate_sets, discover_window, to
 ap = argparse.ArgumentParser()
 ap.add_argument("--window", action="append", required=True)
 ap.add_argument("--deny", default="", help="extra ambiguous tickers, comma separated: a proposed change, not the frozen rule")
+ap.add_argument("--cased", action="store_true", help="proposed: symbols count only in capitals or after a $")
+ap.add_argument("--first-qualifying", action="store_true", help="proposed: onset is the first spike day with enough linked tokens")
 ap.add_argument("--out-tag", default="", help="suffix for the output files; required with --deny")
 args = ap.parse_args()
-if args.deny and not args.out_tag:
-    ap.error("--deny changes the frozen rule, so give it an --out-tag")
+if (args.deny or args.cased or args.first_qualifying) and not args.out_tag:
+    ap.error("--deny, --cased and --first-qualifying change the frozen rule, so give an --out-tag")
 frozen, sha = load_definitions(), definitions_hash()
 frozen["ambiguous_symbols"] = frozen["ambiguous_symbols"] + [s for s in args.deny.split(",") if s]
 if args.deny:
     sha += "+deny:" + args.deny
+frozen["variant"] = {"cased_symbols": args.cased, "onset": "first_qualifying" if args.first_qualifying else "first_spike"}
+sha += "+cased" * args.cased + "+first_qualifying" * args.first_qualifying
 OUT.mkdir(parents=True, exist_ok=True)
 rows, sheet = [], [
     "# Event review sheet", "",
