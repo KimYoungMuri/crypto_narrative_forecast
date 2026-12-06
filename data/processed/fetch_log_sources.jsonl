@@ -3883,3 +3883,7 @@
 {"at": "2026-11-16T04:09:21.127182+00:00", "source": "farcaster", "item": "rg_00975", "status": "ok", "rows": 252, "casts_in_windows": 12594, "revision": "0ed4862c33190e0ed3b2e8571b38a0b58f0fdfc5", "gb_used": 0.02}
 {"at": "2026-11-16T04:23:53.802448+00:00", "source": "wayback_x", "item": "pendle_fi", "status": "partial", "rows": 286, "archived_in_windows": 571, "retweets_or_empty": 278, "failed": 7}
 {"at": "2026-11-18T04:26:26.501290+00:00", "source": "wayback_x", "item": "ai16zdao", "status": "partial", "rows": 177, "archived_in_windows": 406, "retweets_or_empty": 219, "failed": 10}
+{"at": "2026-12-04T20:57:32.105288+00:00", "source": "wayback_x", "item": "virtuals_io", "status": "partial", "rows": 84, "archived_in_windows": 204, "retweets_or_empty": 118, "failed": 2}
+{"at": "2026-12-04T21:36:57.665482+00:00", "source": "wayback_x", "item": "truth_terminal", "status": "partial", "rows": 581, "archived_in_windows": 2508, "retweets_or_empty": 0, "failed": 19}
+{"at": "2026-12-04T22:11:32.477663+00:00", "source": "wayback_x", "item": "shawmakesmagic", "status": "partial", "rows": 526, "archived_in_windows": 4358, "retweets_or_empty": 47, "failed": 27}
+{"at": "2026-12-04T22:50:43.275343+00:00", "source": "wayback_x", "item": "aixbt_agent", "status": "partial", "rows": 555, "archived_in_windows": 16048, "retweets_or_empty": 1, "failed": 44}
