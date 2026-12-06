@@ -35,9 +35,13 @@ table = evaluate(events, ranking, accepted, bars, frozen)
 table = table.with_columns(pl.lit(sha).alias("definitions_sha256"))
 table.write_csv(OUT / f"evaluation_{args.tag}.csv")
 for h in frozen["execution"]["reported_horizons_days"]:
-    values = table.filter((pl.col("horizon") == h) & pl.col("excess").is_not_null())["excess"].to_list()
+    horizon = table.filter(pl.col("horizon") == h)
+    values = horizon["excess"].drop_nulls().to_list()
     print(h, "days, excess vs random:", bootstrap_mean(values, 2000, np.random.default_rng(0), frozen["significance"]["min_events_for_claim"]))
-    vs_leaders = table.filter((pl.col("horizon") == h) & pl.col("book").is_not_null() & pl.col("leaders_book").is_not_null())
+    vs_leaders = horizon.drop_nulls(["book", "leaders_book"])
     print(h, "days, book minus leaders:", bootstrap_mean((vs_leaders["book"] - vs_leaders["leaders_book"]).to_list(), 2000,
           np.random.default_rng(0), frozen["significance"]["min_events_for_claim"]))
+    for metric in ("hit_rate", "rank_correlation"):
+        measured = horizon[metric].drop_nulls()
+        print(h, f"days, mean {metric}:", measured.mean(), f"({len(measured)} events)")
 print("unranked events (abstained or failed):", sum(1 for i in ranking["events"] if i["event_id"] in accepted and not i["picks"]))
