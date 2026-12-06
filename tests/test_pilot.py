@@ -1,6 +1,6 @@
 """Offline tests for the pilot run."""
 
-import subprocess
+import runpy
 import sys
 from collections import Counter
 from datetime import date
@@ -57,9 +57,22 @@ def test_top_terms_prefers_words_the_window_rarely_uses():
     assert pilot.top_terms(["restaking buy", "restaking buy"], background, 1000)[0] == "restaking"
 
 
-def test_evaluation_refuses_without_accepted_events():
-    run = subprocess.run([sys.executable, str(PACKAGE_ROOT / "scripts" / "run_evaluation.py"), "--tag", "none"], capture_output=True, text=True)
-    assert run.returncode != 0 and "No accepted events" in run.stderr
+@pytest.mark.parametrize("events_yaml", [
+    "events: []\n",
+    "events:\n  - id: pending\n    accepted: false\n    accepted_by: [first, second]\n",
+    "events:\n  - id: single-reviewer\n    accepted: true\n    accepted_by: [first]\n",
+    "events:\n  - id: duplicate-reviewer\n    accepted: true\n    accepted_by: [first, first]\n",
+])
+def test_evaluation_refuses_without_accepted_events(monkeypatch, tmp_path, events_yaml):
+    from narrative import config
+
+    configs = tmp_path / "configs"
+    configs.mkdir()
+    (configs / "pilot_events.yaml").write_text(events_yaml)
+    monkeypatch.setattr(config, "PACKAGE_ROOT", tmp_path)
+    monkeypatch.setattr(sys, "argv", ["run_evaluation.py", "--tag", "none"])
+    with pytest.raises(SystemExit, match="No accepted events"):
+        runpy.run_path(str(PACKAGE_ROOT / "scripts" / "run_evaluation.py"), run_name="__main__")
 
 
 def test_cased_symbols_skip_ordinary_words():
