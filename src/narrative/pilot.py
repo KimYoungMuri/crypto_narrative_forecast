@@ -118,7 +118,9 @@ def evaluate(events: dict, ranking: dict, accepted: set[str], bars: pl.DataFrame
     """One row per accepted event and horizon. Reads returns after td, so call it only for accepted events.
 
     book: the model's top k laggards, equal weight, net of cost. random_baseline: k laggards drawn from the same pool.
-    leaders_book: the event's leaders (the momentum baseline). btc: bitcoin over the same days. All are log returns."""
+    leaders_book: the event's leaders (the momentum baseline). btc: bitcoin over the same days. All are log returns.
+    hit_rate is the share of top-k picks with a positive net return. rank_correlation is Spearman's rho over
+    all ranked laggards, with rank 1 corresponding to the highest predicted return."""
     from narrative.backtest import _book_return, excess_vs_random
     from narrative.prices import holding_return
 
@@ -132,10 +134,22 @@ def evaluate(events: dict, ranking: dict, accepted: set[str], bars: pl.DataFrame
         for h in ex["reported_horizons_days"]:
             res = excess_vs_random(bars, picks, event["laggards"], event["td"], h, k, ex["random_baseline_draws"],
                                    ex["cost_bps_round_trip"], np.random.default_rng(seed)) if k else None
+            returns = [
+                holding_return(bars, coin, event["td"], h, ex["cost_bps_round_trip"]) for coin in picks
+            ]
+            hit_rate = None
+            if k and None not in returns[:k]:
+                hit_rate = sum(value > 0 for value in returns[:k]) / k
+            rank_correlation = None
+            if len(returns) > 1 and None not in returns and len(set(returns)) > 1:
+                realized_ranks = pl.Series(returns).rank(method="average", descending=True).to_numpy()
+                rank_correlation = float(np.corrcoef(np.arange(1, len(returns) + 1), realized_ranks)[0, 1])
             rows.append({"event_id": item["event_id"], "horizon": h, "status": item["status"], "n_picks": k,
                          **(res or {"book": None, "random_baseline": None, "excess": None}),
+                         "hit_rate": hit_rate, "rank_correlation": rank_correlation,
                          "leaders_book": _book_return(bars, event["leaders"], event["td"], h, ex["cost_bps_round_trip"]) if event["leaders"] else None,
                          "btc": holding_return(bars, "bitcoin", event["td"], h)})
     schema = {"event_id": pl.Utf8, "horizon": pl.Int64, "status": pl.Utf8, "n_picks": pl.Int64, "book": pl.Float64,
-              "random_baseline": pl.Float64, "excess": pl.Float64, "leaders_book": pl.Float64, "btc": pl.Float64}
+              "random_baseline": pl.Float64, "excess": pl.Float64, "hit_rate": pl.Float64, "rank_correlation": pl.Float64,
+              "leaders_book": pl.Float64, "btc": pl.Float64}
     return pl.DataFrame(rows, schema=schema)

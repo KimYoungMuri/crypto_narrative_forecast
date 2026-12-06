@@ -121,4 +121,10 @@ def test_evaluate_on_known_prices():
     assert week["book"] == pytest.approx(0.02 * 7 - cost)  # entry at the next open, exit at the 7th close
     assert 0 < week["random_baseline"] < week["book"] and week["excess"] > 0
     assert week["leaders_book"] == pytest.approx(0.01 * 7 - cost) and week["btc"] == pytest.approx(0.0)
+    assert week["hit_rate"] == 1.0 and week["rank_correlation"] is None
     assert table.filter(pl.col("event_id") == "b")["excess"].null_count() == table.filter(pl.col("event_id") == "b").height
+
+    ranking["events"][0]["picks"][1]["coin_id"] = "flat1"
+    week = evaluate(events, ranking, {"a"}, bars, frozen).filter(pl.col("horizon") == 7).row(0, named=True)
+    assert week["hit_rate"] == pytest.approx(2 / 3)
+    assert week["rank_correlation"] == pytest.approx(0.0)
