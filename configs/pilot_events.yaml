@@ -43,8 +43,8 @@ events:
     terms: "dogecoin, doge, meme, pepe, prediction, memecoin"
     laggards: 5
     first_read: "meme-coin rally (SHIB, WIF, DOGE up; shorts liquidated)"
-    accepted: false
-    accepted_by: []
+    accepted: true
+    accepted_by: [ugn2000, ab5884]
   - id: "restaking-2024-03:99"
     t0: "2024-03-06"
     decision: "2024-03-09"
@@ -75,8 +75,8 @@ events:
     terms: "trump, bitcoin, stocks, victory, record, win"
     laggards: 4
     first_read: "US election night, Trump win, BTC up"
-    accepted: false
-    accepted_by: []
+    accepted: true
+    accepted_by: [ugn2000, ab5884]
   - id: "ai-agents-2024-11:43"
     t0: "2024-11-11"
     decision: "2024-11-14"
