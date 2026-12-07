@@ -12,6 +12,7 @@ import argparse
 import json
 import time
 from datetime import timedelta
+from pathlib import Path
 
 import numpy as np
 import polars as pl
@@ -24,17 +25,34 @@ from narrative.retrieve import retrieve
 from narrative.sources.adapter import aliases_as_of
 
 ap = argparse.ArgumentParser()
+ap.add_argument("--event", action="append", help="rank only the supplied event ID, repeatable")
+ap.add_argument("--data-dir", type=Path, help="directory with rebuilt events, corpus, universe and symbol map")
 ap.add_argument("--model", required=True)
 ap.add_argument("--tag", required=True)
 ap.add_argument("--base-url", default="http://127.0.0.1:11434/v1")
 ap.add_argument("--budget-chars", type=int, default=24000)
 ap.add_argument("--max-laggards", type=int, default=40)
+ap.add_argument("--save-inputs", type=Path, help="save initial ranking prompts and evidence for reproducibility")
+ap.add_argument("--prepare-only", action="store_true", help="save prompts without calling the model (requires --save-inputs)")
 ap.add_argument("--events-tag", default="", help="read events<tag>.parquet, e.g. _variant")
 ap.add_argument("--since-days", type=int, default=None,
                 help="ablation: evidence only from onset minus this many days up to the decision date (default: the whole window)")
 args = ap.parse_args()
+if args.prepare_only and not args.save_inputs:
+    ap.error("--prepare-only requires --save-inputs")
 frozen = load_definitions()
-events = pl.read_parquet(OUT / f"events{args.events_tag}.parquet")
+out_dir = args.data_dir or OUT
+corpus_dir = args.data_dir / ("fixed_corpus" if args.events_tag.startswith("_fixed") else "corpus") if args.data_dir else CORPUS
+universe = args.data_dir / "universe_volume_top200.parquet" if args.data_dir else None
+symbol_map = args.data_dir / "symbol_map.json" if args.data_dir else None
+events = pl.read_parquet(out_dir / f"events{args.events_tag}.parquet")
+if args.event:
+    events = events.filter(pl.col("event_id").is_in(args.event))
+    missing = set(args.event) - set(events["event_id"])
+    if missing:
+        ap.error(f"unknown event IDs: {', '.join(sorted(missing))}")
+if events.is_empty():
+    ap.error("no events to rank")
 cased = "+cased" in events["definitions_sha256"][0]  # link evidence with the rule that found the events
 client = OpenAICompatibleClient(args.model, base_url=args.base_url, api_key="none", timeout=900)
 from sentence_transformers import SentenceTransformer
@@ -43,18 +61,26 @@ encoder = SentenceTransformer(frozen["embedder"]["production"])
 top_k, rrf_c = frozen["retrieval"]["top_k_passages"], frozen["retrieval"]["rrf_c"]
 results = []
 for window in events["window"].unique(maintain_order=True).to_list():
-    posts = pl.read_parquet(CORPUS / f"posts_{window}.parquet").rename({"post_id": "chunk_id"})
-    vectors = np.load(CORPUS / f"emb_{window}.npy")
+    posts = pl.read_parquet(corpus_dir / f"posts_{window}.parquet").rename({"post_id": "chunk_id"})
+    vectors = np.load(corpus_dir / f"emb_{window}.npy")
+    if len(vectors) != posts.height:
+        raise SystemExit(f"{window}: posts and embeddings have different row counts")
     for event in events.filter(pl.col("window") == window).iter_rows(named=True):
         laggards = event["laggards"][: args.max_laggards]
-        if len(laggards) < frozen["execution"]["top_k"] + 1:
+        if len(laggards) < (2 if "+fixed-case" in event["definitions_sha256"] else frozen["execution"]["top_k"] + 1):
             results.append({"event_id": event["event_id"], "status": "too_few_laggards", "n_laggards": len(laggards), "picks": []})
             continue
-        table = aliases_as_of(event["td"]).filter(pl.col("coin_id").is_in(laggards))
+        table = aliases_as_of(event["td"], universe, symbol_map).filter(pl.col("coin_id").is_in(laggards))
+        if event.get("ticker_only"):
+            table = table.with_columns(
+                pl.when(pl.col("coin_id").is_in(event["ticker_only"])).then(pl.lit("")).otherwise(pl.col("name")).alias("name")
+            )
         names = {r["coin_id"]: (r["symbol"], r["name"]) for r in table.iter_rows(named=True)}
         seen = (posts["published_at"].dt.date() <= event["td"]).to_numpy()
         if args.since_days is not None:
             seen &= (posts["published_at"].dt.date() >= event["t0"] - timedelta(days=args.since_days)).to_numpy()
+        if event.get("anchor"):
+            seen &= posts["text"].str.contains(event["anchor"]).to_numpy()
         visible = posts.filter(pl.Series(seen))
         linked = link_posts(visible, table, frozen["ambiguous_symbols"], cased)
         seen_vectors = vectors[seen]
@@ -80,10 +106,23 @@ for window in events["window"].unique(maintain_order=True).to_list():
                     chunks[row["chunk_id"]] = text
                     used += len(text)
         symbols = [names[c][0] for c in laggards if c in names]
-        messages = build_rank_prompt(theme, str(event["td"]), symbols, evidence)
+        max_picks = min(frozen["execution"]["top_k"], len(laggards) - 1)
+        messages = build_rank_prompt(theme, str(event["td"]), symbols, evidence, max_picks=max_picks)
+        if args.save_inputs:
+            args.save_inputs.mkdir(parents=True, exist_ok=True)
+            snapshot = {"event_id": event["event_id"], "model": args.model, "symbols": symbols,
+                        "max_picks": max_picks, "messages": messages, "evidence": evidence}
+            (args.save_inputs / f"{event['event_id'].replace(':', '_')}.json").write_text(
+                json.dumps(snapshot, ensure_ascii=False, indent=2)
+            )
+        if args.prepare_only:
+            print(event["event_id"], "prepared", len(evidence), "passages", flush=True)
+            continue
         t = time.time()
         try:
-            out = rank_candidates(messages, client, chunks, {names[c][0]: list(names[c]) for c in names})
+            out = rank_candidates(
+                messages, client, chunks, {names[c][0]: list(names[c]) for c in names}, max_picks=max_picks,
+            )
         except Exception as exc:
             out = {"status": "error", "response": None, "error": f"{type(exc).__name__}: {exc}"[:200]}
         sent_chars = sum(len(m["content"]) for m in messages)
@@ -95,10 +134,11 @@ for window in events["window"].unique(maintain_order=True).to_list():
         picks = [{"coin_id": by_symbol.get(p.asset_alias), **p.model_dump()} for p in (out["response"].picks if out["response"] else [])]
         results.append({"event_id": event["event_id"], "td": event["td"], "status": out["status"], "error": out["error"], "n_laggards": len(laggards),
                         "n_evidence": len(evidence), "n_with_evidence": len(ranked), "abstain_reason": out["response"].abstain_reason if out["response"] else None,
-                        "picks": picks, "seconds": round(time.time() - t, 1)})
-        (OUT / f"ranking_{args.tag}.partial.json").write_text(json.dumps(results, default=str, indent=1))
+                        "picks": picks, "max_picks": max_picks, "prompt_tokens": read, "seconds": round(time.time() - t, 1)})
+        (out_dir / f"ranking_{args.tag}.partial.json").write_text(json.dumps(results, default=str, indent=1))
         print(event["event_id"], out["status"], [p["asset_alias"] for p in picks], results[-1]["seconds"], "s", flush=True)
-(OUT / f"ranking_{args.tag}.json").write_text(json.dumps({"model": args.model, "events_file": f"events{args.events_tag}.parquet",
+if not args.prepare_only:
+    (out_dir / f"ranking_{args.tag}.json").write_text(json.dumps({"model": args.model, "events_file": f"events{args.events_tag}.parquet",
     "definitions_sha256": events["definitions_sha256"][0],
     "settings": {"per_asset_top_k": top_k, "passage_chars": 400, "budget_chars": args.budget_chars, "max_laggards": args.max_laggards, "since_days": args.since_days},
     "events": results}, default=str, indent=1))
