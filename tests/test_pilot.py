@@ -120,7 +120,8 @@ def test_evaluate_on_known_prices():
         for s, g in growth.items() for d in range(-5, 40)
     ])
     laggards = ["up1", "up2", "up3", "flat1", "flat2", "flat3"]
-    events = {e: {"td": td, "leaders": ["lead"], "laggards": laggards} for e in ("a", "b", "c")}
+    events = {e: {"td": td, "leaders": ["lead"], "laggards": laggards,
+                  "coin_ids": ["lead", "up1", "flat1"]} for e in ("a", "b", "c")}
     ranking = {"events": [
         {"event_id": "a", "status": "ok", "picks": [{"coin_id": c, "rank": i + 1} for i, c in enumerate(["up1", "up2", "up3"])]},
         {"event_id": "b", "status": "abstain", "picks": []},
@@ -134,6 +135,9 @@ def test_evaluate_on_known_prices():
     assert week["book"] == pytest.approx(0.02 * 7 - cost)  # entry at the next open, exit at the 7th close
     assert 0 < week["random_baseline"] < week["book"] and week["excess"] > 0
     assert week["leaders_book"] == pytest.approx(0.01 * 7 - cost) and week["btc"] == pytest.approx(0.0)
+    expected_candidates = math.log((math.exp(0.01 * 7) + math.exp(0.02 * 7) + 1) / 3) - cost
+    assert week["all_candidates_book"] == pytest.approx(expected_candidates)
+    assert week["excess_all_candidates"] == pytest.approx(week["book"] - expected_candidates)
     assert week["hit_rate"] == 1.0 and week["rank_correlation"] is None
     assert table.filter(pl.col("event_id") == "b")["excess"].null_count() == table.filter(pl.col("event_id") == "b").height
 
@@ -141,3 +145,26 @@ def test_evaluate_on_known_prices():
     week = evaluate(events, ranking, {"a"}, bars, frozen).filter(pl.col("horizon") == 7).row(0, named=True)
     assert week["hit_rate"] == pytest.approx(2 / 3)
     assert week["rank_correlation"] == pytest.approx(0.0)
+    events["a"]["coin_ids"].append("missing")
+    week = evaluate(events, ranking, {"a"}, bars, frozen).filter(pl.col("horizon") == 7).row(0, named=True)
+    assert week["all_candidates_book"] is None and week["missing_candidates"] == "missing"
+
+
+def test_equal_weight_book_and_missing_random_candidate():
+    import math
+    from datetime import timedelta
+
+    from narrative.backtest import _book_return, random_laggard_mean
+
+    decision = date(2024, 3, 7)
+    bars = pl.DataFrame({
+        "symbol": ["a", "b", "delayed"],
+        "session_date": [decision + timedelta(days=1)] * 2 + [decision + timedelta(days=2)],
+        "open": [1.0, 1.0, 1.0],
+        "close": [2.0, 1.0, 3.0],
+    })
+    assert _book_return(bars, ["a", "b"], decision, 1, 20) == pytest.approx(math.log(1.5) - 0.002)
+    assert _book_return(bars, ["delayed"], decision, 1, 20) is None
+    assert random_laggard_mean(
+        bars, ["a", "b", "delayed"], decision, 1, 1, 200, 20, np.random.default_rng(0),
+    ) is None
