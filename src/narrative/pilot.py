@@ -92,10 +92,10 @@ def discover_window(window: str, frozen: dict) -> tuple[pl.DataFrame, pl.DataFra
     return cut_to_universe(events, ev["min_linked_tokens"]), posts, vectors
 
 
-def bars_by_coin(last_day: date) -> pl.DataFrame:
+def bars_by_coin(last_day: date, *, bars_path: Path | None = None, symbol_map: Path | None = None) -> pl.DataFrame:
     """Daily bars up to and including last_day, with the CoinGecko id in the symbol column."""
-    mapping = json.loads((PACKAGE_ROOT / "data" / "raw" / "github" / "symbol_map.json").read_text())
-    bars = pl.read_parquet(PACKAGE_ROOT / "data" / "raw" / "binance_usdt_1d.parquet").filter(pl.col("session_date") <= last_day)
+    mapping = json.loads((symbol_map or PACKAGE_ROOT / "data" / "raw" / "github" / "symbol_map.json").read_text())
+    bars = pl.read_parquet(bars_path or PACKAGE_ROOT / "data" / "raw" / "binance_usdt_1d.parquet").filter(pl.col("session_date") <= last_day)
     # A hard-coded dictionary join: a pair with no known coin drops out.
     table = {}
     for symbol in bars["symbol"].unique().to_list():
@@ -118,11 +118,11 @@ def evaluate(events: dict, ranking: dict, accepted: set[str], bars: pl.DataFrame
     """One row per accepted event and horizon. Reads returns after td, so call it only for accepted events.
 
     book: the model's top k laggards, equal weight, net of cost. random_baseline: k laggards drawn from the same pool.
-    leaders_book: the event's leaders (the momentum baseline). btc: bitcoin over the same days. All are log returns.
+    leaders_book: the event's leaders. btc: gross bitcoin return over the same days. All are log returns.
     hit_rate is the share of top-k picks with a positive net return. rank_correlation is Spearman's rho over
     all ranked laggards, with rank 1 corresponding to the highest predicted return."""
-    from narrative.backtest import _book_return, excess_vs_random
-    from narrative.prices import holding_return
+    from narrative.backtest import _book_return, random_laggard_mean
+    from narrative.prices import holding_return, return_between
 
     ex, rows = frozen["execution"], []
     for item in ranking["events"]:
@@ -131,25 +131,60 @@ def evaluate(events: dict, ranking: dict, accepted: set[str], bars: pl.DataFrame
         event = events[item["event_id"]]
         picks = [p["coin_id"] for p in sorted(item["picks"], key=lambda p: p["rank"]) if p["coin_id"] in event["laggards"]]
         k = min(ex["top_k"], len(picks))  # a short list is compared with a random list of the same length
+        cost = ex["cost_bps_round_trip"]
+        laggards = event["laggards"]
+        formation = [
+            (coin, return_between(bars, coin, event["t0"], event["td"]))
+            for coin in laggards
+        ] if event.get("t0") else []
+        momentum = sorted(formation, key=lambda item: (-item[1], item[0])) if formation and all(
+            value is not None for _, value in formation
+        ) else []
         for h in ex["reported_horizons_days"]:
-            res = excess_vs_random(bars, picks, event["laggards"], event["td"], h, k, ex["random_baseline_draws"],
-                                   ex["cost_bps_round_trip"], np.random.default_rng(seed)) if k else None
+            decision = event["td"]
+            missing = [coin for coin in laggards if holding_return(
+                bars, coin, decision, h, require_calendar_exit=True
+            ) is None]
+            book = _book_return(bars, picks[:k], decision, h, cost)
+            random_book = random_laggard_mean(
+                bars, laggards, decision, h, k, ex["random_baseline_draws"], cost, np.random.default_rng(seed)
+            ) if k and not missing else None
+            momentum_book = _book_return(bars, [coin for coin, _ in momentum[:k]], decision, h, cost) if k and momentum and not missing else None
+            all_laggards = _book_return(bars, laggards, decision, h, cost) if not missing else None
+            candidates = event.get("coin_ids") or []
+            missing_candidates = [coin for coin in candidates if holding_return(
+                bars, coin, decision, h, require_calendar_exit=True
+            ) is None]
+            all_candidates = _book_return(bars, candidates, decision, h, cost) if candidates and not missing_candidates else None
+            leader_book = _book_return(bars, event["leaders"], decision, h, cost)
+            btc = holding_return(bars, "bitcoin", decision, h, require_calendar_exit=True)
+            btc_book = _book_return(bars, ["bitcoin"], decision, h, cost)
             returns = [
-                holding_return(bars, coin, event["td"], h, ex["cost_bps_round_trip"]) for coin in picks
+                holding_return(bars, coin, decision, h, cost, require_calendar_exit=True) for coin in picks
             ]
             hit_rate = None
             if k and None not in returns[:k]:
                 hit_rate = sum(value > 0 for value in returns[:k]) / k
             rank_correlation = None
-            if len(returns) > 1 and None not in returns and len(set(returns)) > 1:
+            if len(returns) >= 3 and None not in returns and len(set(returns)) > 1:
                 realized_ranks = pl.Series(returns).rank(method="average", descending=True).to_numpy()
                 rank_correlation = float(np.corrcoef(np.arange(1, len(returns) + 1), realized_ranks)[0, 1])
-            rows.append({"event_id": item["event_id"], "horizon": h, "status": item["status"], "n_picks": k,
-                         **(res or {"book": None, "random_baseline": None, "excess": None}),
-                         "hit_rate": hit_rate, "rank_correlation": rank_correlation,
-                         "leaders_book": _book_return(bars, event["leaders"], event["td"], h, ex["cost_bps_round_trip"]) if event["leaders"] else None,
-                         "btc": holding_return(bars, "bitcoin", event["td"], h)})
-    schema = {"event_id": pl.Utf8, "horizon": pl.Int64, "status": pl.Utf8, "n_picks": pl.Int64, "book": pl.Float64,
-              "random_baseline": pl.Float64, "excess": pl.Float64, "hit_rate": pl.Float64, "rank_correlation": pl.Float64,
-              "leaders_book": pl.Float64, "btc": pl.Float64}
+            row = {"event_id": item["event_id"], "horizon": h, "status": item["status"], "n_picks": k,
+                   "picks": ",".join(picks[:k]), "missing_laggards": ",".join(missing),
+                   "book": book, "random_baseline": random_book, "momentum_book": momentum_book,
+                   "all_laggards_book": all_laggards, "all_candidates_book": all_candidates,
+                   "missing_candidates": ",".join(missing_candidates), "leaders_book": leader_book, "btc": btc,
+                   "hit_rate": hit_rate, "rank_correlation": rank_correlation}
+            for name, baseline in (("excess", random_book), ("excess_momentum", momentum_book),
+                                   ("excess_all_laggards", all_laggards), ("excess_all_candidates", all_candidates), ("excess_leaders", leader_book),
+                                   ("excess_btc", btc_book)):
+                row[name] = book - baseline if book is not None and baseline is not None else None
+            rows.append(row)
+    schema = {
+        "event_id": pl.Utf8, "horizon": pl.Int64, "status": pl.Utf8, "n_picks": pl.Int64,
+        "picks": pl.Utf8, "missing_laggards": pl.Utf8, "missing_candidates": pl.Utf8,
+        **dict.fromkeys(("book", "random_baseline", "momentum_book", "all_laggards_book", "all_candidates_book", "leaders_book", "btc",
+                         "hit_rate", "rank_correlation", "excess", "excess_momentum", "excess_all_laggards", "excess_all_candidates",
+                         "excess_leaders", "excess_btc"), pl.Float64),
+    }
     return pl.DataFrame(rows, schema=schema)
