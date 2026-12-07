@@ -1,0 +1,1455 @@
+{
+  "LINK": {
+    "coin_id": "chainlink",
+    "name": "Chainlink",
+    "how": "binance_ticker"
+  },
+  "RAD": {
+    "coin_id": "radicle",
+    "name": "Radworks",
+    "how": "binance_ticker"
+  },
+  "PROM": {
+    "coin_id": "prometeus",
+    "name": "Prom",
+    "how": "binance_ticker"
+  },
+  "CHR": {
+    "coin_id": "chromaway",
+    "name": "Chromia",
+    "how": "binance_ticker"
+  },
+  "FIL": {
+    "coin_id": "filecoin",
+    "name": "Filecoin",
+    "how": "binance_ticker"
+  },
+  "DOT": {
+    "coin_id": "polkadot",
+    "name": "Polkadot",
+    "how": "binance_ticker"
+  },
+  "XVS": {
+    "coin_id": "venus",
+    "name": "Venus",
+    "how": "binance_ticker"
+  },
+  "PENDLE": {
+    "coin_id": "pendle",
+    "name": "Pendle",
+    "how": "binance_ticker"
+  },
+  "ID": {
+    "coin_id": "space-id",
+    "name": "SPACE ID",
+    "how": "binance_ticker"
+  },
+  "JTO": {
+    "coin_id": "jito-governance-token",
+    "name": "Jito",
+    "how": "binance_ticker"
+  },
+  "ENJ": {
+    "coin_id": "enjincoin",
+    "name": "Enjin Coin",
+    "how": "binance_ticker"
+  },
+  "ICP": {
+    "coin_id": "internet-computer",
+    "name": "Internet Computer",
+    "how": "binance_ticker"
+  },
+  "ACH": {
+    "coin_id": "alchemy-pay",
+    "name": "Alchemy Pay",
+    "how": "binance_ticker"
+  },
+  "CHZ": {
+    "coin_id": "chiliz",
+    "name": "Chiliz",
+    "how": "binance_ticker"
+  },
+  "KAVA": {
+    "coin_id": "kava",
+    "name": "Kava",
+    "how": "binance_ticker"
+  },
+  "WLD": {
+    "coin_id": "worldcoin-wld",
+    "name": "Worldcoin",
+    "how": "binance_ticker"
+  },
+  "STRAX": {
+    "coin_id": "stratis",
+    "name": "Xertra",
+    "how": "binance_ticker"
+  },
+  "YFI": {
+    "coin_id": "yearn-finance",
+    "name": "yearn.finance",
+    "how": "binance_ticker"
+  },
+  "BAR": {
+    "coin_id": "fc-barcelona-fan-token",
+    "name": "FC Barcelona Fan Token",
+    "how": "binance_ticker"
+  },
+  "FET": {
+    "coin_id": "fetch-ai",
+    "name": "Artificial Superintelligence Alliance",
+    "how": "binance_ticker"
+  },
+  "SAGA": {
+    "coin_id": "saga-2",
+    "name": "Saga",
+    "how": "binance_ticker"
+  },
+  "SSV": {
+    "coin_id": "ssv-network",
+    "name": "SSV Network",
+    "how": "binance_ticker"
+  },
+  "TRX": {
+    "coin_id": "tron",
+    "name": "TRON",
+    "how": "binance_ticker"
+  },
+  "TRB": {
+    "coin_id": "tellor",
+    "name": "Tellor Tributes",
+    "how": "binance_ticker"
+  },
+  "POL": {
+    "coin_id": "polygon-ecosystem-token",
+    "name": "POL (ex-MATIC)",
+    "how": "binance_ticker"
+  },
+  "THETA": {
+    "coin_id": "theta-token",
+    "name": "Theta Network",
+    "how": "binance_ticker"
+  },
+  "APE": {
+    "coin_id": "apecoin",
+    "name": "ApeCoin",
+    "how": "binance_ticker"
+  },
+  "BEL": {
+    "coin_id": "bella-protocol",
+    "name": "Bella Protocol",
+    "how": "binance_ticker"
+  },
+  "BURGER": {
+    "coin_id": "burger-swap",
+    "name": "BurgerCities",
+    "how": "override"
+  },
+  "XRP": {
+    "coin_id": "ripple",
+    "name": "XRP",
+    "how": "binance_ticker"
+  },
+  "BCH": {
+    "coin_id": "bitcoin-cash",
+    "name": "Bitcoin Cash",
+    "how": "binance_ticker"
+  },
+  "NOT": {
+    "coin_id": "notcoin",
+    "name": "Notcoin",
+    "how": "binance_ticker"
+  },
+  "DASH": {
+    "coin_id": "dash",
+    "name": "Dash",
+    "how": "binance_ticker"
+  },
+  "PEOPLE": {
+    "coin_id": "constitutiondao",
+    "name": "ConstitutionDAO",
+    "how": "binance_ticker"
+  },
+  "G": {
+    "coin_id": "g-token",
+    "name": "Gravity (by Galxe)",
+    "how": "binance_ticker"
+  },
+  "ZIL": {
+    "coin_id": "zilliqa",
+    "name": "Zilliqa",
+    "how": "binance_ticker"
+  },
+  "DOGS": {
+    "coin_id": "dogs-2",
+    "name": "Dogs",
+    "how": "binance_ticker"
+  },
+  "ZRO": {
+    "coin_id": "layerzero",
+    "name": "LayerZero",
+    "how": "binance_ticker"
+  },
+  "ARKM": {
+    "coin_id": "arkham",
+    "name": "Arkham",
+    "how": "binance_ticker"
+  },
+  "AUDIO": {
+    "coin_id": "audius",
+    "name": "Audius",
+    "how": "binance_ticker"
+  },
+  "XTZ": {
+    "coin_id": "tezos",
+    "name": "Tezos",
+    "how": "binance_ticker"
+  },
+  "UNI": {
+    "coin_id": "uniswap",
+    "name": "Uniswap"
+  },
+  "NEO": {
+    "coin_id": "neo",
+    "name": "NEO",
+    "how": "binance_ticker"
+  },
+  "FIDA": {
+    "coin_id": "bonfida",
+    "name": "Bonfida",
+    "how": "binance_ticker"
+  },
+  "MANA": {
+    "coin_id": "decentraland",
+    "name": "Decentraland",
+    "how": "binance_ticker"
+  },
+  "IOTA": {
+    "coin_id": "iota",
+    "name": "IOTA",
+    "how": "binance_ticker"
+  },
+  "PEPE": {
+    "coin_id": "pepe",
+    "name": "Pepe"
+  },
+  "ONE": {
+    "coin_id": "harmony",
+    "name": "Harmony",
+    "how": "binance_ticker"
+  },
+  "MBL": {
+    "coin_id": "moviebloc",
+    "name": "MovieBloc",
+    "how": "binance_ticker"
+  },
+  "REZ": {
+    "coin_id": "renzo",
+    "name": "Renzo",
+    "how": "binance_ticker"
+  },
+  "VTHO": {
+    "coin_id": "vethor-token",
+    "name": "VeThor",
+    "how": "binance_ticker"
+  },
+  "GALA": {
+    "coin_id": "gala",
+    "name": "GALA",
+    "how": "binance_ticker"
+  },
+  "LUNC": {
+    "coin_id": "terra-luna",
+    "name": "Terra Luna Classic",
+    "how": "binance_ticker"
+  },
+  "ARPA": {
+    "coin_id": "arpa",
+    "name": "ARPA",
+    "how": "binance_ticker"
+  },
+  "GLMR": {
+    "coin_id": "moonbeam",
+    "name": "Moonbeam",
+    "how": "binance_ticker"
+  },
+  "ROSE": {
+    "coin_id": "oasis-network",
+    "name": "Oasis",
+    "how": "binance_ticker"
+  },
+  "GRT": {
+    "coin_id": "the-graph",
+    "name": "The Graph",
+    "how": "binance_ticker"
+  },
+  "WOO": {
+    "coin_id": "woo-network",
+    "name": "WOO",
+    "how": "binance_ticker"
+  },
+  "MANTA": {
+    "coin_id": "manta-network",
+    "name": "Manta Network",
+    "how": "binance_ticker"
+  },
+  "TWT": {
+    "coin_id": "trust-wallet-token",
+    "name": "Trust Wallet",
+    "how": "binance_ticker"
+  },
+  "ARK": {
+    "coin_id": "ark",
+    "name": "ARK",
+    "how": "binance_ticker"
+  },
+  "GLM": {
+    "coin_id": "golem",
+    "name": "Golem",
+    "how": "binance_ticker"
+  },
+  "RSR": {
+    "coin_id": "reserve-rights-token",
+    "name": "Reserve Rights",
+    "how": "binance_ticker"
+  },
+  "AXS": {
+    "coin_id": "axie-infinity",
+    "name": "Axie Infinity",
+    "how": "binance_ticker"
+  },
+  "LSK": {
+    "coin_id": "lisk",
+    "name": "Lisk",
+    "how": "binance_ticker"
+  },
+  "SUSHI": {
+    "coin_id": "sushi",
+    "name": "Sushi",
+    "how": "binance_ticker"
+  },
+  "NMR": {
+    "coin_id": "numeraire",
+    "name": "Numeraire",
+    "how": "binance_ticker"
+  },
+  "AI": {
+    "coin_id": "sleepless-ai",
+    "name": "Sleepless AI",
+    "how": "binance_ticker"
+  },
+  "BEAMX": {
+    "coin_id": "beam-2",
+    "name": "Beam",
+    "how": "binance_ticker"
+  },
+  "FTT": {
+    "coin_id": "ftx-token",
+    "name": "FTX",
+    "how": "binance_ticker"
+  },
+  "AUCTION": {
+    "coin_id": "auction",
+    "name": "Bounce",
+    "how": "binance_ticker"
+  },
+  "FLOW": {
+    "coin_id": "flow",
+    "name": "Flow",
+    "how": "binance_ticker"
+  },
+  "SOL": {
+    "coin_id": "solana",
+    "name": "Solana"
+  },
+  "SYN": {
+    "coin_id": "synapse-2",
+    "name": "Synapse",
+    "how": "binance_ticker"
+  },
+  "RAY": {
+    "coin_id": "raydium",
+    "name": "Raydium",
+    "how": "binance_ticker"
+  },
+  "RARE": {
+    "coin_id": "superrare",
+    "name": "SuperRare",
+    "how": "binance_ticker"
+  },
+  "MAGIC": {
+    "coin_id": "magic",
+    "name": "Treasure",
+    "how": "binance_ticker"
+  },
+  "AR": {
+    "coin_id": "arweave",
+    "name": "Arweave",
+    "how": "binance_ticker"
+  },
+  "OSMO": {
+    "coin_id": "osmosis",
+    "name": "Osmosis",
+    "how": "binance_ticker"
+  },
+  "DOGE": {
+    "coin_id": "dogecoin",
+    "name": "Dogecoin"
+  },
+  "YGG": {
+    "coin_id": "yield-guild-games",
+    "name": "Yield Guild Games",
+    "how": "binance_ticker"
+  },
+  "IOTX": {
+    "coin_id": "iotex",
+    "name": "IoTeX",
+    "how": "binance_ticker"
+  },
+  "SCR": {
+    "coin_id": "scroll",
+    "name": "Scroll",
+    "how": "binance_ticker"
+  },
+  "POLYX": {
+    "coin_id": "polymesh",
+    "name": "Polymesh",
+    "how": "binance_ticker"
+  },
+  "LUMIA": {
+    "coin_id": "lumia",
+    "name": "Lumia",
+    "how": "binance_ticker"
+  },
+  "REI": {
+    "coin_id": "rei-network",
+    "name": "REI Network",
+    "how": "override"
+  },
+  "WIF": {
+    "coin_id": "dogwifcoin",
+    "name": "dogwifhat",
+    "how": "binance_ticker"
+  },
+  "LAZIO": {
+    "coin_id": "lazio-fan-token",
+    "name": "Lazio Fan Token",
+    "how": "binance_ticker"
+  },
+  "CATI": {
+    "coin_id": "catizen",
+    "name": "Catizen",
+    "how": "binance_ticker"
+  },
+  "SLP": {
+    "coin_id": "smooth-love-potion",
+    "name": "Smooth Love Potion",
+    "how": "binance_ticker"
+  },
+  "1INCH": {
+    "coin_id": "1inch",
+    "name": "1INCH",
+    "how": "binance_ticker"
+  },
+  "PORTO": {
+    "coin_id": "fc-porto",
+    "name": "FC Porto",
+    "how": "binance_ticker"
+  },
+  "METIS": {
+    "coin_id": "metis-token",
+    "name": "Metis",
+    "how": "binance_ticker"
+  },
+  "TURBO": {
+    "coin_id": "turbo",
+    "name": "Turbo",
+    "how": "binance_ticker"
+  },
+  "BANANA": {
+    "coin_id": "banana-gun",
+    "name": "Banana Gun",
+    "how": "binance_ticker"
+  },
+  "ONG": {
+    "coin_id": "ong",
+    "name": "Ontology Gas",
+    "how": "binance_ticker"
+  },
+  "SHIB": {
+    "coin_id": "shiba-inu",
+    "name": "Shiba Inu"
+  },
+  "ONT": {
+    "coin_id": "ontology",
+    "name": "Ontology",
+    "how": "binance_ticker"
+  },
+  "CKB": {
+    "coin_id": "nervos-network",
+    "name": "Nervos Network",
+    "how": "binance_ticker"
+  },
+  "OGN": {
+    "coin_id": "origin-protocol",
+    "name": "Origin Token",
+    "how": "binance_ticker"
+  },
+  "SANTOS": {
+    "coin_id": "santos-fc-fan-token",
+    "name": "Santos FC Fan Token",
+    "how": "binance_ticker"
+  },
+  "MAV": {
+    "coin_id": "maverick-protocol",
+    "name": "Maverick Protocol",
+    "how": "binance_ticker"
+  },
+  "RONIN": {
+    "coin_id": "ronin",
+    "name": "Ronin",
+    "how": "binance_ticker"
+  },
+  "RIF": {
+    "coin_id": "rif-token",
+    "name": "Rootstock Infrastructure Framework",
+    "how": "binance_ticker"
+  },
+  "XAI": {
+    "coin_id": "xai-blockchain",
+    "name": "Xai",
+    "how": "binance_ticker"
+  },
+  "VET": {
+    "coin_id": "vechain",
+    "name": "VeChain",
+    "how": "binance_ticker"
+  },
+  "AAVE": {
+    "coin_id": "aave",
+    "name": "Aave"
+  },
+  "SUI": {
+    "coin_id": "sui",
+    "name": "Sui",
+    "how": "binance_ticker"
+  },
+  "PROS": {
+    "coin_id": "prosper",
+    "name": "Prosper [OLD]",
+    "how": "override"
+  },
+  "ALPHA": {
+    "coin_id": "alpha-finance",
+    "name": "Stella",
+    "how": "override"
+  },
+  "OP": {
+    "coin_id": "optimism",
+    "name": "Optimism"
+  },
+  "HOT": {
+    "coin_id": "holotoken",
+    "name": "Holo",
+    "how": "binance_ticker"
+  },
+  "SUN": {
+    "coin_id": "sun-token",
+    "name": "Sun Token",
+    "how": "binance_ticker"
+  },
+  "APT": {
+    "coin_id": "aptos",
+    "name": "Aptos",
+    "how": "binance_ticker"
+  },
+  "ZEN": {
+    "coin_id": "zencash",
+    "name": "Horizen",
+    "how": "binance_ticker"
+  },
+  "PORTAL": {
+    "coin_id": "portal-2",
+    "name": "Portal",
+    "how": "binance_ticker"
+  },
+  "KSM": {
+    "coin_id": "kusama",
+    "name": "Kusama",
+    "how": "binance_ticker"
+  },
+  "QNT": {
+    "coin_id": "quant-network",
+    "name": "Quant",
+    "how": "binance_ticker"
+  },
+  "COTI": {
+    "coin_id": "coti",
+    "name": "COTI",
+    "how": "binance_ticker"
+  },
+  "GMT": {
+    "coin_id": "stepn",
+    "name": "GMT",
+    "how": "binance_ticker"
+  },
+  "ENA": {
+    "coin_id": "ethena",
+    "name": "Ethena",
+    "how": "binance_ticker"
+  },
+  "FLOKI": {
+    "coin_id": "floki",
+    "name": "FLOKI"
+  },
+  "BTC": {
+    "coin_id": "bitcoin",
+    "name": "Bitcoin"
+  },
+  "TON": {
+    "coin_id": "the-open-network",
+    "name": "Gram (prev. Toncoin)",
+    "how": "override"
+  },
+  "RVN": {
+    "coin_id": "ravencoin",
+    "name": "Ravencoin",
+    "how": "binance_ticker"
+  },
+  "DYDX": {
+    "coin_id": "dydx-chain",
+    "name": "dYdX",
+    "how": "binance_ticker"
+  },
+  "LDO": {
+    "coin_id": "lido-dao",
+    "name": "Lido DAO",
+    "how": "binance_ticker"
+  },
+  "GMX": {
+    "coin_id": "gmx",
+    "name": "GMX",
+    "how": "binance_ticker"
+  },
+  "NEAR": {
+    "coin_id": "near",
+    "name": "NEAR Protocol",
+    "how": "binance_ticker"
+  },
+  "API3": {
+    "coin_id": "api3",
+    "name": "Api3",
+    "how": "binance_ticker"
+  },
+  "IQ": {
+    "coin_id": "everipedia",
+    "name": "IQ",
+    "how": "binance_ticker"
+  },
+  "STX": {
+    "coin_id": "blockstack",
+    "name": "Stacks",
+    "how": "binance_ticker"
+  },
+  "NEIRO": {
+    "coin_id": "neiro-3",
+    "name": "Neiro",
+    "how": "binance_ticker"
+  },
+  "ETHFI": {
+    "coin_id": "ether-fi",
+    "name": "Ether.fi",
+    "how": "binance_ticker"
+  },
+  "SEI": {
+    "coin_id": "sei-network",
+    "name": "Sei",
+    "how": "binance_ticker"
+  },
+  "EOS": {
+    "coin_id": "eos",
+    "name": "EOS",
+    "how": "override"
+  },
+  "CFX": {
+    "coin_id": "conflux-token",
+    "name": "Conflux",
+    "how": "binance_ticker"
+  },
+  "STRK": {
+    "coin_id": "starknet",
+    "name": "Starknet",
+    "how": "binance_ticker"
+  },
+  "AVAX": {
+    "coin_id": "avalanche-2",
+    "name": "Avalanche",
+    "how": "binance_ticker"
+  },
+  "HMSTR": {
+    "coin_id": "hamster-kombat",
+    "name": "Hamster Kombat",
+    "how": "binance_ticker"
+  },
+  "OG": {
+    "coin_id": "og-fan-token",
+    "name": "OG Fan Token",
+    "how": "binance_ticker"
+  },
+  "ALT": {
+    "coin_id": "altlayer",
+    "name": "AltLayer",
+    "how": "binance_ticker"
+  },
+  "LUNA": {
+    "coin_id": "terra-luna-2",
+    "name": "Terra",
+    "how": "binance_ticker"
+  },
+  "CRV": {
+    "coin_id": "curve-dao-token",
+    "name": "Curve DAO",
+    "how": "binance_ticker"
+  },
+  "AGLD": {
+    "coin_id": "adventure-gold",
+    "name": "Adventure Gold",
+    "how": "binance_ticker"
+  },
+  "PYTH": {
+    "coin_id": "pyth-network",
+    "name": "Pyth Network",
+    "how": "binance_ticker"
+  },
+  "BICO": {
+    "coin_id": "biconomy",
+    "name": "Biconomy",
+    "how": "binance_ticker"
+  },
+  "XLM": {
+    "coin_id": "stellar",
+    "name": "Stellar",
+    "how": "binance_ticker"
+  },
+  "BAND": {
+    "coin_id": "band-protocol",
+    "name": "Band",
+    "how": "binance_ticker"
+  },
+  "DYM": {
+    "coin_id": "dymension",
+    "name": "Dymension",
+    "how": "binance_ticker"
+  },
+  "RENDER": {
+    "coin_id": "render-token",
+    "name": "Render",
+    "how": "binance_ticker"
+  },
+  "DODO": {
+    "coin_id": "dodo",
+    "name": "DODO",
+    "how": "binance_ticker"
+  },
+  "JOE": {
+    "coin_id": "joe",
+    "name": "JOE",
+    "how": "binance_ticker"
+  },
+  "C98": {
+    "coin_id": "coin98",
+    "name": "Coin98",
+    "how": "binance_ticker"
+  },
+  "AXL": {
+    "coin_id": "axelar",
+    "name": "Axelar",
+    "how": "binance_ticker"
+  },
+  "TAO": {
+    "coin_id": "bittensor",
+    "name": "Bittensor",
+    "how": "binance_ticker"
+  },
+  "BONK": {
+    "coin_id": "bonk",
+    "name": "Bonk"
+  },
+  "MOB": {
+    "coin_id": "mobilecoin",
+    "name": "MobileCoin",
+    "how": "override"
+  },
+  "BAT": {
+    "coin_id": "basic-attention-token",
+    "name": "Basic Attention",
+    "how": "binance_ticker"
+  },
+  "BNB": {
+    "coin_id": "binancecoin",
+    "name": "BNB",
+    "how": "binance_ticker"
+  },
+  "CVC": {
+    "coin_id": "civic",
+    "name": "Civic",
+    "how": "binance_ticker"
+  },
+  "OM": {
+    "coin_id": "mantra",
+    "name": "MANTRA",
+    "how": "override"
+  },
+  "SUPER": {
+    "coin_id": "superfarm",
+    "name": "SuperVerse",
+    "how": "binance_ticker"
+  },
+  "PSG": {
+    "coin_id": "paris-saint-germain-fan-token",
+    "name": "Paris Saint-Germain Fan Token",
+    "how": "binance_ticker"
+  },
+  "ETC": {
+    "coin_id": "ethereum-classic",
+    "name": "Ethereum Classic",
+    "how": "binance_ticker"
+  },
+  "SC": {
+    "coin_id": "siacoin",
+    "name": "Siacoin",
+    "how": "binance_ticker"
+  },
+  "RLC": {
+    "coin_id": "iexec-rlc",
+    "name": "iExec RLC",
+    "how": "binance_ticker"
+  },
+  "ZEC": {
+    "coin_id": "zcash",
+    "name": "Zcash",
+    "how": "binance_ticker"
+  },
+  "ARB": {
+    "coin_id": "arbitrum",
+    "name": "Arbitrum",
+    "how": "binance_ticker"
+  },
+  "JASMY": {
+    "coin_id": "jasmycoin",
+    "name": "JasmyCoin",
+    "how": "binance_ticker"
+  },
+  "IMX": {
+    "coin_id": "immutable-x",
+    "name": "Immutable",
+    "how": "binance_ticker"
+  },
+  "SNX": {
+    "coin_id": "havven",
+    "name": "Synthetix",
+    "how": "binance_ticker"
+  },
+  "LPT": {
+    "coin_id": "livepeer",
+    "name": "Livepeer",
+    "how": "binance_ticker"
+  },
+  "PIXEL": {
+    "coin_id": "pixels",
+    "name": "Pixels",
+    "how": "binance_ticker"
+  },
+  "ASR": {
+    "coin_id": "as-roma-fan-token",
+    "name": "AS Roma Fan Token",
+    "how": "binance_ticker"
+  },
+  "DIA": {
+    "coin_id": "dia-data",
+    "name": "DIA",
+    "how": "binance_ticker"
+  },
+  "ALPINE": {
+    "coin_id": "alpine-f1-team-fan-token",
+    "name": "Alpine F1 Team Fan Token",
+    "how": "binance_ticker"
+  },
+  "ORDI": {
+    "coin_id": "ordinals",
+    "name": "ORDI",
+    "how": "binance_ticker"
+  },
+  "CAKE": {
+    "coin_id": "pancakeswap-token",
+    "name": "PancakeSwap",
+    "how": "binance_ticker"
+  },
+  "EGLD": {
+    "coin_id": "elrond-erd-2",
+    "name": "MultiversX",
+    "how": "binance_ticker"
+  },
+  "ADA": {
+    "coin_id": "cardano",
+    "name": "Cardano"
+  },
+  "LIT": {
+    "coin_id": "litentry",
+    "name": "Litentry",
+    "how": "override"
+  },
+  "MEME": {
+    "coin_id": "memecoin-2",
+    "name": "Memecoin",
+    "how": "binance_ticker"
+  },
+  "ACE": {
+    "coin_id": "endurance",
+    "name": "Fusionist",
+    "how": "binance_ticker"
+  },
+  "ENS": {
+    "coin_id": "ethereum-name-service",
+    "name": "Ethereum Name Service",
+    "how": "binance_ticker"
+  },
+  "GAS": {
+    "coin_id": "gas",
+    "name": "Gas",
+    "how": "binance_ticker"
+  },
+  "CELO": {
+    "coin_id": "celo",
+    "name": "Celo",
+    "how": "binance_ticker"
+  },
+  "BB": {
+    "coin_id": "bouncebit",
+    "name": "BounceBit",
+    "how": "binance_ticker"
+  },
+  "MOVR": {
+    "coin_id": "moonriver",
+    "name": "Moonriver",
+    "how": "binance_ticker"
+  },
+  "RUNE": {
+    "coin_id": "thorchain",
+    "name": "THORChain",
+    "how": "binance_ticker"
+  },
+  "SAND": {
+    "coin_id": "the-sandbox",
+    "name": "The Sandbox",
+    "how": "binance_ticker"
+  },
+  "AEVO": {
+    "coin_id": "aevo-exchange",
+    "name": "Aevo",
+    "how": "binance_ticker"
+  },
+  "BTTC": {
+    "coin_id": "bittorrent",
+    "name": "BitTorrent",
+    "how": "binance_ticker"
+  },
+  "T": {
+    "coin_id": "threshold-network-token",
+    "name": "Threshold Network",
+    "how": "binance_ticker"
+  },
+  "BOME": {
+    "coin_id": "book-of-meme",
+    "name": "BOOK OF MEME",
+    "how": "binance_ticker"
+  },
+  "SKL": {
+    "coin_id": "skale",
+    "name": "SKALE",
+    "how": "binance_ticker"
+  },
+  "SPELL": {
+    "coin_id": "spell-token",
+    "name": "Spell",
+    "how": "binance_ticker"
+  },
+  "EIGEN": {
+    "coin_id": "eigenlayer",
+    "name": "EigenCloud (prev. EigenLayer)",
+    "how": "binance_ticker"
+  },
+  "DUSK": {
+    "coin_id": "dusk-network",
+    "name": "DUSK",
+    "how": "binance_ticker"
+  },
+  "HBAR": {
+    "coin_id": "hedera-hashgraph",
+    "name": "Hedera",
+    "how": "binance_ticker"
+  },
+  "IO": {
+    "coin_id": "io",
+    "name": "io.net",
+    "how": "binance_ticker"
+  },
+  "TLM": {
+    "coin_id": "alien-worlds",
+    "name": "Alien Worlds",
+    "how": "binance_ticker"
+  },
+  "AMP": {
+    "coin_id": "amp-token",
+    "name": "Amp",
+    "how": "binance_ticker"
+  },
+  "ANKR": {
+    "coin_id": "ankr",
+    "name": "Ankr Network",
+    "how": "binance_ticker"
+  },
+  "INJ": {
+    "coin_id": "injective-protocol",
+    "name": "Injective",
+    "how": "binance_ticker"
+  },
+  "LISTA": {
+    "coin_id": "lista",
+    "name": "Lista DAO",
+    "how": "binance_ticker"
+  },
+  "ETH": {
+    "coin_id": "ethereum",
+    "name": "Ethereum"
+  },
+  "ZRX": {
+    "coin_id": "0x",
+    "name": "0x Protocol",
+    "how": "binance_ticker"
+  },
+  "EDU": {
+    "coin_id": "edu-coin",
+    "name": "Open Campus",
+    "how": "binance_ticker"
+  },
+  "BLUR": {
+    "coin_id": "blur",
+    "name": "Blur",
+    "how": "binance_ticker"
+  },
+  "COMP": {
+    "coin_id": "compound-governance-token",
+    "name": "Compound",
+    "how": "binance_ticker"
+  },
+  "CYBER": {
+    "coin_id": "cyberconnect",
+    "name": "CYBER",
+    "how": "binance_ticker"
+  },
+  "TIA": {
+    "coin_id": "celestia",
+    "name": "Celestia",
+    "how": "binance_ticker"
+  },
+  "MASK": {
+    "coin_id": "mask-network",
+    "name": "Mask Network",
+    "how": "binance_ticker"
+  },
+  "ILV": {
+    "coin_id": "illuvium",
+    "name": "Illuvium",
+    "how": "binance_ticker"
+  },
+  "ASTR": {
+    "coin_id": "astar",
+    "name": "Astar",
+    "how": "binance_ticker"
+  },
+  "LQTY": {
+    "coin_id": "liquity",
+    "name": "Liquity",
+    "how": "binance_ticker"
+  },
+  "POWR": {
+    "coin_id": "power-ledger",
+    "name": "Powerledger",
+    "how": "binance_ticker"
+  },
+  "MINA": {
+    "coin_id": "mina-protocol",
+    "name": "Mina Protocol",
+    "how": "binance_ticker"
+  },
+  "ALGO": {
+    "coin_id": "algorand",
+    "name": "Algorand",
+    "how": "binance_ticker"
+  },
+  "ZK": {
+    "coin_id": "zksync",
+    "name": "ZKsync",
+    "how": "binance_ticker"
+  },
+  "W": {
+    "coin_id": "wormhole",
+    "name": "Wormhole",
+    "how": "binance_ticker"
+  },
+  "ATOM": {
+    "coin_id": "cosmos",
+    "name": "Cosmos Hub",
+    "how": "binance_ticker"
+  },
+  "CTSI": {
+    "coin_id": "cartesi",
+    "name": "Cartesi",
+    "how": "binance_ticker"
+  },
+  "TNSR": {
+    "coin_id": "tensor",
+    "name": "Tensor",
+    "how": "binance_ticker"
+  },
+  "LTC": {
+    "coin_id": "litecoin",
+    "name": "Litecoin",
+    "how": "binance_ticker"
+  },
+  "HIGH": {
+    "coin_id": "highstreet",
+    "name": "Highstreet",
+    "how": "override"
+  },
+  "DATA": {
+    "coin_id": "streamr",
+    "name": "Streamr",
+    "how": "override"
+  },
+  "FLUX": {
+    "coin_id": "zelcash",
+    "name": "Flux",
+    "how": "binance_ticker"
+  },
+  "GTC": {
+    "coin_id": "gitcoin",
+    "name": "Gitcoin",
+    "how": "binance_ticker"
+  },
+  "UMA": {
+    "coin_id": "uma",
+    "name": "UMA",
+    "how": "binance_ticker"
+  },
+  "ATA": {
+    "coin_id": "automata",
+    "name": "Automata",
+    "how": "coingecko_unique_symbol"
+  },
+  "ORN": {
+    "coin_id": "orion-protocol",
+    "name": "Orion",
+    "how": "coingecko_unique_symbol"
+  },
+  "TROY": {
+    "coin_id": "troy-2",
+    "name": "TROY",
+    "how": "coingecko_unique_symbol"
+  },
+  "NFP": {
+    "coin_id": "nfprompt-token",
+    "name": "NFPrompt",
+    "how": "coingecko_unique_symbol"
+  },
+  "DENT": {
+    "coin_id": "dent",
+    "name": "Dent",
+    "how": "coingecko_unique_symbol"
+  },
+  "AERGO": {
+    "coin_id": "aergo",
+    "name": "Aergo [OLD]",
+    "how": "coingecko_unique_symbol"
+  },
+  "SYS": {
+    "coin_id": "syscoin",
+    "name": "Syscoin",
+    "how": "coingecko_unique_symbol"
+  },
+  "KDA": {
+    "coin_id": "kadena",
+    "name": "Kadena",
+    "how": "coingecko_unique_symbol"
+  },
+  "OOKI": {
+    "coin_id": "ooki",
+    "name": "Ooki",
+    "how": "coingecko_unique_symbol"
+  },
+  "PYR": {
+    "coin_id": "vulcan-forged",
+    "name": "Vulcan Forged",
+    "how": "coingecko_unique_symbol"
+  },
+  "BABYDOGE": {
+    "coin_id": "baby-doge-coin",
+    "name": "Baby Doge Coin",
+    "how": "coingecko_unique_symbol"
+  },
+  "XMR": {
+    "coin_id": "monero",
+    "name": "Monero",
+    "how": "coingecko_unique_symbol"
+  },
+  "HIFI": {
+    "coin_id": "hifi-finance",
+    "name": "Hifi Finance",
+    "how": "coingecko_unique_symbol"
+  },
+  "PHB": {
+    "coin_id": "phoenix-global",
+    "name": "Phoenix",
+    "how": "coingecko_unique_symbol"
+  },
+  "STORJ": {
+    "coin_id": "storj",
+    "name": "Storj",
+    "how": "coingecko_unique_symbol"
+  },
+  "KP3R": {
+    "coin_id": "keep3rv1",
+    "name": "Keep3rV1",
+    "how": "coingecko_unique_symbol"
+  },
+  "STG": {
+    "coin_id": "stargate-finance",
+    "name": "Stargate Finance",
+    "how": "coingecko_unique_symbol"
+  },
+  "BSW": {
+    "coin_id": "biswap",
+    "name": "Biswap",
+    "how": "coingecko_unique_symbol"
+  },
+  "BADGER": {
+    "coin_id": "badger-dao",
+    "name": "Badger",
+    "how": "coingecko_unique_symbol"
+  },
+  "NTRN": {
+    "coin_id": "neutron-3",
+    "name": "Neutron",
+    "how": "coingecko_unique_symbol"
+  },
+  "MATIC": {
+    "coin_id": "matic-network",
+    "name": "MATIC (migrated to POL)",
+    "how": "coingecko_unique_symbol"
+  },
+  "LRC": {
+    "coin_id": "loopring",
+    "name": "Loopring",
+    "how": "coingecko_unique_symbol"
+  },
+  "WAVES": {
+    "coin_id": "waves",
+    "name": "Waves",
+    "how": "coingecko_unique_symbol"
+  },
+  "HFT": {
+    "coin_id": "hashflow",
+    "name": "Hashflow",
+    "how": "coingecko_unique_symbol"
+  },
+  "DAR": {
+    "coin_id": "mines-of-dalarnia",
+    "name": "Mines of Dalarnia",
+    "how": "coingecko_unique_symbol"
+  },
+  "SXP": {
+    "coin_id": "swipe",
+    "name": "Solar",
+    "how": "coingecko_unique_symbol"
+  },
+  "POND": {
+    "coin_id": "marlin",
+    "name": "Marlin",
+    "how": "coingecko_unique_symbol"
+  },
+  "LOKA": {
+    "coin_id": "league-of-kingdoms",
+    "name": "League of Kingdoms",
+    "how": "coingecko_unique_symbol"
+  },
+  "RDNT": {
+    "coin_id": "radiant-capital",
+    "name": "Radiant Capital",
+    "how": "coingecko_unique_symbol"
+  },
+  "MULTI": {
+    "coin_id": "multichain-bsc",
+    "name": "Multichain (BSC)",
+    "how": "coingecko_unique_symbol"
+  },
+  "UNFI": {
+    "coin_id": "unifi-protocol-dao",
+    "name": "Unifi Protocol DAO",
+    "how": "coingecko_unique_symbol"
+  },
+  "MDT": {
+    "coin_id": "measurable-data-token",
+    "name": "Measurable Data",
+    "how": "coingecko_unique_symbol"
+  },
+  "MKR": {
+    "coin_id": "maker",
+    "name": "Maker",
+    "how": "coingecko_unique_symbol"
+  },
+  "FTM": {
+    "coin_id": "fantom",
+    "name": "Fantom",
+    "how": "coingecko_unique_symbol"
+  },
+  "FRONT": {
+    "coin_id": "frontier-token",
+    "name": "Frontier",
+    "how": "coingecko_unique_symbol"
+  },
+  "ACA": {
+    "coin_id": "acala",
+    "name": "Acala",
+    "how": "coingecko_unique_symbol"
+  },
+  "ARDR": {
+    "coin_id": "ardor",
+    "name": "Ardor",
+    "how": "coingecko_unique_symbol"
+  },
+  "OXT": {
+    "coin_id": "orchid-protocol",
+    "name": "Orchid Protocol",
+    "how": "coingecko_unique_symbol"
+  },
+  "FIO": {
+    "coin_id": "fio-protocol",
+    "name": "FIO Protocol",
+    "how": "coingecko_unique_symbol"
+  },
+  "KLAY": {
+    "coin_id": "klay-token",
+    "name": "Klaytn",
+    "how": "coingecko_unique_symbol"
+  },
+  "XEM": {
+    "coin_id": "nem",
+    "name": "NEM",
+    "how": "coingecko_unique_symbol"
+  },
+  "AGIX": {
+    "coin_id": "singularitynet",
+    "name": "SingularityNET",
+    "how": "coingecko_unique_symbol"
+  },
+  "IDEX": {
+    "coin_id": "aurora-dao",
+    "name": "IDEX",
+    "how": "coingecko_unique_symbol"
+  },
+  "LEVER": {
+    "coin_id": "lever-2",
+    "name": "Lever",
+    "how": "coingecko_unique_symbol"
+  },
+  "MBOX": {
+    "coin_id": "mobox",
+    "name": "Mobox",
+    "how": "coingecko_unique_symbol"
+  },
+  "BAKE": {
+    "coin_id": "bakerytoken",
+    "name": "BakerySwap",
+    "how": "coingecko_unique_symbol"
+  },
+  "DEGO": {
+    "coin_id": "dego-finance",
+    "name": "Dego Finance",
+    "how": "coingecko_unique_symbol"
+  },
+  "GAL": {
+    "coin_id": "project-galaxy",
+    "name": "GAL (migrated to Gravity - G)",
+    "how": "market_cap_guess"
+  },
+  "OCEAN": {
+    "coin_id": "ocean-protocol",
+    "name": "Ocean Protocol",
+    "how": "market_cap_guess"
+  },
+  "BNX": {
+    "coin_id": "binaryx",
+    "name": "BinaryX [OLD]",
+    "how": "market_cap_guess"
+  },
+  "SATS": {
+    "coin_id": "sats-ordinals",
+    "name": "SATS (Ordinals)",
+    "how": "market_cap_guess"
+  },
+  "BLZ": {
+    "coin_id": "bluzelle",
+    "name": "Bluzelle",
+    "how": "market_cap_guess"
+  },
+  "QUICK": {
+    "coin_id": "quickswap",
+    "name": "Quickswap",
+    "how": "market_cap_guess"
+  },
+  "PERP": {
+    "coin_id": "perpetual-protocol",
+    "name": "Perpetual Protocol",
+    "how": "market_cap_guess"
+  },
+  "VANRY": {
+    "coin_id": "vanar-chain-2",
+    "name": "Vanar",
+    "how": "market_cap_guess"
+  },
+  "CREAM": {
+    "coin_id": "cream-2",
+    "name": "Cream",
+    "how": "market_cap_guess"
+  },
+  "COS": {
+    "coin_id": "contentos",
+    "name": "Contentos",
+    "how": "market_cap_guess"
+  },
+  "VOXEL": {
+    "coin_id": "voxies",
+    "name": "Voxies",
+    "how": "market_cap_guess"
+  },
+  "HOOK": {
+    "coin_id": "avax-hook",
+    "name": "Avax Hook",
+    "how": "market_cap_guess"
+  },
+  "BOND": {
+    "coin_id": "barnbridge",
+    "name": "BarnBridge",
+    "how": "market_cap_guess"
+  },
+  "ALPACA": {
+    "coin_id": "alpaca-finance",
+    "name": "Alpaca Finance",
+    "how": "market_cap_guess"
+  },
+  "TRU": {
+    "coin_id": "truefi",
+    "name": "TrueFi",
+    "how": "market_cap_guess"
+  }
+}
