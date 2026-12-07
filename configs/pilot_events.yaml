@@ -22,6 +22,48 @@ events:
   # with at least 4 laggards. Read each in review_sheet_variant.md. Set accepted: true only if it is one narrative,
   # not general market talk, and add your id to accepted_by. Two ids are needed. `first_read` is one reader's note, not a vote.
   - id: "restaking-2024-03:79"
+    llm_classifications:
+      llama:
+        model: llama31-8b-q5-16k
+        classification: incoherent
+        narrative: mixed topics
+        price_implication: none
+        reason: The excerpts discuss various topics such as market sentiment, buying and
+          selling decisions, and personal experiences, but do not share a clear and specific
+          theme. There is no coherent narrative that ties the excerpts together.
+        supporting_samples:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        evidence: data/processed/pilot/review_sheet_variant.md
+        evidence_note: Truncated onset-day samples, not the full cluster.
+      mistral:
+        model: mistral-v02-pilot-16k
+        classification: uncertain
+        narrative: These excerpts discuss various crypto assets and actions (buying, selling,
+          waiting) without a clear shared theme or plausible implication for crypto prices.
+          Some excerpts mention specific assets and prices, while others express personal
+          experiences or opinions.
+        price_implication: Neutral
+        reason: The excerpts cover a range of topics including buying and selling specific
+          assets, sharing personal experiences, and seeking advice on buying. There is
+          no clear shared theme or plausible implication for crypto prices.
+        supporting_samples:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        evidence: data/processed/pilot/review_sheet_variant.md
+        evidence_note: Truncated onset-day samples, not the full cluster.
     t0: "2024-03-03"
     decision: "2024-03-06"
     terms: "jup, right, going, buy, sell, don"
@@ -30,6 +72,46 @@ events:
     accepted: false
     accepted_by: []
   - id: "restaking-2024-03:104"
+    llm_classifications:
+      llama:
+        model: llama31-8b-q5-16k
+        classification: coherent
+        narrative: shiba inu price surge due to whale activity and burn mechanisms
+        price_implication: uncertain
+        reason: no clear evidence of price direction
+        supporting_samples:
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        evidence: data/processed/pilot/review_sheet_variant.md
+        evidence_note: Truncated onset-day samples, not the full cluster.
+      mistral:
+        model: mistral-v02-pilot-16k
+        classification: uncertain
+        narrative: These excerpts discuss various topics related to Shiba Inu, Dogecoin,
+          and crypto mining. Some mention price movements and endorsements, while others
+          discuss warnings and greed. However, it is unclear if there is a specific shared
+          theme or clear implication for crypto prices beyond general market sentiment
+          towards specific coins.
+        price_implication: neutral
+        reason: The excerpts do not provide sufficient evidence to determine a clear crypto
+          narrative with a specific shared theme and a clear plausible implication for
+          crypto prices. The topics discussed are mixed and generic market talk.
+        supporting_samples:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        evidence: data/processed/pilot/review_sheet_variant.md
+        evidence_note: Truncated onset-day samples, not the full cluster.
     t0: "2024-03-04"
     decision: "2024-03-07"
     terms: "shiba, inu, shib, dogecoin, burn, whale"
@@ -38,6 +120,53 @@ events:
     accepted: false
     accepted_by: []
   - id: "restaking-2024-03:108"
+    llm_classifications:
+      llama:
+        model: llama31-8b-q5-16k
+        classification: coherent
+        narrative: memecoin resurgence and potential price increase due to bullish market
+          conditions and whale accumulation
+        price_implication: uncertain
+        reason: excerpts describe a shared theme of memecoin resurgence, with specific
+          mentions of dogecoin, shib, and pepe, and a plausible implication of price increase
+          due to bullish market conditions and whale accumulation. However, the price
+          implication is uncertain as it is not explicitly stated in the excerpts.
+        supporting_samples:
+        - 1
+        - 2
+        - 5
+        - 6
+        - 8
+        evidence: data/processed/pilot/review_sheet_variant.md
+        evidence_note: Truncated onset-day samples, not the full cluster.
+      mistral:
+        model: mistral-v02-pilot-16k
+        classification: coherent
+        narrative: Meme coins, including Dogecoin (DOGE), are experiencing significant
+          price surges. This trend is driven by a bullish market, whale accumulation,
+          and the launch of DOGE ETF. The memecoin sector as a whole is contributing to
+          the overall growth of the crypto market. The psychological factors behind the
+          popularity of memecoins, such as those discussed in the Deep Dive on Dogecoin,
+          may also be contributing to their price movements.
+        price_implication: The coherent narrative suggests a potential continuation of
+          the price surge for memecoins, particularly Dogecoin, due to the bullish market
+          conditions and whale accumulation. However, it is important to note that this
+          is not a definitive price prediction, but rather an implication based on the
+          shared theme of the excerpts.
+        reason: The excerpts all relate to the price movements and trends of memecoins,
+          specifically Dogecoin, and provide evidence of bullish signals and accumulation.
+          They also discuss the overall growth of the memecoin sector and potential psychological
+          factors driving their popularity.
+        supporting_samples:
+        - 1
+        - 2
+        - 3
+        - 5
+        - 6
+        - 7
+        - 8
+        evidence: data/processed/pilot/review_sheet_variant.md
+        evidence_note: Truncated onset-day samples, not the full cluster.
     t0: "2024-03-04"
     decision: "2024-03-07"
     terms: "dogecoin, doge, meme, pepe, prediction, memecoin"
@@ -46,6 +175,47 @@ events:
     accepted: true
     accepted_by: [ugn2000, ab5884]
   - id: "restaking-2024-03:99"
+    llm_classifications:
+      llama:
+        model: llama31-8b-q5-16k
+        classification: incoherent
+        narrative: mixed topics
+        price_implication: none
+        reason: The excerpts describe various issues with cryptocurrency wallets, exchanges,
+          and transactions, but there is no clear shared theme or plausible implication
+          for crypto prices.
+        supporting_samples:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        evidence: data/processed/pilot/review_sheet_variant.md
+        evidence_note: Truncated onset-day samples, not the full cluster.
+      mistral:
+        model: mistral-v02-pilot-16k
+        classification: uncertain
+        narrative: These excerpts discuss various issues related to crypto wallets, transfers,
+          and apps. While some mention specific wallets like Phantom and Solana, and specific
+          tokens like USDC and SOL, the themes do not clearly coalesce around a single
+          narrative. There is no shared theme or clear implication for crypto prices.
+        price_implication: None
+        reason: The excerpts describe a range of issues with different wallets and apps,
+          and do not indicate a clear trend or implication for crypto prices.
+        supporting_samples:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        evidence: data/processed/pilot/review_sheet_variant.md
+        evidence_note: Truncated onset-day samples, not the full cluster.
     t0: "2024-03-06"
     decision: "2024-03-09"
     terms: "wallet, phantom, help, address, sol, sent"
@@ -54,6 +224,44 @@ events:
     accepted: false
     accepted_by: []
   - id: "restaking-2024-03:585"
+    llm_classifications:
+      llama:
+        model: llama31-8b-q5-16k
+        classification: coherent
+        narrative: AI tokens and platforms are gaining traction and value through token
+          burns, buybacks, and community engagement, implying a positive trend for the
+          crypto market.
+        price_implication: uncertain
+        reason: no explicit price direction mentioned in the excerpts
+        supporting_samples:
+        - 2
+        - 4
+        - 7
+        evidence: data/processed/pilot/review_sheet_variant.md
+        evidence_note: Truncated onset-day samples, not the full cluster.
+      mistral:
+        model: mistral-v02-pilot-16k
+        classification: uncertain
+        narrative: These excerpts discuss various topics related to artificial intelligence
+          (AI) and crypto, including token metrics reports, token burns, new AI tokens,
+          and contract security detection. However, it is unclear if there is a specific
+          shared theme or clear implication for crypto prices. Some excerpts mention specific
+          tokens like HarambeToken.cc and AGII, while others are more generic. Without
+          additional context, it is difficult to determine if this is a coherent narrative.
+        price_implication: neutral
+        reason: The excerpts do not provide sufficient evidence to infer a price direction
+          for crypto or any specific token.
+        supporting_samples:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        evidence: data/processed/pilot/review_sheet_variant.md
+        evidence_note: Truncated onset-day samples, not the full cluster.
     t0: "2024-03-07"
     decision: "2024-03-10"
     terms: "artificial, intelligence, repurchases, harambetoken.cc, slickest, primate"
@@ -62,6 +270,50 @@ events:
     accepted: false
     accepted_by: []
   - id: "restaking-2024-03:1127"
+    llm_classifications:
+      llama:
+        model: llama31-8b-q5-16k
+        classification: coherent
+        narrative: Scorpion Casino's presale success and potential for future growth
+        price_implication: uncertain
+        reason: no explicit price direction mentioned
+        supporting_samples:
+        - 2
+        - 3
+        - 5
+        - 6
+        - 8
+        evidence: data/processed/pilot/review_sheet_variant.md
+        evidence_note: Truncated onset-day samples, not the full cluster.
+      mistral:
+        model: mistral-v02-pilot-16k
+        classification: coherent
+        narrative: There is a theme of investment and excitement surrounding the presale
+          and potential growth of Scorpion Casino in the crypto market. The use of terms
+          like 'ICO', 'trending cryptos', 'crypto millionaires', 'hottest crypto presales',
+          and 'massive presale fundraising' all point to this narrative. The implication
+          for crypto prices is that Scorpion Casino is seen as an innovative and potentially
+          profitable investment opportunity.
+        price_implication: The narrative does not explicitly state or imply a price direction
+          for crypto.
+        reason: The excerpts all share a common theme of investment and excitement surrounding
+          Scorpion Casino's presale and potential growth in the crypto market. The use
+          of terms like 'ICO', 'trending cryptos', 'crypto millionaires', 'hottest crypto
+          presales', and 'massive presale fundraising' all support this interpretation.
+          The ambiguous term 'casino' could be interpreted as a gaming platform or a traditional
+          casino, but the context of the excerpts makes it clear that it refers to a crypto
+          project.
+        supporting_samples:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        evidence: data/processed/pilot/review_sheet_variant.md
+        evidence_note: Truncated onset-day samples, not the full cluster.
     t0: "2024-03-26"
     decision: "2024-03-29"
     terms: "casino, scorpion, audited, presale, innovative, offers"
@@ -70,6 +322,43 @@ events:
     accepted: false
     accepted_by: []
   - id: "ai-agents-2024-11:142"
+    llm_classifications:
+      llama:
+        model: llama31-8b-q5-16k
+        classification: coherent
+        narrative: Trump's victory leads to a surge in Bitcoin price
+        price_implication: uncertain
+        reason: no explicit price direction mentioned
+        supporting_samples:
+        - 1
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        evidence: data/processed/pilot/review_sheet_variant.md
+        evidence_note: Truncated onset-day samples, not the full cluster.
+      mistral:
+        model: mistral-v02-pilot-16k
+        classification: coherent
+        narrative: The excerpts suggest a theme of the US presidential election results
+          having an impact on the crypto market, specifically Bitcoin. The plausible implication
+          is that a Trump victory could lead to a rise in Bitcoin prices based on betting
+          market predictions and investor sentiment. The shared topic of the election
+          results and Bitcoin prices makes this a clear crypto narrative.
+        price_implication: Uncertain
+        reason: The excerpts do not provide enough evidence to infer a specific price
+          direction for Bitcoin.
+        supporting_samples:
+        - 1
+        - 3
+        - 4
+        - 6
+        - 7
+        - 8
+        evidence: data/processed/pilot/review_sheet_variant.md
+        evidence_note: Truncated onset-day samples, not the full cluster.
     t0: "2024-11-06"
     decision: "2024-11-09"
     terms: "trump, bitcoin, stocks, victory, record, win"
@@ -78,6 +367,46 @@ events:
     accepted: true
     accepted_by: [ugn2000, ab5884]
   - id: "ai-agents-2024-11:43"
+    llm_classifications:
+      llama:
+        model: llama31-8b-q5-16k
+        classification: coherent
+        narrative: bitcoin price surge
+        price_implication: uncertain
+        reason: no clear evidence of price direction
+        supporting_samples:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        evidence: data/processed/pilot/review_sheet_variant.md
+        evidence_note: Truncated onset-day samples, not the full cluster.
+      mistral:
+        model: mistral-v02-pilot-16k
+        classification: coherent
+        narrative: Bitcoin sets a new all-time record price above $80,000, with significant
+          betting and trading activity occurring at these levels. The election result
+          and Trump's statement about easing restrictions may have contributed to the
+          price surge.
+        price_implication: The clear implication for crypto prices is the continued upward
+          trend and potential for further price increases beyond $81,000.
+        reason: The excerpts all share the theme of Bitcoin reaching new record highs
+          above $80,000, and they provide evidence of significant market activity and
+          betting at these levels. The potential influence of the election result and
+          Trump's statement add context to the price movement.
+        supporting_samples:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 6
+        - 7
+        evidence: data/processed/pilot/review_sheet_variant.md
+        evidence_note: Truncated onset-day samples, not the full cluster.
     t0: "2024-11-11"
     decision: "2024-11-14"
     terms: "bitcoin, record, election, high, btc, above"
@@ -86,6 +415,43 @@ events:
     accepted: false
     accepted_by: []
   - id: "ai-agents-2024-11:148"
+    llm_classifications:
+      llama:
+        model: llama31-8b-q5-16k
+        classification: incoherent
+        narrative: mixed topics
+        price_implication: none
+        reason: The excerpts describe a mix of generic market talk, specific investment
+          recommendations, and unrelated topics. There is no clear shared theme or plausible
+          implication for crypto prices.
+        supporting_samples:
+        - 1
+        - 6
+        - 7
+        evidence: data/processed/pilot/review_sheet_variant.md
+        evidence_note: Truncated onset-day samples, not the full cluster.
+      mistral:
+        model: mistral-v02-pilot-16k
+        classification: uncertain
+        narrative: These excerpts express a theme of identifying and discussing the top
+          or most profitable cryptocurrencies and NFT projects. However, the implication
+          for crypto prices is not clear as the excerpts do not provide any specific information
+          about the reasons for their potential profitability or any price predictions.
+        price_implication: uncertain
+        reason: The excerpts focus on listing and discussing specific cryptocurrencies
+          and NFT projects without providing any context or information about the market
+          conditions or factors that could influence their prices.
+        supporting_samples:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        evidence: data/processed/pilot/review_sheet_variant.md
+        evidence_note: Truncated onset-day samples, not the full cluster.
     t0: "2024-11-11"
     decision: "2024-11-14"
     terms: "top, best, cryptos, cryptocurrencies, altcoins, buy"
@@ -94,6 +460,48 @@ events:
     accepted: false
     accepted_by: []
   - id: "ai-agents-2024-11:36"
+    llm_classifications:
+      llama:
+        model: llama31-8b-q5-16k
+        classification: incoherent
+        narrative: mixed topics
+        price_implication: none
+        reason: The excerpts cover a range of unrelated topics, including personal anecdotes,
+          scam warnings, and market celebrations, without a clear shared theme or plausible
+          implication for crypto prices.
+        supporting_samples:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        evidence: data/processed/pilot/review_sheet_variant.md
+        evidence_note: Truncated onset-day samples, not the full cluster.
+      mistral:
+        model: mistral-v02-pilot-16k
+        classification: uncertain
+        narrative: These excerpts discuss various topics related to crypto, including
+          personal experiences of buying and selling crypto, questions about whales in
+          the industry, scams, safety measures, and individual success stories. While
+          some excerpts mention money and financial gains, the theme is not clear enough
+          to determine a specific narrative with a plausible implication for crypto prices.
+        price_implication: Neutral
+        reason: The excerpts do not provide sufficient evidence to infer a price direction
+          for crypto.
+        supporting_samples:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        evidence: data/processed/pilot/review_sheet_variant.md
+        evidence_note: Truncated onset-day samples, not the full cluster.
     t0: "2024-11-22"
     decision: "2024-11-25"
     terms: "know, don, people, want, money, other"
@@ -102,6 +510,50 @@ events:
     accepted: false
     accepted_by: []
   - id: "ai-agents-2024-11:177"
+    llm_classifications:
+      llama:
+        model: llama31-8b-q5-16k
+        classification: coherent
+        narrative: crypto market performance and prediction
+        price_implication: uncertain
+        reason: The excerpts describe a clear narrative about the crypto market performance
+          and prediction, with specific mentions of Bitcoin, Ethereum, and other cryptocurrencies.
+          However, the price implication is uncertain as the excerpts do not provide clear
+          evidence of a price direction.
+        supporting_samples:
+        - 1
+        - 2
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        evidence: data/processed/pilot/review_sheet_variant.md
+        evidence_note: Truncated onset-day samples, not the full cluster.
+      mistral:
+        model: mistral-v02-pilot-16k
+        classification: uncertain
+        narrative: These excerpts discuss various aspects of the crypto market, including
+          price movements and predictions for Bitcoin, Ethereum, and other cryptocurrencies
+          during October and November. The theme appears to be focused on the crypto market's
+          performance during the holiday season, with some predictions suggesting a potential
+          shift in market trends. However, the excerpts do not provide a clear plausible
+          implication for crypto prices, as some discuss past trends while others offer
+          predictions without sufficient context or evidence.
+        price_implication: neutral
+        reason: The excerpts do not provide enough information to infer a specific price
+          direction for cryptocurrencies.
+        supporting_samples:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        evidence: data/processed/pilot/review_sheet_variant.md
+        evidence_note: Truncated onset-day samples, not the full cluster.
     t0: "2024-11-29"
     decision: "2024-12-02"
     terms: "october, november, wrap, prediction, legends, ethtrader"
