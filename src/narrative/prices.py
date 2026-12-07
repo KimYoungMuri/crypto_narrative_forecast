@@ -93,6 +93,8 @@ def holding_return(
     decision: date | datetime | str,
     horizon_days: int,
     cost_bps_round_trip: float = 0.0,
+    *,
+    require_calendar_exit: bool = False,
 ) -> float | None:
     """Log return from the next open to the close of the horizon-th session, net of cost."""
     if horizon_days < 1:
@@ -104,6 +106,11 @@ def holding_return(
         return None
     entry = future.row(0, named=True)
     exit_row = future.row(horizon_days - 1, named=True)
+    if require_calendar_exit and (
+        entry["session_date"] != decision_date + timedelta(days=1)
+        or exit_row["session_date"] != decision_date + timedelta(days=horizon_days)
+    ):
+        return None
     if entry["open"] <= 0 or exit_row["close"] <= 0:
         return None
     import math
