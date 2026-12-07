@@ -1,0 +1,7 @@
+event_id,horizon,status,n_picks,picks,missing_laggards,book,random_baseline,momentum_book,all_laggards_book,leaders_book,btc,hit_rate,rank_correlation,excess,excess_momentum,excess_all_laggards,excess_leaders,excess_btc,definitions_sha256
+restaking-2024-03:108,1,abstain,0,"","",,,,0.21911810423214048,0.10355920863690839,0.019282336666495408,,,,,,,,exploratory+cased+fixed-case+onset-z21-log-population-v1
+restaking-2024-03:108,7,abstain,0,"","",,,,0.33873906124382175,0.12523572389814977,0.06609292904823628,,,,,,,,exploratory+cased+fixed-case+onset-z21-log-population-v1
+restaking-2024-03:108,28,abstain,0,"","",,,,0.13826207543235158,-0.04309515158996722,0.024605454866932563,,,,,,,,exploratory+cased+fixed-case+onset-z21-log-population-v1
+ai-agents-2024-11:142,1,abstain,0,"","",,,,0.17833293423631383,0.01868976551955756,0.04703330369431591,,,,,,,,exploratory+cased+fixed-case+onset-z21-log-population-v1
+ai-agents-2024-11:142,7,abstain,0,"","",,,,0.4822149944040734,0.05169049251805426,0.1667020388106906,,,,,,,,exploratory+cased+fixed-case+onset-z21-log-population-v1
+ai-agents-2024-11:142,28,abstain,0,"","",,,,1.0150636572203564,0.410916803311568,0.2638808800824256,,,,,,,,exploratory+cased+fixed-case+onset-z21-log-population-v1
