@@ -1,0 +1,141 @@
+{
+ "model": "llama31-8b-q5-16k",
+ "events_file": "events_fixed_onset_z21.parquet",
+ "definitions_sha256": "exploratory+cased+fixed-case+onset-z21-log-population-v1",
+ "settings": {
+  "per_asset_top_k": 8,
+  "passage_chars": 400,
+  "budget_chars": 10000,
+  "max_laggards": 40,
+  "since_days": null
+ },
+ "events": [
+  {
+   "event_id": "restaking-2024-03:108",
+   "td": "2024-03-07",
+   "status": "grounded",
+   "error": null,
+   "n_laggards": 4,
+   "n_evidence": 26,
+   "n_with_evidence": 4,
+   "abstain_reason": null,
+   "picks": [
+    {
+     "coin_id": "pepe",
+     "asset_alias": "PEPE",
+     "rank": 1,
+     "score": 0.9,
+     "reason": "PEPE has a concrete connection to the meme-coin rally, with multiple mentions in the evidence as a leading meme coin. It has also experienced significant price surges, with a 118% surge over 48 hours.",
+     "citations": [
+      {
+       "chunk_id": "reddit:1b1sh1p",
+       "quote": "Pepe leads memecoin rally with blistering 118% surge over 48 hours"
+      },
+      {
+       "chunk_id": "reddit:1b3avsj",
+       "quote": "Dogecoin, Pepe, and Bonk prices soar; investors turn to this meme coin"
+      },
+      {
+       "chunk_id": "reddit:1b6zwq2",
+       "quote": "Dive into the Meme Magic of $PEPE Coin \u2013 To the Moon, Memelords!"
+      }
+     ]
+    },
+    {
+     "coin_id": "floki",
+     "asset_alias": "FLOKI",
+     "rank": 2,
+     "score": 0.7,
+     "reason": "FLOKI has been mentioned in the evidence as a meme coin that is experiencing notable price surges and significant developments. It is also mentioned as part of a meme coin trio making waves across the crypto market.",
+     "citations": [
+      {
+       "chunk_id": "reddit:1aj8zdc",
+       "quote": "The First AI Meme Coin Potential Market Cap! DOGE, SHIB, FLOKI, BONK, KIBSHI"
+      },
+      {
+       "chunk_id": "reddit:1b59r4n",
+       "quote": "A meme coin trio \u2014 Shiba Inu (SHIB), Floki (FLOKI), and Dogwifhat (WIF) \u2014 is making waves across the crypto market."
+      },
+      {
+       "chunk_id": "reddit:1b7bpw0",
+       "quote": "Never ever trade (future) meme coins on exchanges, they can manipulate prices to an unbelievable extend and rekt you"
+      }
+     ]
+    },
+    {
+     "coin_id": "solana",
+     "asset_alias": "SOL",
+     "rank": 3,
+     "score": 0.5,
+     "reason": "SOL has been mentioned in the evidence as the blockchain on which some meme coins are launched, including PEPE. It has also been mentioned as a potential platform for meme coins to gain traction.",
+     "citations": [
+      {
+       "chunk_id": "reddit:1b21ukh",
+       "quote": "Solana meme coin Solaga"
+      },
+      {
+       "chunk_id": "reddit:1b4djg6",
+       "quote": "Join Us in Creating the Next Solana Meme Coin! "
+      },
+      {
+       "chunk_id": "reddit:1b8l5zm",
+       "quote": "$Fronk - A gambling meme coin on Solana"
+      }
+     ]
+    }
+   ],
+   "max_picks": 3,
+   "prompt_tokens": 2359,
+   "seconds": 266.4
+  },
+  {
+   "event_id": "ai-agents-2024-11:142",
+   "td": "2024-11-09",
+   "status": "grounded",
+   "error": null,
+   "n_laggards": 3,
+   "n_evidence": 15,
+   "n_with_evidence": 3,
+   "abstain_reason": null,
+   "picks": [
+    {
+     "coin_id": "dogecoin",
+     "asset_alias": "DOGE",
+     "rank": 1,
+     "score": 0.8,
+     "reason": "Multiple sources indicate a strong connection between DOGE and a Trump election victory, including a 17% spike in price and a surge in trading activity.",
+     "citations": [
+      {
+       "chunk_id": "gdelt:20241106163000-1196",
+       "quote": "US Election Results: Bitcoin hits $75,000, Dogecoin spikes 17% as crypto market sees wave of optimism"
+      },
+      {
+       "chunk_id": "gdelt:20241106073000-1122",
+       "quote": "US election 2024: Bitcoin, Dogecoin soar after Donald Trump takes the lead in the polls"
+      }
+     ]
+    },
+    {
+     "coin_id": "ripple",
+     "asset_alias": "XRP",
+     "rank": 2,
+     "score": 0.6,
+     "reason": "XRP has been mentioned as a potential beneficiary of a Trump presidency, with a $7.5M donation to his campaign and a mention of reclaiming its top 2 crypto status.",
+     "citations": [
+      {
+       "chunk_id": "gdelt:20241108124500-84",
+       "quote": "Ripple Remains Hopeful: Can $XRP Reclaim Its Top 2 Crypto Status Under Trump?"
+      },
+      {
+       "chunk_id": "reddit:1glh8zm",
+       "quote": "XRP Rallies, with Bitcoin Eying $80,000 on Trump\u2019s Victory"
+      }
+     ]
+    }
+   ],
+   "max_picks": 2,
+   "prompt_tokens": 1316,
+   "seconds": 108.6
+  }
+ ]
+}
