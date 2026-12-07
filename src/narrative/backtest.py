@@ -20,9 +20,12 @@ def classify_assets(
     min_median_quote_volume_usd: float = 1_000_000.0,
     market_caps: dict[str, float] | None = None,
     use_valuation_screen: bool = True,
+    *,
+    signed_returns: bool = False,
 ) -> dict[str, list[str]]:
     """Rank leaders by absolute t0-to-td return and screen laggards below the absolute-return median.
 
+    The signed sensitivity uses rising leaders and the median signed return.
     market_caps must be the point-in-time value at td. Missing history drops the valuation screen.
     """
     realized = []
@@ -33,9 +36,11 @@ def classify_assets(
         realized.append((coin_id, value))
     if not realized:
         return {"leaders": [], "laggards": [], "valuation_screen": "not_applied"}
-    by_magnitude = sorted(realized, key=lambda item: abs(item[1]), reverse=True)
-    leaders = [coin_id for coin_id, _value in by_magnitude[:leader_count]]
-    median_magnitude = float(np.median([abs(value) for _coin, value in realized]))
+    measure = float if signed_returns else abs
+    leader_candidates = [(coin, value) for coin, value in realized if value > 0 or not signed_returns]
+    ordered = sorted(leader_candidates, key=lambda item: measure(item[1]), reverse=True)
+    leaders = [coin for coin, _ in ordered[:leader_count]]
+    threshold = float(np.median([measure(value) for _, value in realized]))
     rich_cutoff = None
     screen = "not_applied"
     if use_valuation_screen and market_caps:
@@ -45,7 +50,7 @@ def classify_assets(
             screen = "point_in_time_market_cap"
     laggards = []
     for coin_id, value in sorted(realized, key=lambda item: item[1], reverse=True):
-        if coin_id in leaders or abs(value) >= median_magnitude:
+        if coin_id in leaders or measure(value) >= threshold:
             continue
         volume = median_quote_volume(bars, coin_id, td)
         if volume is None or volume < min_median_quote_volume_usd:
@@ -65,13 +70,13 @@ def _book_return(
 ) -> float | None:
     parts = []
     for symbol in symbols:
-        value = holding_return(bars, symbol, decision, horizon_days, cost_bps_round_trip=0.0)
+        value = holding_return(bars, symbol, decision, horizon_days, require_calendar_exit=True)
         if value is None:
             return None
         parts.append(value)
     if not parts:
         return None
-    gross = float(np.mean(parts))
+    gross = math.log(float(np.mean(np.exp(parts))))
     return gross - cost_bps_round_trip / 10_000.0
 
 
@@ -85,17 +90,14 @@ def random_laggard_mean(
     cost_bps_round_trip: float,
     rng: np.random.Generator,
 ) -> float | None:
-    if len(pool) < k:
+    if not 0 < k <= len(pool) or draws <= 0:
         return None
-    samples = []
-    for _ in range(draws):
-        chosen = rng.choice(pool, size=k, replace=False).tolist()
-        value = _book_return(bars, chosen, decision, horizon_days, cost_bps_round_trip)
-        if value is not None:
-            samples.append(value)
-    if not samples:
+    returns = [holding_return(bars, symbol, decision, horizon_days, require_calendar_exit=True) for symbol in pool]
+    if any(value is None for value in returns):
         return None
-    return float(np.mean(samples))
+    gross = np.exp(returns)
+    samples = [math.log(float(gross[rng.choice(len(pool), size=k, replace=False)].mean())) for _ in range(draws)]
+    return float(np.mean(samples)) - cost_bps_round_trip / 10_000.0
 
 
 def excess_vs_random(
