@@ -1,0 +1,162 @@
+[
+  {
+    "event_id": "restaking-2024-03:108",
+    "coin": "shiba-inu",
+    "onset_log_return": 0.46661200496650146,
+    "z_score": 4.907746491112611,
+    "median_z": 1.0842610491629197,
+    "leader": true,
+    "laggard": false,
+    "median_quote_volume": 41211872.30180686
+  },
+  {
+    "event_id": "restaking-2024-03:108",
+    "coin": "bonk",
+    "onset_log_return": 0.32654554863466423,
+    "z_score": 3.514220227308345,
+    "median_z": 1.0842610491629197,
+    "leader": true,
+    "laggard": false,
+    "median_quote_volume": 42096060.37841647
+  },
+  {
+    "event_id": "restaking-2024-03:108",
+    "coin": "dogecoin",
+    "onset_log_return": 0.17028177451479998,
+    "z_score": 2.524943541535076,
+    "median_z": 1.0842610491629197,
+    "leader": true,
+    "laggard": false,
+    "median_quote_volume": 69277895.36793
+  },
+  {
+    "event_id": "restaking-2024-03:108",
+    "coin": "bitcoin",
+    "onset_log_return": 0.07817243529189355,
+    "z_score": 2.4917076798635267,
+    "median_z": 1.0842610491629197,
+    "leader": false,
+    "laggard": false,
+    "median_quote_volume": 2210278288.725095
+  },
+  {
+    "event_id": "restaking-2024-03:108",
+    "coin": "ethereum",
+    "onset_log_return": 0.039341345828805885,
+    "z_score": 1.0842610491629197,
+    "median_z": 1.0842610491629197,
+    "leader": false,
+    "laggard": false,
+    "median_quote_volume": 1261137725.511952
+  },
+  {
+    "event_id": "restaking-2024-03:108",
+    "coin": "pepe",
+    "onset_log_return": 0.1673134880368643,
+    "z_score": 0.5818120554474314,
+    "median_z": 1.0842610491629197,
+    "leader": false,
+    "laggard": true,
+    "median_quote_volume": 29993117.67784211
+  },
+  {
+    "event_id": "restaking-2024-03:108",
+    "coin": "solana",
+    "onset_log_return": 0.023612682680853148,
+    "z_score": 0.41650222366930556,
+    "median_z": 1.0842610491629197,
+    "leader": false,
+    "laggard": true,
+    "median_quote_volume": 567749563.9749
+  },
+  {
+    "event_id": "restaking-2024-03:108",
+    "coin": "floki",
+    "onset_log_return": -0.012868773400951383,
+    "z_score": -0.6431460487502187,
+    "median_z": 1.0842610491629197,
+    "leader": false,
+    "laggard": true,
+    "median_quote_volume": 4884961.01752849
+  },
+  {
+    "event_id": "restaking-2024-03:108",
+    "coin": "tron",
+    "onset_log_return": -0.002776691827101496,
+    "z_score": -0.8156408095645805,
+    "median_z": 1.0842610491629197,
+    "leader": false,
+    "laggard": true,
+    "median_quote_volume": 40439486.051822
+  },
+  {
+    "event_id": "ai-agents-2024-11:142",
+    "coin": "uniswap",
+    "onset_log_return": 0.2551979283073038,
+    "z_score": 7.157630337340246,
+    "median_z": 3.539351267455699,
+    "leader": true,
+    "laggard": false,
+    "median_quote_volume": 27804860.14133
+  },
+  {
+    "event_id": "ai-agents-2024-11:142",
+    "coin": "ethereum",
+    "onset_log_return": 0.11649843968337503,
+    "z_score": 5.228879769635261,
+    "median_z": 3.539351267455699,
+    "leader": true,
+    "laggard": false,
+    "median_quote_volume": 771232214.935164
+  },
+  {
+    "event_id": "ai-agents-2024-11:142",
+    "coin": "bitcoin",
+    "onset_log_return": 0.08560223984821569,
+    "z_score": 4.839894403241246,
+    "median_z": 3.539351267455699,
+    "leader": true,
+    "laggard": false,
+    "median_quote_volume": 1941210537.2882867
+  },
+  {
+    "event_id": "ai-agents-2024-11:142",
+    "coin": "solana",
+    "onset_log_return": 0.1131979258623943,
+    "z_score": 3.539351267455699,
+    "median_z": 3.539351267455699,
+    "leader": false,
+    "laggard": false,
+    "median_quote_volume": 510367902.92025
+  },
+  {
+    "event_id": "ai-agents-2024-11:142",
+    "coin": "ripple",
+    "onset_log_return": 0.05267366419582953,
+    "z_score": 3.0988968044871923,
+    "median_z": 3.539351267455699,
+    "leader": false,
+    "laggard": true,
+    "median_quote_volume": 110819607.6545
+  },
+  {
+    "event_id": "ai-agents-2024-11:142",
+    "coin": "dogecoin",
+    "onset_log_return": 0.144719236456045,
+    "z_score": 2.6208287149750933,
+    "median_z": 3.539351267455699,
+    "leader": false,
+    "laggard": true,
+    "median_quote_volume": 296534963.34745
+  },
+  {
+    "event_id": "ai-agents-2024-11:142",
+    "coin": "shiba-inu",
+    "onset_log_return": 0.06607709057178646,
+    "z_score": 1.957116079094354,
+    "median_z": 3.539351267455699,
+    "leader": false,
+    "laggard": true,
+    "median_quote_volume": 62529844.71636077
+  }
+]
