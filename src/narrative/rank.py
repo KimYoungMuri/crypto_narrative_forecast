@@ -31,6 +31,8 @@ def build_rank_prompt(
     evidence: list[dict[str, str]],
     include_returns: bool = False,
     returns: dict[str, float] | None = None,
+    *,
+    max_picks: int = 3,
 ) -> list[dict[str, str]]:
     candidate_lines = []
     for name in candidates:
@@ -55,11 +57,15 @@ def build_rank_prompt(
         )
     user = "\n\n".join(
         [
-            f"Instruction: rank which lagging candidates are linked by their own documents and have not been the narrative's leaders. Decision label: {decision_label}.",
+            f"Instruction: rank up to {max_picks} candidates by how likely they are to benefit from the theme over the next four weeks. "
+            f"Every candidate has already passed the laggard price screen. Use evidence of a concrete connection, exposure, "
+            f"or catalyst. A token mention by itself is insufficient. Decision label: {decision_label}.",
             f"Context: narrative name is withheld; theme label is {narrative_name}.",
             "Input data:\nCandidates:\n" + "\n".join(candidate_lines),
             "Evidence:\n" + ("\n".join(evidence_blocks) if evidence_blocks else "<evidence>\nnone\n</evidence>"),
-            "Output requirements: JSON with abstain, abstain_reason, and picks. Each pick has asset_alias, rank, score, reason, and citations of chunk_id plus an exact quote.",
+            f"Output requirements: JSON with abstain, abstain_reason, and picks. If abstain is true, picks must be empty. "
+            f"Otherwise return up to {max_picks} supported candidates with unique, consecutive ranks starting at 1. "
+            "Each pick has asset_alias, rank, score, reason, and citations of chunk_id plus an exact quote.",
         ]
     )
     return [
@@ -168,6 +174,8 @@ def rank_candidates(
     client: LLMClient,
     chunks_by_id: dict[str, str],
     aliases_for_asset: dict[str, list[str]],
+    *,
+    max_picks: int = 3,
 ) -> dict:
     """One retry. Schema failure and an unsupported citation are different paths from abstention."""
     last_error = None
@@ -177,11 +185,20 @@ def rank_candidates(
         if parsed is None:
             last_error = error
             messages = messages + [
-                {"role": "user", "content": "The previous response failed schema validation. Return only the JSON object."}
+                {"role": "user", "content": f"The previous response failed validation: {error}. Return only the corrected JSON object."}
             ]
             continue
         if parsed.abstain:
             return {"status": "abstain", "response": parsed, "error": None}
+        invalid = sorted({pick.asset_alias for pick in parsed.picks} - aliases_for_asset.keys())
+        if invalid:
+            last_error = f"pick is outside the candidate list: {', '.join(invalid)}"
+            messages = messages + [{"role": "user", "content": f"{last_error}. Use only the listed candidates."}]
+            continue
+        if len(parsed.picks) > max_picks:
+            last_error = f"too many picks: the maximum is {max_picks}"
+            messages = messages + [{"role": "user", "content": f"{last_error}. Return corrected JSON."}]
+            continue
         if grounding_ok(parsed, chunks_by_id, aliases_for_asset):
             return {"status": "grounded", "response": parsed, "error": None}
         last_error = "citation did not support the claim"
