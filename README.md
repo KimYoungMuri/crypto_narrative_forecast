@@ -42,6 +42,25 @@ python -m narrative.cli fetch-pilot
 
 This pulls Binance daily bars, a CoinGecko list and market-cap history, a GDELT sample, one Arctic Shift request, and recent go-ethereum releases. Each source records `ok` or `error` in `data/processed/fetch_log.parquet`. A failed source does not invent rows.
 
+## Rebuild the pilot report
+
+With the project dependencies installed, generate `pilot_report.html` at the repository root from the saved results and the presentation template:
+
+```bash
+python scripts/render_pilot_report.py
+python scripts/render_pilot_report.py --check  # compare without writing
+```
+
+Use `--output PATH` to render or check a different file. The renderer needs no raw corpus, model, or network access. The template preserves the published return tables and chart, including their original rounding, and contains interpretation written for these particular results; if an input changes, rendering stops until the narrative is reviewed and the fingerprint is updated.
+
+For a reproducible checkout, commit `scripts/render_pilot_report.py`, `scripts/templates/pilot_report.html`, `scripts/templates/pilot_report.sha256`, `configs/pilot_events.yaml`, and these files under `data/processed/pilot/`:
+
+- `evaluation_host_llama_onset_z21.csv`, `evaluation_host_llama_november_reviewed.csv`, `evaluation_host_mistral_onset_z21.csv`
+- `all_candidates_baseline.csv`, `pre_post_onset_z21.csv`, `onset_z21_audit.json`
+- `ranking_host_llama_onset_z21.json`, `ranking_host_mistral_onset_z21.json`, `ranking_host_llama_november_reviewed.json`
+
+The report also links to `pilot_report_reference.html`, `data/processed/pilot/review_sheet_variant.md`, `scripts/classify_pilot_narratives.py`, `docs/local_mistral.md`, and `docs/report_draft.md`; retain those files for working links. The generated report itself need not be committed to rebuild it.
+
 ## Text corpus and universe
 
 `docs/data_sources.md` has every source and its limits. `docs/pilot_data_coverage.md` has what was collected for the two pilot windows.
