@@ -28,7 +28,7 @@ class Pick(BaseModel):
 class RankResponse(BaseModel):
     abstain: bool
     abstain_reason: str | None = None
-    picks: list[Pick] = Field(default_factory=list)
+    picks: list[Pick] = Field(default_factory=list, max_length=3)
 
     @model_validator(mode="after")
     def abstention_matches_picks(self) -> "RankResponse":
@@ -36,6 +36,10 @@ class RankResponse(BaseModel):
             raise ValueError("an abstention cannot include picks")
         if not self.abstain and not self.picks:
             raise ValueError("a non-abstention needs at least one pick")
+        if len({pick.asset_alias for pick in self.picks}) != len(self.picks):
+            raise ValueError("picks must name distinct candidates")
+        if sorted(pick.rank for pick in self.picks) != list(range(1, len(self.picks) + 1)):
+            raise ValueError("pick ranks must be consecutive, starting at 1")
         return self
 
 
