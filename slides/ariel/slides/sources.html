@@ -1,0 +1,21 @@
+<section id="sources">
+<p class="eyebrow">02 / DATA</p>
+<h2>Data &amp; coverage</h2>
+<p class="sub">Two 2024 windows, restaking (Jan 31 – Apr 3) and AI agents (Oct 1 – Dec 3). Binance daily prices.</p>
+<div class="stat-row">
+<div class="stat rise" style="--i:0"><p class="big">215,380</p><p>cleaned documents</p></div>
+<div class="stat rise" style="--i:1"><p class="big">128</p><p>days, no gaps in any source</p></div>
+<div class="stat rise" style="--i:2"><p class="big">$0</p><p>paid data or APIs</p></div>
+</div>
+<table class="data-table">
+<tr><th style="width:34%">SOURCE</th><th style="width:20%; text-align:right">ROWS</th><th style="width:46%">USED FOR</th></tr>
+<tr><td>Reddit, 12 subreddits (Arctic Shift)</td><td style="text-align:right">89,734</td><td>Finding events, evidence</td></tr>
+<tr><td>News headlines (GDELT)</td><td style="text-align:right">83,319</td><td>Finding events, evidence</td></tr>
+<tr><td>GitHub releases, 315 tokens</td><td style="text-align:right">41,751</td><td>Evidence</td></tr>
+<tr><td>Archived tweets, 9 accounts</td><td style="text-align:right">2,795</td><td>Evidence only, not volume</td></tr>
+<tr><td>Farcaster casts</td><td style="text-align:right">533,986</td><td>Kept out: about half is bot filler</td></tr>
+<tr><td>Polymarket, every on-chain fill</td><td style="text-align:right">since 2022</td><td>Case study</td></tr>
+</table>
+<p class="foot">COMS E6998-007  /  FINAL PROJECT  /  DEC 2026</p>
+<aside>I built the data side. We study two windows in 2024: restaking in March and AI agents in November, each with 30 days of history before it. Everything is free public data, and every source covers all 128 days. Reddit posts and news headlines are what we use to detect a narrative. GitHub release notes and archived tweets are evidence the model can quote. The tweets come from the Internet Archive, since X doesn't allow scraping. We left Farcaster out because about half of it is bots. And we never use likes or views, because those are counted today, after the decision date.</aside>
+</section>
