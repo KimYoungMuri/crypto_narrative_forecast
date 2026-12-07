@@ -16,7 +16,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 TEMPLATE = ROOT / "scripts/templates/pilot_report.html"
-OUTPUT = ROOT / "pilot_report.html"
+OUTPUT = ROOT / "final_results/pilot_report.html"
 DATA = ROOT / "data/processed/pilot"
 
 
@@ -88,7 +88,7 @@ def render():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=OUTPUT,
-                        help="output path (default: pilot_report.html at the repository root)")
+                        help="output path (default: final_results/pilot_report.html)")
     parser.add_argument("--check", action="store_true",
                         help="check that the output matches without writing it")
     args = parser.parse_args()

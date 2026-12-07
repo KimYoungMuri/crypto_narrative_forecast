@@ -44,7 +44,7 @@ This pulls Binance daily bars, a CoinGecko list and market-cap history, a GDELT 
 
 ## Rebuild the pilot report
 
-With the project dependencies installed, generate `pilot_report.html` at the repository root from the saved results and the presentation template:
+With the project dependencies installed, generate `final_results/pilot_report.html` from the saved results and the presentation template:
 
 ```bash
 python scripts/render_pilot_report.py
@@ -59,7 +59,7 @@ For a reproducible checkout, commit `scripts/render_pilot_report.py`, `scripts/t
 - `all_candidates_baseline.csv`, `pre_post_onset_z21.csv`, `onset_z21_audit.json`
 - `ranking_host_llama_onset_z21.json`, `ranking_host_mistral_onset_z21.json`, `ranking_host_llama_november_reviewed.json`
 
-The report also links to `pilot_report_reference.html`, `data/processed/pilot/review_sheet_variant.md`, `scripts/classify_pilot_narratives.py`, `docs/local_mistral.md`, and `docs/report_draft.md`; retain those files for working links. The generated report itself need not be committed to rebuild it.
+The report also links to `data/processed/pilot/review_sheet_variant.md`, `scripts/classify_pilot_narratives.py`, `docs/local_mistral.md`, and `docs/report_draft.md`; retain those files for working links. The generated report itself need not be committed to rebuild it.
 
 ## Text corpus and universe
 
