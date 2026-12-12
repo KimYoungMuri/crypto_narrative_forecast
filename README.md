@@ -42,24 +42,20 @@ python -m narrative.cli fetch-pilot
 
 This pulls Binance daily bars, a CoinGecko list and market-cap history, a GDELT sample, one Arctic Shift request, and recent go-ethereum releases. Each source records `ok` or `error` in `data/processed/fetch_log.parquet`. A failed source does not invent rows.
 
-## Rebuild the pilot report
+## Reproducible Experiments
 
-With the project dependencies installed, generate `final_results/pilot_report.html` from the saved results and the presentation template:
+### Reproduce the pilot results HTML report
+
+From the repository root, use a Python environment with PyYAML installed. The [project installation](#install) includes it. Run these commands to regenerate [the pilot report](final_results/pilot_report.html) and check it:
 
 ```bash
 python scripts/render_pilot_report.py
-python scripts/render_pilot_report.py --check  # compare without writing
+python scripts/render_pilot_report.py --check
 ```
 
-Use `--output PATH` to render or check a different file. The renderer needs no raw corpus, model, or network access. The template preserves the published return tables and chart, including their original rounding, and contains interpretation written for these particular results; if an input changes, rendering stops until the narrative is reviewed and the fingerprint is updated.
+The first command writes `final_results/pilot_report.html`. To verify the checked-in HTML byte for byte without writing anything, run only the second command on a clean checkout. Use `--output PATH` to render or check a different file.
 
-For a reproducible checkout, commit `scripts/render_pilot_report.py`, `scripts/templates/pilot_report.html`, `scripts/templates/pilot_report.sha256`, `configs/pilot_events.yaml`, and these files under `data/processed/pilot/`:
-
-- `evaluation_host_llama_onset_z21.csv`, `evaluation_host_llama_november_reviewed.csv`, `evaluation_host_mistral_onset_z21.csv`
-- `all_candidates_baseline.csv`, `pre_post_onset_z21.csv`, `onset_z21_audit.json`
-- `ranking_host_llama_onset_z21.json`, `ranking_host_mistral_onset_z21.json`, `ranking_host_llama_november_reviewed.json`
-
-The report also links to `data/processed/pilot/review_sheet_variant.md`, `scripts/classify_pilot_narratives.py`, `docs/local_mistral.md`, and `docs/report_draft.md`; retain those files for working links. The generated report itself need not be committed to rebuild it.
+Rendering works offline from Git-tracked inputs. It recalculates the coherence-filter metrics from saved labels, formats the pre/post-trade returns from the saved CSV, and carries the published return tables and chart through from the template. A fingerprint check stops rendering if the saved inputs change. The [pilot calculations guide](docs/pilot_reproduction.md) covers recomputing the fixed-case analysis.
 
 ## Text corpus and universe
 
@@ -115,3 +111,9 @@ pytest
 - CoinGecko or Arctic Shift returns an error in the fetch log: the pipeline still runs on the fixture. The keyless CoinGecko chart is the trailing 365 days, so a 2024 decision drops the valuation screen instead of using today's fully diluted value. Re-run `fetch-pilot` later. GDELT allows about one request every five seconds.
 - vLLM connection refused: the demo does not need it. A live rank does. Start the server or keep using `StubRanker` in tests.
 - BERTopic import error: expected until you install it for the labeled sample. Discovery does not need it.
+
+### Historical replay demo
+
+Open the checked-in [pilot demo](final_results/pilot_demo.html) in a browser. The HTML embeds the replay data and runs offline without Python, a server, or model inference. It shows saved model outputs and marks formation-screen retrieved passages as unavailable.
+
+Regenerating the demo requires a local generator, its template, and additional pilot artifacts outside the Git checkout.
