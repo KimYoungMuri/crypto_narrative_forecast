@@ -57,6 +57,30 @@ The first command writes `final_results/pilot_report.html`. To verify the checke
 
 Rendering works offline from Git-tracked inputs. It recalculates the coherence-filter metrics from saved labels, formats the pre/post-trade returns from the saved CSV, and carries the published return tables and chart through from the template. A fingerprint check stops rendering if the saved inputs change. The [pilot calculations guide](docs/pilot_reproduction.md) covers recomputing the fixed-case analysis.
 
+### Reproduce the LLM narrative filtering results
+
+The published [pilot event YAML](configs/pilot_events.yaml) contains 11 candidates and both models' saved reviews. The classifier sends each model the event ID, terms, and truncated onset-day excerpts from the checked-in [review sheet](data/processed/pilot/review_sheet_variant.md). The human acceptance labels stay in the YAML for scoring and are excluded from the prompts. Each model returns a classification (`coherent`, `incoherent`, or `uncertain`), its reasoning, and supporting sample numbers.
+
+Use Python 3.11 or later and follow [Install](#install) for the Python dependencies. Install Ollama using its [official installation instructions](https://ollama.com/download). If it is not already running, start `ollama serve` in a separate terminal. From the repository root, download the two model variants and create the aliases used in the published run, each with a 16,384-token context and temperature zero.
+
+```bash
+ollama pull llama3.1:8b-instruct-q5_K_M
+ollama pull mistral:7b-instruct-v0.2-q4_K_M
+
+ollama create llama31-8b-q5-16k -f configs/Modelfile.llama-3.1-8b-pilot
+ollama create mistral-v02-pilot-16k -f configs/Modelfile.mistral-7b-pilot
+```
+
+Run the classifier against the checked-in event YAML and review sheet:
+
+```bash
+python scripts/classify_pilot_narratives.py --output build/narrative-filter/pilot_events.yaml
+```
+
+Allow several minutes for the 22 model calls. A CPU-only verification run took about 18 minutes after the models were installed. The output contains fresh Llama and Mistral reviews for all 11 candidates and preserves the human labels. The script leaves the published YAML in place and reports how many of the 22 labels match it, listing any differences. If interrupted, rerun the same command to resume from the checkpoint beside the output. For an independent run, choose a new output path.
+
+The filter keeps only `coherent` events. In the published run, Llama kept 7 of 11 candidates (F1 44.4%) and Mistral kept 4 of 11 (F1 66.7%). Exact labels and generated explanations can vary with the model runtime, even at temperature zero.
+
 ## Text corpus and universe
 
 `docs/data_sources.md` has every source and its limits. `docs/pilot_data_coverage.md` has what was collected for the two pilot windows.

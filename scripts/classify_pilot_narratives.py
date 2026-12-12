@@ -77,21 +77,46 @@ def add_reviews(source: str, reviews: dict) -> str:
     return source
 
 
+def compare_labels(published, reviews):
+    matches = total = 0
+    for event in published:
+        for model, saved in event.get("llm_classifications", {}).items():
+            expected = saved["classification"]
+            actual = reviews[event["id"]][model]["classification"]
+            total += 1
+            if actual == expected:
+                matches += 1
+            else:
+                print(f"{event['id']} {model}: published={expected}, rerun={actual}")
+    if total:
+        print(f"{matches}/{total} labels match the published run")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, default=ROOT / "configs/pilot_events.yaml")
+    parser.add_argument("--output", type=Path, help="write fresh reviews to a separate YAML, accepting an already classified input")
     parser.add_argument("--review-sheet", type=Path, default=ROOT / "data/processed/pilot/review_sheet_variant.md")
     parser.add_argument("--llama-model", default="llama31-8b-q5-16k")
     parser.add_argument("--mistral-model", default="mistral-v02-pilot-16k")
     parser.add_argument("--base-url", default="http://127.0.0.1:11434/v1")
     parser.add_argument("--timeout", type=float, default=900)
-    parser.add_argument("--checkpoint", type=Path, default=ROOT / "data/processed/pilot/narrative_classification_checkpoint.json")
+    parser.add_argument("--checkpoint", type=Path, help="resume from this checkpoint, or create it")
     args = parser.parse_args()
+    destination = args.output or args.input
+    if args.output and args.output.exists():
+        parser.error("--output must be a new file")
+    checkpoint_path = args.checkpoint
+    if checkpoint_path is None:
+        checkpoint_path = (destination.with_suffix(".checkpoint.json") if args.output else
+                           ROOT / "data/processed/pilot/narrative_classification_checkpoint.json")
+    if checkpoint_path.resolve() in {args.input.resolve(), destination.resolve(), args.review_sheet.resolve()}:
+        parser.error("--checkpoint must be separate from the YAML and review sheet")
     source = args.input.read_text(encoding="utf-8")
     data = yaml.safe_load(source)
     if not isinstance(data, dict) or not isinstance(data.get("events"), list):
         parser.error("input must contain an events list")
-    if any("llm_classifications" in event for event in data["events"]):
+    if not args.output and any("llm_classifications" in event for event in data["events"]):
         parser.error("input already contains llm_classifications; refusing to overwrite them")
     samples_by_id = read_samples(args.review_sheet)
     for event in data["events"]:
@@ -99,8 +124,8 @@ def main():
             raise ValueError(f"No review samples found for {event['id']}; no changes written")
     fingerprint = hashlib.sha256((source + args.review_sheet.read_text(encoding="utf-8") + args.llama_model + args.mistral_model).encode()).hexdigest()
     reviews = {event["id"]: {} for event in data["events"]}
-    if args.checkpoint.exists():
-        checkpoint = json.loads(args.checkpoint.read_text(encoding="utf-8"))
+    if checkpoint_path.exists():
+        checkpoint = json.loads(checkpoint_path.read_text(encoding="utf-8"))
         if checkpoint["fingerprint"] != fingerprint:
             raise ValueError("Checkpoint inputs differ; choose another --checkpoint path")
         reviews = checkpoint["reviews"]
@@ -114,23 +139,33 @@ def main():
             reviews[event["id"]][label] = {"model": model, **result,
                                            "evidence": str(args.review_sheet),
                                            "evidence_note": "Truncated onset-day samples, not the full cluster."}
-            args.checkpoint.parent.mkdir(parents=True, exist_ok=True)
-            args.checkpoint.write_text(json.dumps({"fingerprint": fingerprint, "reviews": reviews}, indent=2), encoding="utf-8")
-    updated = add_reviews(source, reviews)
+            checkpoint_path.parent.mkdir(parents=True, exist_ok=True)
+            checkpoint_path.write_text(json.dumps({"fingerprint": fingerprint, "reviews": reviews}, indent=2), encoding="utf-8")
+    if args.output:
+        compare_labels(data["events"], reviews)
+        for event in data["events"]:
+            event["llm_classifications"] = reviews[event["id"]]
+        updated = yaml.safe_dump(data, sort_keys=False, allow_unicode=True)
+    else:
+        updated = add_reviews(source, reviews)
     if args.input.read_text(encoding="utf-8") != source:
         raise RuntimeError("Input changed during classification; no changes written")
     # Replace only after every model response validates; keep the original on failure.
     temp_path = None
     try:
-        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=args.input.parent, delete=False) as handle:
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=destination.parent, delete=False) as handle:
             temp_path = Path(handle.name)
             handle.write(updated)
         os.chmod(temp_path, args.input.stat().st_mode)
-        os.replace(temp_path, args.input)
+        if args.output:
+            os.link(temp_path, destination)
+        else:
+            os.replace(temp_path, destination)
     finally:
         if temp_path is not None and temp_path.exists():
             temp_path.unlink()
-    print(f"Added both model classifications to {len(reviews)} events in {args.input}")
+    print(f"Added both model classifications to {len(reviews)} events in {destination}")
 
 
 if __name__ == "__main__":

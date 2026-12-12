@@ -54,3 +54,40 @@ def test_collection_windows_are_not_events():
     output = module.add_reviews(source, {"event:1": {"llama": {"classification": "coherent"}}})
     assert '  - id: window-1\n    start:' in output
     assert 'llm_classifications:' in output
+
+
+def test_rerun_published_events_to_separate_yaml(tmp_path, monkeypatch, capsys):
+    import yaml
+
+    root = SCRIPT.parent.parent
+    published = root / "configs/pilot_events.yaml"
+    original = published.read_bytes()
+    output = tmp_path / "replay" / "pilot_events.yaml"
+    calls = []
+
+    def fake_classify(event, samples, model, base_url, timeout):
+        calls.append((event["id"], model))
+        assert samples
+        return {"classification": "uncertain", "narrative": "", "price_implication": "",
+                "reason": "Test response", "supporting_samples": []}
+
+    monkeypatch.setattr(module, "classify", fake_classify)
+    monkeypatch.setattr("sys.argv", [str(SCRIPT), "--output", str(output)])
+    module.main()
+
+    assert len(set(calls)) == len(calls) == 22
+    assert published.read_bytes() == original
+    assert output.with_suffix(".checkpoint.json").is_file()
+    source_events = yaml.safe_load(original)["events"]
+    rerun_events = yaml.safe_load(output.read_bytes())["events"]
+    for source, rerun in zip(source_events, rerun_events, strict=True):
+        source.pop("llm_classifications")
+        reviews = rerun.pop("llm_classifications")
+        assert source == rerun
+        assert set(reviews) == {"llama", "mistral"}
+        assert all(review["reason"] == "Test response" for review in reviews.values())
+    assert "/22 labels match the published run" in capsys.readouterr().out
+
+    with pytest.raises(SystemExit):
+        module.main()
+    assert len(calls) == 22
