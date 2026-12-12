@@ -81,6 +81,31 @@ Allow several minutes for the 22 model calls. A CPU-only verification run took a
 
 The filter keeps only `coherent` events. In the published run, Llama kept 7 of 11 candidates (F1 44.4%) and Mistral kept 4 of 11 (F1 66.7%). Exact labels and generated explanations can vary with the model runtime, even at temperature zero.
 
+### Reproduce the Llama token rankings
+
+The [pilot report](final_results/pilot_report.html) uses the onset-day z-score screen for the March meme-coin rally and the November US election. It also reports a November sensitivity run using the formation-return screen. These commands rerun Llama on the fixed candidate pools and reconstruct its evidence from the checked-in posts and passage embeddings in `data/raw/pilot_recovery/`.
+
+Use the project environment from [Install](#install). Install the embedding dependencies from the repository root and use the Ollama setup above for the `llama31-8b-q5-16k` alias. Only Llama is needed for this step. The first run downloads `BAAI/bge-small-en-v1.5` to embed retrieval queries. The embedding model and Ollama weights are separate downloads.
+
+```bash
+python -m pip install -e '.[embed]'
+
+python scripts/run_ranking.py \
+  --model llama31-8b-q5-16k --data-dir data/raw/pilot_recovery \
+  --events-tag _fixed_onset_z21 --budget-chars 10000 --tag llama_onset \
+  --output-dir build/pilot-ranking --save-inputs build/pilot-ranking/onset-inputs \
+  --compare-to data/processed/pilot/ranking_host_llama_onset_z21.json
+
+python scripts/run_ranking.py \
+  --model llama31-8b-q5-16k --data-dir data/raw/pilot_recovery \
+  --events-tag _fixed_reviewed --event ai-agents-2024-11:142 \
+  --budget-chars 10000 --tag llama_november_formation \
+  --output-dir build/pilot-ranking --save-inputs build/pilot-ranking/formation-inputs \
+  --compare-to data/processed/pilot/ranking_host_llama_november_reviewed.json
+```
+
+Inference took about 14 minutes across the three runs in a CPU-only verification with Ollama 0.40.21, after the models were installed. The commands save the new rankings and reconstructed prompts under `build/pilot-ranking/` and compare each run's grounding status and ordered tickers with the published JSON. The verification reproduced **PEPE → FLOKI → SOL** for March onset, **DOGE → XRP** for November onset, and **XRP → BTC** for November formation. The March formation-screen run had no grounded portfolio. The original complete Llama prompts were not archived, so exact agreement can depend on evidence reconstruction and the model runtime.
+
 ## Text corpus and universe
 
 `docs/data_sources.md` has every source and its limits. `docs/pilot_data_coverage.md` has what was collected for the two pilot windows.

@@ -27,6 +27,8 @@ from narrative.sources.adapter import aliases_as_of
 ap = argparse.ArgumentParser()
 ap.add_argument("--event", action="append", help="rank only the supplied event ID, repeatable")
 ap.add_argument("--data-dir", type=Path, help="directory with rebuilt events, corpus, universe and symbol map")
+ap.add_argument("--output-dir", type=Path, help="write ranking files here instead of the input directory")
+ap.add_argument("--compare-to", type=Path, help="report whether each rerun matches a saved status and ordered token list")
 ap.add_argument("--model", required=True)
 ap.add_argument("--tag", required=True)
 ap.add_argument("--base-url", default="http://127.0.0.1:11434/v1")
@@ -41,11 +43,12 @@ args = ap.parse_args()
 if args.prepare_only and not args.save_inputs:
     ap.error("--prepare-only requires --save-inputs")
 frozen = load_definitions()
-out_dir = args.data_dir or OUT
+data_dir = args.data_dir or OUT
+out_dir = args.output_dir or data_dir
 corpus_dir = args.data_dir / ("fixed_corpus" if args.events_tag.startswith("_fixed") else "corpus") if args.data_dir else CORPUS
 universe = args.data_dir / "universe_volume_top200.parquet" if args.data_dir else None
 symbol_map = args.data_dir / "symbol_map.json" if args.data_dir else None
-events = pl.read_parquet(out_dir / f"events{args.events_tag}.parquet")
+events = pl.read_parquet(data_dir / f"events{args.events_tag}.parquet")
 if args.event:
     events = events.filter(pl.col("event_id").is_in(args.event))
     missing = set(args.event) - set(events["event_id"])
@@ -53,6 +56,23 @@ if args.event:
         ap.error(f"unknown event IDs: {', '.join(sorted(missing))}")
 if events.is_empty():
     ap.error("no events to rank")
+reference = {}
+if args.compare_to:
+    if args.prepare_only:
+        ap.error("--compare-to requires a ranking run")
+    if any(args.compare_to.resolve() == (out_dir / filename).resolve()
+           for filename in (f"ranking_{args.tag}.json", f"ranking_{args.tag}.partial.json")):
+        ap.error("--compare-to must be separate from the ranking output")
+    saved_run = json.loads(args.compare_to.read_text(encoding="utf-8"))
+    if (saved_run["events_file"] != f"events{args.events_tag}.parquet"
+            or saved_run["definitions_sha256"] != events["definitions_sha256"][0]):
+        ap.error("--compare-to must use the same event table and screen")
+    reference = {event["event_id"]: event for event in saved_run["events"]}
+    missing = set(events["event_id"]) - reference.keys()
+    if missing:
+        ap.error(f"--compare-to is missing event IDs: {', '.join(sorted(missing))}")
+if not args.prepare_only:
+    out_dir.mkdir(parents=True, exist_ok=True)
 cased = "+cased" in events["definitions_sha256"][0]  # link evidence with the rule that found the events
 client = OpenAICompatibleClient(args.model, base_url=args.base_url, api_key="none", timeout=900)
 from sentence_transformers import SentenceTransformer
@@ -142,3 +162,12 @@ if not args.prepare_only:
     "definitions_sha256": events["definitions_sha256"][0],
     "settings": {"per_asset_top_k": top_k, "passage_chars": 400, "budget_chars": args.budget_chars, "max_laggards": args.max_laggards, "since_days": args.since_days},
     "events": results}, default=str, indent=1))
+    if args.compare_to:
+        for event in results:
+            event_id = event["event_id"]
+            expected = reference[event_id]
+            picks = [p["asset_alias"] for p in event["picks"]]
+            expected_picks = [p["asset_alias"] for p in expected["picks"]]
+            matches = (event["status"], picks) == (expected["status"], expected_picks)
+            print(f"{event_id}: {'match' if matches else 'differs'} | "
+                  f"published {expected['status']} {expected_picks} | rerun {event['status']} {picks}")
