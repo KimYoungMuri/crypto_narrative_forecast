@@ -1,4 +1,6 @@
-# Report map (15%)
+# Report
+
+The submission draft is [final_report.md](final_report.md). Open [final_report.html](final_report.html) in a browser and print to PDF for Canvas. The section map below is how that draft covers the 15% report rubric.
 
 Due Dec 15 with the repo. Professional tone, citations, and figures of the event-study table.
 

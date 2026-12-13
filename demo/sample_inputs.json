@@ -1,0 +1,19 @@
+{
+  "replay_page": {
+    "description": "Main page (demo/app.py). Pick one value from the Decision date box.",
+    "inputs": [
+      {"decision_date": "2024-03-20", "expect": "Grounded picks. First pick is DDD with score 0.8 and a quoted citation."},
+      {"decision_date": "2024-04-02", "expect": "Yellow box: Abstain: evidence does not cover the candidates."},
+      {"decision_date": "1999-01-01", "expect": "Red box: No replay is stored for 1999-01-01."}
+    ]
+  },
+  "pilot_events_page": {
+    "description": "Pilot events page (demo/pages/1_Pilot_events.py). Real 2024 events, no model call.",
+    "inputs": [
+      {"discovery_rule": "Proposed: capitals or $, first qualifying spike", "window": "restaking-2024-03", "only_4_laggards": true,
+       "expect": "Metrics: Events in the window, Shown, Accepted by two reviewers = 2. Leaders, laggards and the saved Llama ranking for the selected event."},
+      {"discovery_rule": "Frozen rule", "window": "ai-agents-2024-11", "only_4_laggards": false,
+       "expect": "Event list for the November 2024 window under the frozen discovery rule."}
+    ]
+  }
+}
