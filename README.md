@@ -4,13 +4,66 @@ The research design is in [docs/PLAN.md](docs/PLAN.md) and [docs/PLAN.pdf](docs/
 
 Point-in-time ranking of lagging tokens inside a crypto narrative. This is the COMS E6998-007 project. The pre-registered cell is Llama 3.1 8B Instruct, documents only, top 3, at 7 and 28 days, against random laggards from the same screen. The checked-in replay is a synthetic fixture so the demo runs without a GPU. It is not that cell.
 
+## Quick start (5 minutes, no GPU, no API key)
+
+You need Python 3.11 or later and about 1 GB of disk. The demo and the tests use only checked-in data.
+
+```bash
+git clone https://github.com/KimYoungMuri/crypto_narrative_forecast.git
+cd crypto_narrative_forecast
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env          # optional: only the live model reruns read it
+pytest                        # 66 tests, about 6 seconds
+streamlit run demo/app.py     # opens http://localhost:8501
+```
+
+In the demo, enter the dates in [`demo/sample_inputs.json`](demo/sample_inputs.json):
+
+| Input | Expected output |
+| --- | --- |
+| Decision date `2024-03-20` | Status `grounded`, first pick `DDD` with score 0.8 and a quoted passage |
+| Decision date `2024-04-02` | Status `abstain`, with the model's reason |
+| Decision date `1999-01-01` | A red error: no replay is stored for that date |
+| Sidebar page "Pilot events" | The 11 real 2024 events, 2 accepted by two reviewers, with Polymarket prices up to each decision date |
+
+The replay on the main page is a synthetic fixture, so the demo runs without a model. The real 2024 results are in [`final_results/`](final_results/README.md). To see them without Python, open [`final_results/pilot_demo.html`](final_results/pilot_demo.html) in a browser.
+
+### Hardware and cost
+
+| Task | Hardware | Time | Cost |
+| --- | --- | --- | --- |
+| Demo and tests | Any laptop, CPU only | under 1 minute | $0 |
+| Rerun the Llama rankings | 16 GB RAM, CPU only, Ollama 0.40.21, about 6 GB of model weights plus 130 MB for the embedder | about 14 minutes for three runs | $0 |
+| Rerun the coherence filter (Llama and Mistral) | Same, plus 4.4 GB for Mistral | about 15–20 minutes | $0 |
+| Rebuild the text corpus | Network; Farcaster reads about 12.6 GB | hours | $0. The optional X archive (`TWITTERAPI_IO_KEY`) is a paid service and is off by default. |
+
+No step calls a paid API. Every model runs locally.
+
+## Where to find each part
+
+| You want | Go to |
+| --- | --- |
+| How the system fits together | [`docs/architecture.md`](docs/architecture.md) |
+| Results, baselines, metrics, sample outputs, failure cases | [`final_results/README.md`](final_results/README.md) and [`final_results/pilot_report.html`](final_results/pilot_report.html) |
+| Experiment scripts (each run in the report) | [`scripts/`](scripts/), commands in [Reproducible experiments](#reproducible-experiments) |
+| Rule sheet with every threshold | [`configs/frozen_definitions.yaml`](configs/frozen_definitions.yaml) |
+| Model versions and settings | [`configs/Modelfile.llama-3.1-8b-pilot`](configs/Modelfile.llama-3.1-8b-pilot), [`configs/Modelfile.mistral-7b-pilot`](configs/Modelfile.mistral-7b-pilot) |
+| Prompts | `src/narrative/rank.py` (ranking), `scripts/classify_pilot_narratives.py` (coherence filter) |
+| Data sources, access, preprocessing | [`data/README.md`](data/README.md), [`docs/data_sources.md`](docs/data_sources.md) |
+| TA feedback and what changed | [`docs/ta-feedback.md`](docs/ta-feedback.md) |
+| Sample demo inputs | [`demo/sample_inputs.json`](demo/sample_inputs.json) |
+| Settings for live models | [`.env.example`](.env.example) |
+
 ## Install
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -e ".[demo,dev]"
+pip install -e ".[demo,dev]"     # same as pip install -r requirements.txt
 ```
+
+`requirements.txt` lists the versions the tests passed on (Python 3.12). Copy `.env.example` to `.env` to point the ranker at a local Ollama or vLLM server. The demo and tests read no environment variables.
 
 Optional, only for the labeled-sample topic baseline: `pip install bertopic`. The walk-forward detector does not import it.
 
@@ -42,7 +95,7 @@ python -m narrative.cli fetch-pilot
 
 This pulls Binance daily bars, a CoinGecko list and market-cap history, a GDELT sample, one Arctic Shift request, and recent go-ethereum releases. Each source records `ok` or `error` in `data/processed/fetch_log.parquet`. A failed source does not invent rows.
 
-## Reproducible Experiments
+## Reproducible experiments
 
 ### Reproduce the pilot results HTML report
 
@@ -154,12 +207,35 @@ Weights for an 8B model in bf16 are about 16 GB, plus KV cache for a 16k context
 pytest
 ```
 
+| File | Level | What it checks |
+| --- | --- | --- |
+| `tests/test_pipeline.py` | Unit | Clustering, spike rule, point-in-time filter, BM25 and fusion, prompt text, JSON schema, citation check, laggard screen, returns |
+| `tests/test_sources.py`, `tests/test_xdata.py` | Unit | Source adapters, cleaning, ticker linking, X archive parsing |
+| `tests/test_pilot.py`, `tests/test_classify_pilot_narratives.py`, `tests/test_render_pilot_report.py` | Unit | Pilot evaluation, coherence-filter scoring, report rendering |
+| `tests/test_integration.py` | Integration | The fixture build writes all four artifacts and matches the checked-in replay. The CLI rejects bad commands. The ranker handles a closed server, malformed JSON, and two bad answers in a row. |
+| `tests/test_demo_smoke.py` | Demo smoke | Runs both Streamlit pages headless with every sample input, including a missing date and a missing fixture |
+
+## Known limitations
+
+- Two accepted events. No result is statistically significant; the rule sheet asks for 30 events before any claim.
+- The laggard pools are small (4 tokens in March, 3 in November), so the model's pick differs from "buy every laggard" by one token.
+- The onset z-score screen was chosen after other results were seen. Treat the comparisons as exploratory.
+- The citation check proves the quote is real and names the token. It does not prove the reasoning.
+- The original Llama prompts were not archived. Reruns rebuild them from the snapshot and reproduced the same picks, but exact output can depend on the runtime.
+- Text sources have gaps: X is only partly archived, and Reddit and news coverage varies by day (`docs/pilot_data_coverage.md`).
+- Token valuation was not screened, because point-in-time market caps were not available for free.
+
 ## Troubleshooting
 
 - `Missing narratives.parquet`: run `python -m narrative.cli build-fixture`.
 - CoinGecko or Arctic Shift returns an error in the fetch log: the pipeline still runs on the fixture. The keyless CoinGecko chart is the trailing 365 days, so a 2024 decision drops the valuation screen instead of using today's fully diluted value. Re-run `fetch-pilot` later. GDELT allows about one request every five seconds.
 - vLLM connection refused: the demo does not need it. A live rank does. Start the server or keep using `StubRanker` in tests.
 - BERTopic import error: expected until you install it for the labeled sample. Discovery does not need it.
+- `definitions_sha256` mismatch in a test: the rule sheet changed after the fixture was built. Run `python -m narrative.cli build-fixture` again.
+- `run_ranking.py` stops with a truncation error: Ollama read fewer prompt tokens than were sent. Create the model from the Modelfile (it sets a 16,384-token context) or set `OLLAMA_CONTEXT_LENGTH=16384`.
+- `URLError: Connection refused` from the ranker: no model server is running at `NARRATIVE_LLM_BASE_URL`. Start `ollama serve`, or use the demo, which needs no server.
+- Port 8501 in use: `streamlit run demo/app.py --server.port 8502`.
+- Slow first ranking run: the embedder downloads once (about 130 MB) to `~/.cache/huggingface`.
 
 ### Historical replay demo
 
